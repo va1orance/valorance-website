@@ -136,7 +136,14 @@ article.project-card:hover, article.project-card:active { transform: none; box-s
 .lesson-answer { display: flex; align-items: center; gap: 4px; padding: 7px 8px; border-radius: 5px; box-shadow: inset 2px 2px 4px var(--shade), inset -2px -2px 4px var(--highlight); }
 .lesson-answer span { width: 45%; height: 3px; background: var(--muted); opacity: .5; }
 .lesson-answer i { width: 2px; height: 11px; background: var(--accent); }
+.orbit-art { position: relative; width: 150px; height: 120px; display: grid; place-items: center; }
+.orbit-core { width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 32%, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--surface)) 75%); box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 32%, transparent); z-index: 2; transition: transform .35s ease; }
+.orbit-ring { position: absolute; width: 138px; height: 52px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line)); transform: rotate(-22deg); transition: transform .45s ease; }
+.orbit-sat { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--text); right: 12px; top: 34px; box-shadow: 0 0 10px var(--accent); z-index: 3; transition: transform .45s ease; }
 @media (prefers-reduced-motion: no-preference) {
+    .orbit-card:hover .orbit-core { transform: scale(1.06); }
+    .orbit-card:hover .orbit-ring { transform: rotate(-14deg) scale(1.04); }
+    .orbit-card:hover .orbit-sat { transform: translate(-8px, -10px); }
     .project-card:nth-child(3) { animation-delay: .32s; }
     .project-card:nth-child(4) { animation-delay: .4s; }
     .meal-progress { transition: stroke-dasharray .7s ease; }
