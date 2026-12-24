@@ -3,589 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Orbit is an on-device and hybrid Android voice assistant engineered for Snapdragon 8 Gen 3 Hexagon HTP NPU, Adreno OpenCL, and 100% native UI automation.">
-<title>Orbit — Native AI for Android</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Orbit 3.1 is a Mobile Agent OS for Android featuring Snapdragon 8 Gen 3 Hexagon HTP NPU inference, 35+ tools, Web Search/Jina/Firecrawl, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, and Termux Subscription CLI Bridge.">
+<title>Orbit 3.1 — Mobile Agent OS for Android</title>
 <link rel="icon" href="../val_backgroundless.ico" type="image/x-icon">
 <link rel="canonical" href="https://valorance.net/orbit/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valorance.net/orbit/">
-<meta property="og:title" content="Orbit — Native AI for Android">
-<meta property="og:description" content="Up to 64.8 tok/s decode and 1,816 tok/s prefill on Hexagon HTP NPU. Hybrid OpenRouter escalation. 16 built-in tools and native UI macros with zero external apps.">
-<script>
-(function(){
-  try {
-    var t = localStorage.getItem('orbit-theme') || localStorage.getItem('theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.setAttribute('data-theme', 'light');
-  } catch (e) {}
-})();
-</script>
-<style>
-:root {
-  --bg: #000000;
-  --bg-2: #0a0a0c;
-  --surface: #141416;
-  --surface-2: #1c1c1f;
-  --line: rgba(255, 255, 255, 0.10);
-  --line-hi: rgba(255, 255, 255, 0.22);
-  --ink: #f5f5f7;
-  --muted: #86868b;
-  --soft: #a1a1a6;
-  --accent: #2997ff;
-  --npu: #30d158;
-  --gpu: #ff9f0a;
-  --pill-bg: rgba(255, 255, 255, 0.08);
-  --shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
-  --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-[data-theme="light"] {
-  --bg: #fbfbfd;
-  --bg-2: #f5f5f7;
-  --surface: #ffffff;
-  --surface-2: #efeff4;
-  --line: rgba(0, 0, 0, 0.09);
-  --line-hi: rgba(0, 0, 0, 0.20);
-  --ink: #1d1d1f;
-  --muted: #6e6e73;
-  --soft: #424245;
-  --accent: #0071e3;
-  --npu: #1c8c3d;
-  --gpu: #c96a00;
-  --pill-bg: rgba(0, 0, 0, 0.05);
-  --shadow: 0 24px 70px rgba(0, 0, 0, 0.10);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--ink);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-}
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; }
-
-/* Navigation */
-.nav {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 50;
-  height: 52px;
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  background: color-mix(in srgb, var(--bg) 76%, transparent);
-  border-bottom: 1px solid var(--line);
-}
-.nav-inner {
-  max-width: 1080px;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.brand {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-}
-.brand-ring {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid var(--ink);
-  position: relative;
-}
-.brand-ring::after {
-  content: "";
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--npu);
-  top: -3px;
-  right: -2px;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.nav-links a { transition: color .2s; }
-.nav-links a:hover { color: var(--ink); }
-.nav-right { display: flex; align-items: center; gap: 10px; }
-.nav-btn {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 6px 13px;
-  border-radius: 980px;
-  border: 1px solid var(--line);
-  background: transparent;
-  cursor: pointer;
-  transition: border-color .2s, background .2s;
-}
-.nav-btn:hover { border-color: var(--line-hi); background: var(--pill-bg); }
-.nav-cta {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 6px 14px;
-  border-radius: 980px;
-  background: var(--accent);
-  color: #fff;
-  transition: opacity .2s, transform .2s;
-}
-.nav-cta:hover { opacity: .9; }
-
-/* Layout */
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-section { padding: 116px 0; position: relative; }
-
-/* Scroll reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
-}
-.reveal.in { opacity: 1; transform: translateY(0); }
-.d1 { transition-delay: 0.08s; }
-.d2 { transition-delay: 0.16s; }
-.d3 { transition-delay: 0.24s; }
-
-/* Hero */
-.hero {
-  min-height: 92vh;
-  padding-top: 132px;
-  padding-bottom: 84px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-}
-#orbit-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.55;
-}
-.hero-inner { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; }
-.hero-kicker {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-.hero h1 {
-  font-size: clamp(44px, 7.6vw, 84px);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.03;
-  margin-bottom: 22px;
-}
-.hero h1 em {
-  font-style: normal;
-  color: var(--muted);
-}
-.hero-sub {
-  font-size: clamp(17px, 2.1vw, 22px);
-  font-weight: 400;
-  letter-spacing: -0.015em;
-  color: var(--soft);
-  max-width: 600px;
-  margin: 0 auto 34px;
-  line-height: 1.45;
-}
-.hero-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.btn-solid {
-  padding: 13px 26px;
-  border-radius: 980px;
-  background: var(--ink);
-  color: var(--bg);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: transform .25s var(--ease), opacity .2s;
-}
-.btn-solid:hover { transform: scale(1.02); opacity: 0.92; }
-.btn-link {
-  padding: 13px 20px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--accent);
-  transition: opacity .2s;
-}
-.btn-link:hover { opacity: 0.8; text-decoration: underline; text-underline-offset: 4px; }
-
-/* Big Numbers Strip */
-.metrics-strip {
-  margin-top: 72px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.metric-cell {
-  padding: 28px 18px;
-  text-align: center;
-  border-right: 1px solid var(--line);
-}
-.metric-cell:last-child { border-right: 0; }
-.metric-num {
-  font-size: clamp(30px, 4.2vw, 46px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-.metric-num span { color: var(--npu); }
-.metric-lbl {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 6px;
-}
-
-/* Section Headers */
-.sec-head { max-width: 680px; margin-bottom: 52px; }
-.sec-eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.01em;
-  margin-bottom: 10px;
-}
-.sec-head h2 {
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.07;
-  margin-bottom: 16px;
-}
-.sec-head p {
-  font-size: 18px;
-  color: var(--muted);
-  line-height: 1.5;
-  letter-spacing: -0.01em;
-}
-
-/* Interactive Phone Stage */
-.stage-bg { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stage-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 56px;
-  align-items: center;
-}
-.scenario-list { display: flex; flex-direction: column; gap: 10px; }
-.scenario-btn {
-  text-align: left;
-  padding: 20px 22px;
-  border-radius: 18px;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  transition: background .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
-}
-.scenario-btn:hover { background: var(--pill-bg); }
-.scenario-btn[aria-pressed="true"] {
-  background: var(--surface);
-  border-color: var(--line-hi);
-}
-.scenario-title { font-size: 16px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 4px; }
-.scenario-desc { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-.scenario-meta {
-  display: inline-block;
-  margin-top: 8px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--npu);
-}
-.scenario-meta.cloud { color: var(--accent); }
-
-/* Titanium Phone Hardware Mockup */
-.phone-shell {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-  padding: 11px;
-  border-radius: 44px;
-  background: linear-gradient(155deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
-  border: 1px solid var(--line-hi);
-  box-shadow: var(--shadow);
-}
-[data-theme="light"] .phone-shell {
-  background: linear-gradient(155deg, #e5e5ea, #d1d1d6);
-}
-.phone-inner {
-  border-radius: 34px;
-  background: var(--bg);
-  overflow: hidden;
-  min-height: 520px;
-  display: flex;
-  flex-direction: column;
-}
-.phone-island {
-  width: 84px;
-  height: 22px;
-  border-radius: 99px;
-  background: #000;
-  margin: 12px auto 6px;
-}
-.phone-bar {
-  padding: 10px 20px 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-.phone-bar strong { font-size: 16px; letter-spacing: -0.02em; }
-.phone-route {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  padding: 3px 9px;
-  border-radius: 99px;
-  background: var(--pill-bg);
-  color: var(--npu);
-}
-.phone-route.cloud { color: var(--accent); }
-.phone-body {
-  flex: 1;
-  padding: 18px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.bubble-u {
-  align-self: flex-end;
-  background: var(--accent);
-  color: #fff;
-  padding: 10px 14px;
-  border-radius: 18px 18px 5px 18px;
-  font-size: 13.5px;
-  max-width: 86%;
-  animation: pop .35s var(--ease);
-}
-.bubble-a {
-  align-self: flex-start;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 12px 14px;
-  border-radius: 18px 18px 18px 5px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  max-width: 92%;
-  animation: pop .4s var(--ease);
-}
-.bubble-head {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--muted);
-  margin-bottom: 5px;
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-.tool-chip {
-  margin-top: 9px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 5px 10px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--npu) 14%, transparent);
-  color: var(--npu);
-  animation: pop .45s var(--ease);
-}
-.phone-composer {
-  margin: 12px 14px 16px;
-  padding: 9px 10px 9px 16px;
-  border-radius: 99px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-.wave {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  height: 18px;
-}
-.wave i {
-  width: 3px;
-  border-radius: 3px;
-  background: var(--npu);
-  height: 6px;
-  animation: wave 1.1s ease-in-out infinite;
-}
-.wave i:nth-child(2) { animation-delay: .15s; }
-.wave i:nth-child(3) { animation-delay: .3s; }
-.wave i:nth-child(4) { animation-delay: .45s; }
-@keyframes wave {
-  0%, 100% { height: 5px; opacity: .45; }
-  50% { height: 16px; opacity: 1; }
-}
-@keyframes pop {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* Silicon Benchmarks */
-.bench-toolbar {
-  display: inline-flex;
-  padding: 4px;
-  border-radius: 980px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  margin-bottom: 32px;
-}
-.seg-btn {
-  border: 0;
-  background: transparent;
-  padding: 8px 18px;
-  border-radius: 980px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background .25s, color .25s;
-}
-.seg-btn[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--bg);
-}
-.bench-list { display: flex; flex-direction: column; gap: 22px; }
-.b-row {
-  display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 120px;
-  gap: 20px;
-  align-items: center;
-}
-.b-name { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; }
-.b-sub { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
-.b-track {
-  height: 10px;
-  border-radius: 99px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-.b-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 99px;
-  background: var(--npu);
-  transition: width 1.15s var(--ease);
-}
-.b-fill.gpu { background: var(--accent); }
-.b-fill.cpu { background: var(--muted); }
-.b-val {
-  text-align: right;
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-/* Bento Grid */
-.bento {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
-}
-.tile {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 26px;
-  padding: 32px;
-  transition: border-color .3s, transform .35s var(--ease);
-}
-.tile:hover { border-color: var(--line-hi); transform: translateY(-2px); }
-.span-7 { grid-column: span 7; }
-.span-5 { grid-column: span 5; }
-.span-6 { grid-column: span 6; }
-.span-12 { grid-column: span 12; }
-.tile-kicker { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
-.tile h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; margin-bottom: 10px; }
-.tile p { font-size: 15px; color: var(--muted); line-height: 1.55; }
-.tool-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-}
-.tool-tags code {
-  font-family: var(--mono);
-  font-size: 12px;
-  padding: 6px 11px;
-  border-radius: 10px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  color: var(--ink);
-}
-pre.agent-code {
-  margin-top: 18px;
-  padding: 20px 22px;
-  border-radius: 18px;
-  background: var(--bg-2);
-  border: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.65;
-  overflow-x: auto;
-  color: var(--soft);
-}
-pre.agent-code strong { color: var(--ink); font-weight: 600; }
-pre.agent-code em { color: var(--npu); font-style: normal; }
-
-/* Footer */
-footer {
-  border-top: 1px solid var(--line);
-  padding: 36px 0 48px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-.foot-links { display: flex; gap: 22px; }
-.foot-links a:hover { color: var(--ink); }
-
-@media (max-width: 860px) {
-  .nav-links { display: none; }
-  .stage-grid, .metrics-strip { grid-template-columns: 1fr; }
-  .metric-cell { border-right: 0; border-bottom: 1px solid var(--line); }
-  .metric-cell:last-child { border-bottom: 0; }
-  .b-row { grid-template-columns: 1fr; gap: 8px; }
-  .b-val { text-align: left; }
-  .span-7, .span-5, .span-6 { grid-column: span 12; }
-  section { padding: 78px 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .wave i { animation: none; }
-}
-</style>
+<meta property="og:title" content="Orbit 3.1 — Mobile Agent OS for Android">
+<meta property="og:description" content="Up to 64.8 tok/s decode and 1,816 tok/s prefill on Hexagon HTP NPU. 35+ tools, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, 0% screen-off wake word, +67ms lockscreen launch, and Termux CLI Bridge.">
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="orbit.css">
+<script src="orbit.js" defer></script>
 </head>
 <body>
 <header class="nav">
@@ -594,7 +24,7 @@ footer {
     <nav class="nav-links" aria-label="Primary">
       <a href="#experience">Experience</a>
       <a href="#silicon">Silicon</a>
-      <a href="#automation">Automation</a>
+      <a href="#agent-os">Agent OS</a>
       <a href="../">All projects</a>
     </nav>
     <div class="nav-right">
@@ -608,9 +38,9 @@ footer {
   <section class="hero">
     <canvas id="orbit-canvas" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <p class="hero-kicker reveal">Orbit 1.4 · Snapdragon 8 Gen 3</p>
-      <h1 class="reveal d1">Your phone’s AI.<br><em>Actually native.</em></h1>
-      <p class="hero-sub reveal d2">Hexagon NPU speed. Automatic cloud intelligence when you need it. Full phone control and self-extending UI macros — with zero external apps.</p>
+      <p class="hero-kicker reveal">Orbit 3.1 · Mobile Agent OS</p>
+      <h1 class="reveal d1">Your phone’s Agent OS.<br><em>Actually native.</em></h1>
+      <p class="hero-sub reveal d2">Hexagon NPU speed. 35+ native tools with Web Search, Jina &amp; Firecrawl. Persistent <code>MEMORY.md</code> &amp; <code>SKILL.md</code> playbooks, <code>AlarmManager</code> cron, Keystore AES-256-GCM security, and Termux CLI Bridge.</p>
       <div class="hero-actions reveal d3">
         <a class="btn-solid" href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">Explore on GitHub</a>
         <a class="btn-link" href="#silicon">See live benchmarks ›</a>
@@ -618,16 +48,20 @@ footer {
 
       <div class="metrics-strip reveal d3">
         <div class="metric-cell">
-          <div class="metric-num"><span data-count="64.8" data-dec="1">64.8</span> tok/s</div>
+          <div class="metric-num"><span>64.8</span> tok/s</div>
           <div class="metric-lbl">Peak Hexagon HTP NPU decode</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-num"><span data-count="1816" data-dec="0">1,816</span> tok/s</div>
+          <div class="metric-num"><span>1,816</span> tok/s</div>
           <div class="metric-lbl">Measured NPU prompt prefill</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-num"><span>0</span> apps</div>
-          <div class="metric-lbl">External automation dependencies</div>
+          <div class="metric-num"><span>35+</span> tools</div>
+          <div class="metric-lbl">Native, web, cron &amp; Termux</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num"><span>+67</span>ms</div>
+          <div class="metric-lbl">Lockscreen launch latency</div>
         </div>
       </div>
     </div>
@@ -637,31 +71,31 @@ footer {
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-eyebrow">Live Interaction</div>
-        <h2>Hold power. Speak.<br>Done in under a second.</h2>
-        <p>Simple commands never leave your silicon. Complex reasoning escalates to OpenRouter seamlessly in the same conversation.</p>
+        <h2>Hold power. Tap Bluetooth.<br>Ready in +67ms.</h2>
+        <p>Launch straight over the lockscreen or via Bluetooth headset button &amp; mic with 0% screen-off wake word drain. Local NPU handles instant control; complex workflows route through web tools, cron, or Termux.</p>
       </div>
 
       <div class="stage-grid">
         <div class="scenario-list reveal">
-          <button class="scenario-btn" type="button" aria-pressed="true" data-sc="timer">
+          <button class="scenario-btn" type="button" aria-pressed="true" data-sc="lockscreen">
             <div class="scenario-title">“Set a 5 minute timer for pasta”</div>
-            <div class="scenario-desc">Runs on Qwen3.5-2B via Hexagon HTP NPU. Instant prefill, zero cloud latency, background Clock intent.</div>
-            <span class="scenario-meta">HEXAGON NPU · 30.3 tok/s · 0.6s total</span>
+            <div class="scenario-desc">Triggers in +67ms over the lockscreen or via Bluetooth button &amp; mic. Runs Qwen3.5-2B on Hexagon HTP NPU with zero cloud round-trip.</div>
+            <span class="scenario-meta">HEXAGON NPU · 30.3 tok/s · +67ms LAUNCH</span>
           </button>
-          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="music">
-            <div class="scenario-title">“Play Daft Punk on Spotify”</div>
-            <div class="scenario-desc">4/4 structured tool-calling accuracy extracts the clean artist query and launches playback directly.</div>
-            <span class="scenario-meta">HEXAGON NPU · 1,168 tok/s prefill</span>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="research">
+            <div class="scenario-title">“Summarize the latest Snapdragon NPU release notes”</div>
+            <div class="scenario-desc">Chains Web Search, Jina Reader, and Firecrawl extraction, then persists durable takeaways into your on-device MEMORY.md.</div>
+            <span class="scenario-meta cloud">WEB SEARCH · JINA · FIRECRAWL · MEMORY.MD</span>
           </button>
-          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="macro">
-            <div class="scenario-title">“Create an ability to open my Liked Songs”</div>
-            <div class="scenario-desc">Reads AGENT.md, compiles a native OrbitAutomationService macro, and executes it directly on screen.</div>
-            <span class="scenario-meta">NATIVE ACCESSIBILITY · ZERO TASKER</span>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="cron">
+            <div class="scenario-title">“Every weekday at 7:30 AM, check traffic and read my brief”</div>
+            <div class="scenario-desc">Compiles a reusable SKILL.md routine and schedules an exact Android AlarmManager cron job with zero background polling.</div>
+            <span class="scenario-meta">ALARMMANAGER CRON · SKILL.MD · 0% IDLE DRAIN</span>
           </button>
-          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="cloud">
-            <div class="scenario-title">“Why does LPDDR5X cap mobile 27B speed?”</div>
-            <div class="scenario-desc">Hybrid router detects deep technical reasoning and streams from your configured OpenRouter model.</div>
-            <span class="scenario-meta cloud">OPENROUTER CLOUD · AUTO-ROUTED</span>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="termux">
+            <div class="scenario-title">“Run my repo tests in Termux and summarize failures”</div>
+            <div class="scenario-desc">Routes through the Termux Subscription CLI Bridge using credentials encrypted in Android Keystore AES-256-GCM.</div>
+            <span class="scenario-meta cloud">TERMUX CLI BRIDGE · KEYSTORE AES-256-GCM</span>
           </button>
         </div>
 
@@ -669,12 +103,12 @@ footer {
           <div class="phone-inner">
             <div class="phone-island" aria-hidden="true"></div>
             <div class="phone-bar">
-              <strong>Orbit</strong>
-              <span id="ph-route" class="phone-route">HEXAGON NPU</span>
+              <strong>Orbit 3.1</strong>
+              <span id="ph-route" class="phone-route">HEXAGON NPU · +67ms</span>
             </div>
             <div class="phone-body" id="ph-body"></div>
             <div class="phone-composer">
-              <span>Ask Orbit or hold power…</span>
+              <span>Ask Orbit, tap Bluetooth, or hold power…</span>
               <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </div>
           </div>
@@ -741,37 +175,57 @@ footer {
     </div>
   </section>
 
-  <section id="automation" class="stage-bg">
+  <section id="agent-os" class="stage-bg">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-eyebrow">Self-Extending Architecture</div>
-        <h2>One app. Total control.</h2>
-        <p>No Tasker. No AutoInput. Orbit’s built-in accessibility engine inspects windows, injects gestures, and learns new macros through a live on-device playbook.</p>
+        <div class="sec-eyebrow">Mobile Agent OS · v3.1</div>
+        <h2>One app. Full Agent OS.</h2>
+        <p>No Tasker. No fragile glue scripts. Orbit 3.1 unifies 35+ native tools, live web extraction, persistent Markdown memory and skills, exact cron scheduling, and Termux CLI bridging inside a hardware-encrypted Android runtime.</p>
       </div>
 
       <div class="bento">
         <article class="tile span-7 reveal">
-          <div class="tile-kicker">16 Native Tools</div>
-          <h3>Direct Android intents &amp; UI control.</h3>
-          <p>Both local NPU models and cloud models invoke structured tools directly with haptic confirmation cards.</p>
+          <div class="tile-kicker">35+ Native &amp; Web Tools</div>
+          <h3>Device intents, UI control &amp; live web extraction.</h3>
+          <p>Both local Hexagon NPU models and cloud models call structured tools with haptic confirmation cards — spanning Android system intents, accessibility UI automation, Web Search, Jina Reader, and Firecrawl.</p>
           <div class="tool-tags">
-            <code>play_music</code><code>media_control</code><code>set_volume</code><code>set_timer</code>
-            <code>set_alarm</code><code>navigate</code><code>open_app</code><code>flashlight</code>
-            <code>send_sms</code><code>call</code><code>web_search</code><code>calendar_event</code>
-            <code>ui_click</code><code>ui_type</code><code>ui_global</code><code>read_screen</code>
+            <code>web_search</code><code>jina_read</code><code>firecrawl_scrape</code><code>memory_write</code>
+            <code>skill_run</code><code>schedule_cron</code><code>termux_exec</code><code>play_music</code>
+            <code>media_control</code><code>set_volume</code><code>set_timer</code><code>set_alarm</code>
+            <code>navigate</code><code>open_app</code><code>flashlight</code><code>send_sms</code>
+            <code>call</code><code>calendar_event</code><code>ui_click</code><code>ui_type</code>
+            <code>ui_global</code><code>read_screen</code>
           </div>
         </article>
 
         <article class="tile span-5 reveal d1">
-          <div class="tile-kicker">Zero Idle Overhead</div>
-          <h3>Model Library &amp; Auto-Tune.</h3>
-          <p>Imported GGUF models cache locally inside Orbit’s private library for 1-tap switching. Selecting any model automatically locks its fastest verified Hexagon NPU, OpenCL, or big-core CPU profile.</p>
+          <div class="tile-kicker">Hardware, Power &amp; Security</div>
+          <h3>Built for always-on daily carry.</h3>
+          <p>Engineered for zero background tax and hardware-rooted privacy without sacrificing instant voice access.</p>
+          <ul class="spec-list">
+            <li><span>Secret encryption</span><strong>Keystore AES-256-GCM</strong></li>
+            <li><span>Lockscreen launch</span><strong>+67ms cold-to-ready</strong></li>
+            <li><span>Screen-off wake word</span><strong>0% battery drain</strong></li>
+            <li><span>Hands-free audio</span><strong>Bluetooth button &amp; mic</strong></li>
+          </ul>
+        </article>
+
+        <article class="tile span-6 reveal">
+          <div class="tile-kicker">Persistent Memory &amp; Cron</div>
+          <h3><code>MEMORY.md</code>, <code>SKILL.md</code> &amp; <code>AlarmManager</code>.</h3>
+          <p>Orbit stores durable user preferences and facts in human-readable <code>MEMORY.md</code>, loads modular workflows from <code>SKILL.md</code> playbooks, and executes scheduled routines via Android’s exact <code>AlarmManager</code> cron engine.</p>
+        </article>
+
+        <article class="tile span-6 reveal d1">
+          <div class="tile-kicker">Developer Bridge</div>
+          <h3>Termux Subscription CLI Bridge.</h3>
+          <p>Connect Orbit directly to your on-device Termux environment and subscription coding CLIs. Run shell workflows, inspect repositories, or delegate multi-step terminal tasks by voice from anywhere.</p>
         </article>
 
         <article class="tile span-12 reveal">
-          <div class="tile-kicker">AGENT.md Playbook</div>
-          <h3>When Orbit can’t do something yet, it writes the macro.</h3>
-          <p>Orbit keeps a live Markdown playbook synced with your installed apps and saved macros. Ask for a new workflow and it compiles a reusable multi-step native macro executed directly by <code>OrbitAutomationService</code>.</p>
+          <div class="tile-kicker">Self-Extending Playbooks</div>
+          <h3>When Orbit can’t do something yet, it writes the skill.</h3>
+          <p>Orbit keeps <code>AGENT.md</code>, <code>MEMORY.md</code>, and <code>SKILL.md</code> synced with your installed apps and saved routines. Ask for a new workflow and it compiles a reusable native macro executed by <code>OrbitAutomationService</code> — or schedules it via <code>AlarmManager</code>.</p>
 <pre class="agent-code"><strong>[[CREATE_ABILITY]]</strong>
 {
   "name": <em>"open_liked_songs"</em>,
@@ -792,181 +246,12 @@ footer {
 
 <footer>
   <div class="wrap foot-inner">
-    <span>Orbit · Built by Valorance</span>
+    <span>Orbit 3.1 · Built by Valorance</span>
     <div class="foot-links">
       <a href="../">valorance.net</a>
       <a href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
 </footer>
-
-<script>
-(function(){
-  // Theme switcher
-  var btn = document.getElementById('theme-toggle');
-  function syncTheme(){
-    var t = document.documentElement.getAttribute('data-theme') || 'dark';
-    btn.textContent = t === 'dark' ? 'Light' : 'Dark';
-  }
-  syncTheme();
-  btn.addEventListener('click', function(){
-    var next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('orbit-theme', next); } catch(e) {}
-    syncTheme();
-  });
-
-  // Subtle architectural orbital canvas in hero
-  var canvas = document.getElementById('orbit-canvas');
-  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (ctx) {
-    var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function resize(){
-      w = canvas.offsetWidth; h = canvas.offsetHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize);
-    var t0 = performance.now();
-    function draw(now){
-      var dt = (now - t0) * 0.00022;
-      ctx.clearRect(0, 0, w, h);
-      var dark = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark';
-      var cx = w * 0.5, cy = h * 0.44;
-      var base = Math.min(w, h) * 0.34;
-      for (var i = 0; i < 3; i++) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(dt * (i % 2 ? -0.7 : 0.9) + i * 0.9);
-        ctx.scale(1.45, 0.52);
-        ctx.beginPath();
-        ctx.arc(0, 0, base * (0.72 + i * 0.24), 0, Math.PI * 2);
-        ctx.strokeStyle = dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        var ang = dt * (2.4 - i * 0.55) + i * 2.1;
-        var sx = Math.cos(ang) * base * (0.72 + i * 0.24);
-        var sy = Math.sin(ang) * base * (0.72 + i * 0.24);
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = i === 0 ? '#30d158' : (i === 1 ? '#2997ff' : (dark ? '#f5f5f7' : '#1d1d1f'));
-        ctx.fill();
-        ctx.restore();
-      }
-      if (!reduced) requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
-  }
-
-  // Scroll reveals + benchmark bar animations
-  var benchAnimated = false;
-  var currentMetric = 'tg';
-  function updateBars(){
-    var rows = document.querySelectorAll('.b-row');
-    var maxVal = currentMetric === 'tg' ? 64.8 : 1816;
-    rows.forEach(function(r){
-      var v = parseFloat(r.getAttribute('data-' + currentMetric));
-      var pct = Math.max(4, Math.min(100, (v / maxVal) * 100));
-      r.querySelector('.b-fill').style.width = pct.toFixed(1) + '%';
-      r.querySelector('.b-val').textContent = (currentMetric === 'pp' ? Math.round(v).toLocaleString() : v.toFixed(1)) + ' tok/s';
-    });
-  }
-
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        if (e.target.id === 'bench-list' && !benchAnimated) {
-          benchAnimated = true;
-          updateBars();
-        }
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.14 });
-  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-
-  document.querySelectorAll('.seg-btn').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.seg-btn').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-      currentMetric = b.getAttribute('data-metric');
-      updateBars();
-    });
-  });
-
-  // Interactive phone stage
-  var scenarios = {
-    timer: {
-      route: 'HEXAGON NPU', cloud: false,
-      user: 'Set a 5 minute timer for pasta',
-      meta: 'Qwen3.5-2B · 30.3 tok/s · 1,168 pp',
-      reply: 'Pasta timer set for 5 minutes.',
-      tool: '⚡ set_timer(300s, "Pasta")'
-    },
-    music: {
-      route: 'HEXAGON NPU', cloud: false,
-      user: 'Play Daft Punk on Spotify',
-      meta: 'Qwen3.5-2B · 28.1 tok/s · 953 pp',
-      reply: 'Playing Daft Punk on Spotify.',
-      tool: '⚡ play_music("Daft Punk")'
-    },
-    macro: {
-      route: 'NATIVE MACRO', cloud: false,
-      user: 'Create an ability to open my Liked Songs',
-      meta: 'AGENT.md · OrbitAutomationService',
-      reply: 'Saved native macro open_liked_songs (4 steps). Running directly — no external apps required.',
-      tool: '⚡ launch_app → wait_for_text → click_text'
-    },
-    cloud: {
-      route: 'OPENROUTER CLOUD', cloud: true,
-      user: 'Why does LPDDR5X cap mobile 27B speed?',
-      meta: 'Gemini 2.5 Flash · Auto-escalated',
-      reply: 'Single-token decode reads every active weight from RAM each step. At ~40 GB/s sustained bandwidth, a 7.6 GB 27B model hits a ~5 tok/s wall without multi-token speculative decoding.',
-      tool: ''
-    }
-  };
-  var phBody = document.getElementById('ph-body');
-  var phRoute = document.getElementById('ph-route');
-  function renderScenario(key){
-    var s = scenarios[key];
-    if (!s) return;
-    phRoute.textContent = s.route;
-    phRoute.className = 'phone-route' + (s.cloud ? ' cloud' : '');
-    phBody.innerHTML = '';
-    var u = document.createElement('div');
-    u.className = 'bubble-u';
-    u.textContent = s.user;
-    phBody.appendChild(u);
-
-    var a = document.createElement('div');
-    a.className = 'bubble-a';
-    var h = document.createElement('div');
-    h.className = 'bubble-head';
-    h.textContent = s.meta;
-    a.appendChild(h);
-    var p = document.createElement('div');
-    p.textContent = s.reply;
-    a.appendChild(p);
-    if (s.tool) {
-      var tc = document.createElement('div');
-      tc.className = 'tool-chip';
-      tc.textContent = s.tool;
-      a.appendChild(tc);
-    }
-    phBody.appendChild(a);
-  }
-  renderScenario('timer');
-  document.querySelectorAll('.scenario-btn').forEach(function(b){
-    b.addEventListener('click', function(){
-      document.querySelectorAll('.scenario-btn').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
-      b.setAttribute('aria-pressed', 'true');
-      renderScenario(b.getAttribute('data-sc'));
-    });
-  });
-})();
-</script>
 </body>
 </html>

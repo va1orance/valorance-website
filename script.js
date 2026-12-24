@@ -8,10 +8,12 @@
     try { userSelected = ['light', 'dark'].includes(localStorage.getItem('theme')); } catch (_) {}
     let frameRequest = 0;
 
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+
     function applyTheme(theme) {
         root.dataset.theme = theme;
         toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#202020' : '#e8e7e3';
+        if (metaTheme) metaTheme.content = theme === 'dark' ? '#202020' : '#e8e7e3';
     }
     toggle.hidden = false;
     applyTheme(root.dataset.theme || (systemTheme.matches ? 'light' : 'dark'));
@@ -182,15 +184,18 @@
     // One frame per pointer update; shadows are cast away from the light.
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
     const surfaces = [...document.querySelectorAll('.project-card, .project-preview, .intro-copy, .logo-banner, .theme-toggle')];
+    const logoBanner = document.querySelector('.logo-banner');
+    const depthOffset = document.querySelector('#val-depth feOffset');
     let pointer;
     const reset = () => {
         cancelAnimationFrame(frameRequest);
         frameRequest = 0;
         pointer = undefined;
         root.removeAttribute('data-pointer-light');
-        const offset = document.querySelector('#val-depth feOffset');
-        offset.setAttribute('dx', '3');
-        offset.setAttribute('dy', '4');
+        if (depthOffset) {
+            depthOffset.setAttribute('dx', '3');
+            depthOffset.setAttribute('dy', '4');
+        }
         for (const surface of surfaces) {
             for (const name of ['--light-dx', '--light-dy', '--light-hx', '--light-hy', '--light-visible', '--light-direct', '--light-shade']) surface.style.removeProperty(name);
         }
@@ -221,12 +226,12 @@
             surface.style.setProperty('--light-hx', `${(-dx * scale).toFixed(2)}px`);
             surface.style.setProperty('--light-hy', `${(-dy * scale).toFixed(2)}px`);
         }
-        const logo = document.querySelector('.logo-banner');
-        const dx = parseFloat(logo.style.getPropertyValue('--light-dx'));
-        const dy = parseFloat(logo.style.getPropertyValue('--light-dy'));
-        const offset = document.querySelector('#val-depth feOffset');
-        offset.setAttribute('dx', (-dx * .55).toFixed(2));
-        offset.setAttribute('dy', (-dy * .55).toFixed(2));
+        if (logoBanner && depthOffset) {
+            const dx = parseFloat(logoBanner.style.getPropertyValue('--light-dx'));
+            const dy = parseFloat(logoBanner.style.getPropertyValue('--light-dy'));
+            depthOffset.setAttribute('dx', (-dx * .55).toFixed(2));
+            depthOffset.setAttribute('dy', (-dy * .55).toFixed(2));
+        }
     }
     function scheduleLight() {
         if (pointer && !frameRequest) frameRequest = requestAnimationFrame(paintLight);
