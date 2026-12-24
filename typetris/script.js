@@ -7,7 +7,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const comboDiffIndicator = document.getElementById('combo-diff-indicator');
     const dangerBarFill = document.getElementById('danger-bar-fill');
     const advantageBarFill = document.getElementById('advantage-bar-fill');
-    let typingTimeout; // To manage caret blinking
+
+    let typingTimeout = null; // To manage caret blinking
+    let isGameOver = false;
+    let lastDangerHeight = '';
+    let lastAdvantageHeight = '';
+    let lastComboDiff = null;
+
+    function setCellTypedState(cell, typedText, remainingText = '') {
+        if (!typedText) {
+            cell.textContent = remainingText;
+            return;
+        }
+        const typedSpan = document.createElement('span');
+        typedSpan.className = 'typed-chars';
+        typedSpan.textContent = typedText;
+        if (remainingText) {
+            cell.replaceChildren(typedSpan, document.createTextNode(remainingText));
+        } else {
+            cell.replaceChildren(typedSpan);
+        }
+    }
 
     function updatePlayerDangerBar() {
         if (!dangerBarFill || !advantageBarFill) return;
@@ -47,30 +67,66 @@ document.addEventListener('DOMContentLoaded', () => {
         // Clamp the score between -1 and 1 for the bar display
         const clampedScore = Math.max(-1, Math.min(1, tugOfWarScore));
 
+        let nextDangerHeight;
+        let nextAdvantageHeight;
         if (clampedScore > 0) {
             // Player is in danger: fill red bar up from the middle.
-            dangerBarFill.style.height = `${clampedScore * 50}%`;
-            advantageBarFill.style.height = '0%';
+            nextDangerHeight = `${clampedScore * 50}%`;
+            nextAdvantageHeight = '0%';
         } else {
             // Player has advantage: fill green bar down from the middle.
-            advantageBarFill.style.height = `${Math.abs(clampedScore) * 50}%`;
-            dangerBarFill.style.height = '0%';
+            nextAdvantageHeight = `${Math.abs(clampedScore) * 50}%`;
+            nextDangerHeight = '0%';
+        }
+
+        if (nextDangerHeight !== lastDangerHeight) {
+            dangerBarFill.style.height = nextDangerHeight;
+            lastDangerHeight = nextDangerHeight;
+        }
+        if (nextAdvantageHeight !== lastAdvantageHeight) {
+            advantageBarFill.style.height = nextAdvantageHeight;
+            lastAdvantageHeight = nextAdvantageHeight;
         }
     }
 
     function updateSharedComboIndicator() {
         const diff = playerGame.combo - opponentGame.combo;
 
-        comboDiffIndicator.classList.toggle('hidden', diff === 0);
-        if (diff !== 0) {
-            comboDiffIndicator.textContent = `X${Math.abs(diff)}`;
-            comboDiffIndicator.classList.toggle('surplus', diff > 0);
-            comboDiffIndicator.classList.toggle('deficit', diff < 0);
+        if (diff !== lastComboDiff) {
+            lastComboDiff = diff;
+            comboDiffIndicator.classList.toggle('hidden', diff === 0);
+            if (diff !== 0) {
+                comboDiffIndicator.textContent = `X${Math.abs(diff)}`;
+                comboDiffIndicator.classList.toggle('surplus', diff > 0);
+                comboDiffIndicator.classList.toggle('deficit', diff < 0);
+            }
         }
         updatePlayerDangerBar();
     }
 
-    const allPossibleWords = ["the", "be", "of", "and", "a", "to", "in", "he", "have", "it", "that", "for", "they", "with", "as", "not", "on", "she", "at", "by", "this", "we", "you", "do", "but", "from", "or", "which", "one", "would", "all", "will", "there", "say", "who", "make", "when", "can", "more", "if", "no", "man", "out", "other", "so", "what", "time", "up", "go", "about", "than", "into", "could", "state", "only", "new", "year", "some", "take", "come", "these", "know", "see", "use", "get", "like", "then", "first", "any", "work", "now", "may", "such", "give", "over", "think", "most", "even", "find", "day", "also", "after", "way", "many", "must", "look", "before", "great", "back", "through", "long", "where", "much", "should", "well", "people", "down", "own", "just", "because", "good", "each", "those", "feel", "seem", "how", "high", "too", "place", "little", "world", "very", "still", "nation", "hand", "old", "life", "tell", "write", "become", "here", "show", "house", "both", "between", "need", "mean", "call", "develop", "under", "last", "right", "move", "thing", "general", "school", "never", "same", "another", "begin", "while", "number", "part", "turn", "real", "leave", "might", "want", "point", "form", "off", "child", "few", "small", "since", "against", "ask", "late", "home", "interest", "large", "person", "end", "open", "public", "follow", "during", "present", "without", "again", "hold", "govern", "around", "possible", "head", "consider", "word", "program", "problem", "however", "lead", "system", "set", "order", "eye", "plan", "run", "keep", "face", "fact", "group", "play", "stand", "increase", "early", "course", "change", "help", "line"];
+    const allPossibleWords = [
+        "the", "be", "of", "and", "a", "to", "in", "he", "have", "it",
+        "that", "for", "they", "with", "as", "not", "on", "she", "at", "by",
+        "this", "we", "you", "do", "but", "from", "or", "which", "one", "would",
+        "all", "will", "there", "say", "who", "make", "when", "can", "more", "if",
+        "no", "man", "out", "other", "so", "what", "time", "up", "go", "about",
+        "than", "into", "could", "state", "only", "new", "year", "some", "take", "come",
+        "these", "know", "see", "use", "get", "like", "then", "first", "any", "work",
+        "now", "may", "such", "give", "over", "think", "most", "even", "find", "day",
+        "also", "after", "way", "many", "must", "look", "before", "great", "back", "through",
+        "long", "where", "much", "should", "well", "people", "down", "own", "just", "because",
+        "good", "each", "those", "feel", "seem", "how", "high", "too", "place", "little",
+        "world", "very", "still", "nation", "hand", "old", "life", "tell", "write", "become",
+        "here", "show", "house", "both", "between", "need", "mean", "call", "develop", "under",
+        "last", "right", "move", "thing", "general", "school", "never", "same", "another", "begin",
+        "while", "number", "part", "turn", "real", "leave", "might", "want", "point", "form",
+        "off", "child", "few", "small", "since", "against", "ask", "late", "home", "interest",
+        "large", "person", "end", "open", "public", "follow", "during", "present", "without", "again",
+        "hold", "govern", "around", "possible", "head", "consider", "word", "program", "problem", "however",
+        "lead", "system", "set", "order", "eye", "plan", "run", "keep", "face", "fact",
+        "group", "play", "stand", "increase", "early", "course", "change", "help", "line"
+    ];
+
     class Game {
         constructor(config) {
             this.config = config;
@@ -89,13 +145,19 @@ document.addEventListener('DOMContentLoaded', () => {
             this.combo = 0;
             this.currentRowWordIndex = 0;
             this.correctPrefix = "";
+            this.isPaused = false;
 
             // WPM State
             this.startTime = null;
+            this.pausedAt = null;
+            this.totalPausedMs = 0;
             this.totalCharsTyped = 0;
             this.wpmValue = 0;
             this.aiTimeout = null;
             this.wpmInterval = null;
+            this.lastRenderedWpm = null;
+            this.lastRenderedCombo = null;
+            this.lastRenderedHeight = null;
 
             // Constants
             this.GRID_COLS = 5;
@@ -106,7 +168,6 @@ document.addEventListener('DOMContentLoaded', () => {
         getRandomWord = () => allPossibleWords[Math.floor(Math.random() * allPossibleWords.length)];
 
         renderGrid() {
-            this.elements.grid.innerHTML = '';
             const numTotalRows = Math.ceil(this.wordBank.length / this.GRID_COLS);
 
             if (numTotalRows > this.MAX_ROWS) {
@@ -114,6 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const fragment = document.createDocumentFragment();
             for (let i = 0; i < numTotalRows; i++) {
                 const row = document.createElement('div');
                 row.classList.add('word-row');
@@ -121,18 +183,27 @@ document.addEventListener('DOMContentLoaded', () => {
                 rowWords.forEach((word, wordIndex) => {
                     const cell = document.createElement('span');
                     cell.classList.add('word-cell');
-                    if (i === 0 && wordIndex === this.currentRowWordIndex) {
+                    if (i === 0 && wordIndex < this.currentRowWordIndex) {
+                        setCellTypedState(cell, word);
+                    } else if (i === 0 && wordIndex === this.currentRowWordIndex) {
                         cell.classList.add('target-word');
+                        cell.textContent = word;
+                    } else {
+                        cell.textContent = word;
                     }
-                    cell.textContent = word;
                     row.appendChild(cell);
                 });
-                this.elements.grid.appendChild(row);
+                fragment.appendChild(row);
             }
+            this.elements.grid.replaceChildren(fragment);
             this.updateStatus();
         }
 
         updateCaretPosition() {
+            if (isGameOver) {
+                this.elements.caret.style.display = 'none';
+                return;
+            }
             const targetCell = this.elements.grid.querySelector('.target-word');
             if (!targetCell) {
                 this.elements.caret.style.display = 'none';
@@ -154,23 +225,35 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         updateStatus() {
-            this.elements.combo.textContent = this.combo;
+            if (this.combo !== this.lastRenderedCombo) {
+                this.elements.combo.textContent = String(this.combo);
+                this.lastRenderedCombo = this.combo;
+            }
             const currentRows = Math.ceil(this.wordBank.length / this.GRID_COLS);
-            this.elements.height.textContent = currentRows;
+            if (currentRows !== this.lastRenderedHeight) {
+                this.elements.height.textContent = String(currentRows);
+                this.lastRenderedHeight = currentRows;
+            }
             updateSharedComboIndicator();
         }
 
         updateWPM() {
-            if (!this.startTime) return;
-            const timeElapsedMinutes = (Date.now() - this.startTime) / 60000;
-            if (timeElapsedMinutes === 0) return;
+            if (!this.startTime || this.isPaused || isGameOver) return;
+            const elapsedMs = Date.now() - this.startTime - this.totalPausedMs;
+            const timeElapsedMinutes = elapsedMs / 60000;
+            if (timeElapsedMinutes <= 0) return;
 
             const wpm = Math.round((this.totalCharsTyped / 5) / timeElapsedMinutes);
-            this.elements.wpm.textContent = wpm;
             this.wpmValue = wpm;
+            if (wpm !== this.lastRenderedWpm) {
+                this.elements.wpm.textContent = String(wpm);
+                this.lastRenderedWpm = wpm;
+            }
         }
 
         aiCompleteWord() {
+            if (isGameOver || this.isPaused) return;
+
             const MISTAKE_CHANCE = 0.05; // 5% chance per word
             const ATTACK_CHANCE = 0.1;  // 10% chance per word
 
@@ -181,7 +264,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (Math.random() < ATTACK_CHANCE) {
                 this.handleAttack();
-                // Don't return, still complete the word
+                if (isGameOver) return;
+                // Don't return otherwise, still complete the word
             }
 
             const targetWord = this.wordBank[this.currentRowWordIndex];
@@ -197,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const oldTargetCell = allCells[this.currentRowWordIndex];
             if (oldTargetCell) {
                 oldTargetCell.classList.remove('target-word');
-                oldTargetCell.innerHTML = `<span class="typed-chars">${targetWord}</span>`;
+                setCellTypedState(oldTargetCell, targetWord);
             }
 
             this.currentRowWordIndex++;
@@ -213,37 +297,79 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
+        scheduleNextAIWord() {
+            if (this.config.isPlayer || isGameOver || this.isPaused) return;
+
+            const targetWord = this.wordBank[this.currentRowWordIndex];
+            if (!targetWord) {
+                this.stopTimers();
+                return;
+            }
+
+            const playerWPM = this.opponent.wpmValue || 20;
+            const aiWPM = playerWPM + 10;
+            const timePerCharMs = 60000 / (aiWPM * 5);
+            const delay = timePerCharMs * targetWord.length;
+
+            clearTimeout(this.aiTimeout);
+            this.aiTimeout = setTimeout(() => {
+                if (isGameOver || this.isPaused) return;
+                this.aiCompleteWord();
+                if (!isGameOver && !this.isPaused) {
+                    this.scheduleNextAIWord();
+                }
+            }, delay);
+        }
+
         startAI() {
             if (this.config.isPlayer) return;
 
-            const scheduleNextWord = () => {
-                const targetWord = this.wordBank[this.currentRowWordIndex];
-                if (!targetWord) { this.stopTimers(); return; }
-
-                const playerWPM = this.opponent.wpmValue || 20;
-                const aiWPM = playerWPM + 10;
-                const timePerCharMs = 60000 / (aiWPM * 5);
-                const delay = timePerCharMs * targetWord.length;
-
-                this.aiTimeout = setTimeout(() => {
-                    this.aiCompleteWord();
-                    scheduleNextWord();
-                }, delay);
-            };
-
             this.startTime = Date.now();
+            this.totalPausedMs = 0;
+            clearInterval(this.wpmInterval);
             this.wpmInterval = setInterval(() => this.updateWPM(), 1000);
-            scheduleNextWord();
+            if (!this.isPaused) {
+                this.scheduleNextAIWord();
+            }
+        }
+
+        pause() {
+            if (this.isPaused || isGameOver) return;
+            this.isPaused = true;
+            this.pausedAt = Date.now();
+            clearTimeout(this.aiTimeout);
+            this.aiTimeout = null;
+            clearInterval(this.wpmInterval);
+            this.wpmInterval = null;
+        }
+
+        resume() {
+            if (!this.isPaused || isGameOver) return;
+            this.isPaused = false;
+            if (this.pausedAt !== null && this.startTime !== null) {
+                this.totalPausedMs += Date.now() - this.pausedAt;
+            }
+            this.pausedAt = null;
+            if (this.startTime !== null) {
+                clearInterval(this.wpmInterval);
+                this.wpmInterval = setInterval(() => this.updateWPM(), 1000);
+            }
+            if (!this.config.isPlayer) {
+                this.scheduleNextAIWord();
+            }
         }
 
         stopTimers() {
             clearTimeout(this.aiTimeout);
+            this.aiTimeout = null;
             clearInterval(this.wpmInterval);
+            this.wpmInterval = null;
             this.elements.caret.style.display = 'none';
         }
 
         addPenaltyLines(count) {
-            if (count === 0) return;
+            if (count <= 0 || isGameOver) return;
+
             const newWords = [];
             for (let i = 0; i < count; i++) {
                 newWords.push(this.getRandomWord());
@@ -251,24 +377,39 @@ document.addEventListener('DOMContentLoaded', () => {
             // Add new words to the end of the grid so the player isn't interrupted.
             this.wordBank.push(...newWords);
 
-            // --- Performance Improvement: Additively render new rows ---
-            // Instead of a full re-render which causes a hitch, we just append the new rows.
-            const fragment = document.createDocumentFragment();
-            const newRows = [];
-            for (let i = 0; i < count; i += this.GRID_COLS) {
-                const row = document.createElement('div');
-                row.classList.add('word-row');
-                const rowWords = this.wordBank.slice(this.wordBank.length - count + i, this.wordBank.length - count + i + this.GRID_COLS);
-                rowWords.forEach(word => {
+            // Additively append cells: fill any partial last row first so DOM rows match GRID_COLS.
+            let wordIdx = 0;
+            const lastRow = this.elements.grid.lastElementChild;
+            if (lastRow && lastRow.children.length < this.GRID_COLS) {
+                const spaceInLastRow = this.GRID_COLS - lastRow.children.length;
+                const fillCount = Math.min(spaceInLastRow, newWords.length);
+                const lastRowFragment = document.createDocumentFragment();
+                for (let i = 0; i < fillCount; i++) {
                     const cell = document.createElement('span');
                     cell.classList.add('word-cell');
-                    cell.textContent = word;
-                    row.appendChild(cell);
-                });
-                fragment.appendChild(row);
-                newRows.push(row);
+                    cell.textContent = newWords[wordIdx++];
+                    lastRowFragment.appendChild(cell);
+                }
+                lastRow.appendChild(lastRowFragment);
             }
-            this.elements.grid.appendChild(fragment);
+
+            if (wordIdx < newWords.length) {
+                const fragment = document.createDocumentFragment();
+                while (wordIdx < newWords.length) {
+                    const row = document.createElement('div');
+                    row.classList.add('word-row');
+                    const rowEnd = Math.min(wordIdx + this.GRID_COLS, newWords.length);
+                    for (let i = wordIdx; i < rowEnd; i++) {
+                        const cell = document.createElement('span');
+                        cell.classList.add('word-cell');
+                        cell.textContent = newWords[i];
+                        row.appendChild(cell);
+                    }
+                    wordIdx = rowEnd;
+                    fragment.appendChild(row);
+                }
+                this.elements.grid.appendChild(fragment);
+            }
 
             // Check for game over *after* updating the grid height display
             this.updateStatus();
@@ -278,10 +419,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         handleAttack() {
+            if (isGameOver) return;
+
             const attackPower = this.combo;
             if (attackPower === 0) {
-                this.combo = 0;
-                this.updateStatus();
                 return;
             }
 
@@ -299,15 +440,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 this.updateCaretPosition();
             }
 
+            this.combo = 0;
+            this.updateStatus();
+
             if (netAttackToOpponent > 0 && this.opponent) {
                 this.opponent.addPenaltyLines(netAttackToOpponent);
             }
-
-            this.combo = 0;
-            this.updateStatus();
         }
 
         handleRowCompletion() {
+            if (isGameOver) return;
+
             const startingPositions = new Map();
             const oldRows = Array.from(this.elements.grid.children);
             oldRows.forEach((row, index) => {
@@ -342,6 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (firstRowClone) {
+                firstRowClone.classList.add('row-exit-clone');
                 const firstRowStartPos = startingPositions.get(0);
                 const containerRect = this.elements.container.getBoundingClientRect();
                 Object.assign(firstRowClone.style, {
@@ -361,29 +505,28 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => firstRowClone.remove(), 300);
             }
 
-            const newRows = Array.from(this.elements.grid.children);
-            newRows.forEach((row, index) => {
-                // Only animate the row that is moving into the top position to reduce distraction.
-                if (index === 0) {
-                    const startPos = startingPositions.get(index + 1); // New row `i` corresponds to old row `i+1`
-                    if (!startPos) return;
-                    const newPos = row.getBoundingClientRect();
+            // Only animate the row moving into the top position to reduce distraction.
+            const topRow = this.elements.grid.firstElementChild;
+            if (topRow) {
+                const startPos = startingPositions.get(1); // New row 0 corresponds to old row 1
+                if (startPos) {
+                    const newPos = topRow.getBoundingClientRect();
                     const deltaY = startPos.top - newPos.top;
-                    if (Math.abs(deltaY) < 1) return; // Don't animate if it didn't move.
-
-                    row.style.transition = 'transform 0s';
-                    row.style.transform = `translateY(${deltaY}px)`;
-                    requestAnimationFrame(() => {
-                        row.style.transition = 'transform 0.3s ease-out';
-                        row.style.transform = ''; // Animate to default (new) position.
-                    });
-                    row.addEventListener('transitionend', () => { row.style.transition = ''; }, { once: true });
+                    if (Math.abs(deltaY) >= 1) {
+                        topRow.style.transition = 'transform 0s';
+                        topRow.style.transform = `translateY(${deltaY}px)`;
+                        requestAnimationFrame(() => {
+                            topRow.style.transition = 'transform 0.3s ease-out';
+                            topRow.style.transform = ''; // Animate to default (new) position.
+                        });
+                        topRow.addEventListener('transitionend', () => { topRow.style.transition = ''; }, { once: true });
+                    }
                 }
-            });
+            }
         }
 
         resetCurrentWordInput() {
-            if (playerInput.disabled) return; // Game is over, do nothing.
+            if (isGameOver || playerInput.disabled) return;
 
             if (this.config.isPlayer) {
                 playerInput.value = this.correctPrefix;
@@ -391,19 +534,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetCell = this.elements.grid.querySelector('.target-word');
             if (targetCell) {
                 const targetWord = this.wordBank[this.currentRowWordIndex];
-                targetCell.innerHTML = targetWord; // Reset highlighting
+                if (targetWord !== undefined) {
+                    targetCell.textContent = targetWord; // Reset highlighting safely
+                }
             }
             this.updateCaretPosition();
         }
 
         handleMistake() {
+            if (isGameOver) return;
             this.handleAttack(); // A mistake sends the current combo and resets it.
-            this.updateStatus();
             this.resetCurrentWordInput();
         }
 
         endGame() {
+            if (isGameOver) return;
+            isGameOver = true;
+
             // Stop all timers for both games to prevent background activity.
+            clearTimeout(typingTimeout);
+            typingTimeout = null;
             playerGame.stopTimers();
             opponentGame.stopTimers();
 
@@ -422,17 +572,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         startGame() {
+            this.elements.container.querySelectorAll('.row-exit-clone').forEach((clone) => clone.remove());
             this.wordBank = Array.from({ length: this.INITIAL_ROWS * this.GRID_COLS }, this.getRandomWord);
             this.currentRowWordIndex = 0;
             this.combo = 0;
+            this.isPaused = document.hidden;
 
             // Reset WPM state
             this.startTime = null;
+            this.pausedAt = document.hidden ? Date.now() : null;
+            this.totalPausedMs = 0;
             this.totalCharsTyped = 0;
             this.wpmValue = 0;
+            this.lastRenderedWpm = 0;
+            this.lastRenderedCombo = null;
+            this.lastRenderedHeight = null;
             clearInterval(this.wpmInterval);
+            this.wpmInterval = null;
             clearTimeout(this.aiTimeout);
-            this.elements.wpm.textContent = 0;
+            this.aiTimeout = null;
+            this.elements.wpm.textContent = '0';
 
             if (this.config.isPlayer) {
                 this.correctPrefix = "";
@@ -474,12 +633,47 @@ document.addEventListener('DOMContentLoaded', () => {
     playerGame.opponent = opponentGame;
     opponentGame.opponent = playerGame;
 
+    function restartGame() {
+        isGameOver = false;
+        clearTimeout(typingTimeout);
+        typingTimeout = null;
+        lastDangerHeight = '';
+        lastAdvantageHeight = '';
+        lastComboDiff = null;
+        playerGame.startGame();
+        opponentGame.startGame();
+        updateSharedComboIndicator();
+    }
+
     // --- EVENT LISTENERS ---
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            clearTimeout(typingTimeout);
+            typingTimeout = null;
+            playerGame.elements.caret.classList.remove('typing');
+            playerGame.pause();
+            opponentGame.pause();
+        } else {
+            playerGame.resume();
+            opponentGame.resume();
+            playerGame.updateCaretPosition();
+            opponentGame.updateCaretPosition();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        playerGame.updateCaretPosition();
+        opponentGame.updateCaretPosition();
+    }, { passive: true });
+
     howToPlayToggle.addEventListener('click', () => {
-        howToPlayContent.classList.toggle('hidden');
+        const isHidden = howToPlayContent.classList.toggle('hidden');
+        howToPlayToggle.setAttribute('aria-expanded', String(!isHidden));
+        howToPlayToggle.textContent = isHidden ? 'How to Play ▼' : 'How to Play ▲';
     });
 
     playerInput.addEventListener('keydown', (e) => {
+        if (isGameOver) return;
         if (e.key === 'Enter') {
             e.preventDefault(); // Prevent form submission
             playerGame.handleAttack();
@@ -488,6 +682,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     playerInput.addEventListener('input', () => {
+        if (isGameOver) return;
+
         clearTimeout(typingTimeout);
         playerGame.elements.caret.classList.add('typing');
         typingTimeout = setTimeout(() => { playerGame.elements.caret.classList.remove('typing'); }, 500);
@@ -495,6 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Start WPM timer on first input of the game
         if (playerGame.startTime === null) {
             playerGame.startTime = Date.now();
+            playerGame.totalPausedMs = 0;
             playerGame.wpmInterval = setInterval(() => playerGame.updateWPM(), 1000);
         }
 
@@ -519,7 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const oldTargetCell = allCells[playerGame.currentRowWordIndex];
             if (oldTargetCell) {
                 oldTargetCell.classList.remove('target-word');
-                oldTargetCell.innerHTML = `<span class="typed-chars">${targetWord}</span>`;
+                setCellTypedState(oldTargetCell, targetWord);
             }
 
             playerGame.currentRowWordIndex++;
@@ -538,21 +735,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!targetWord.startsWith(activeTyping)) {
             playerGame.handleMistake();
-            // handleMistake now resets the input for us
+            // handleMistake resets the input for us
         } else {
             const targetCell = playerGame.elements.grid.querySelector('.target-word');
             if (targetCell) {
-                targetCell.innerHTML = `<span class="typed-chars">${activeTyping}</span>${targetWord.substring(activeTyping.length)}`;
+                setCellTypedState(targetCell, activeTyping, targetWord.substring(activeTyping.length));
             }
             playerGame.updateCaretPosition();
         }
     });
 
-    restartBtn.addEventListener('click', () => {
-        location.reload();
-    });
+    restartBtn.addEventListener('click', restartGame);
 
     // --- INITIALIZE GAMES ---
-    playerGame.startGame();
-    opponentGame.startGame();
+    restartGame();
 });

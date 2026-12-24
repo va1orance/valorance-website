@@ -5,9 +5,10 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
   margin: 0;
   padding-top: 5vh;
+  box-sizing: border-box;
 }
 
 #main-title {
@@ -256,4 +257,17 @@ body {
 
 #how-to-play-content li {
   margin-bottom: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret,
+  .word-row,
+  #combo-diff-indicator,
+  #advantage-bar-fill,
+  #danger-bar-fill,
+  #restart-btn,
+  #how-to-play-toggle {
+    animation: none;
+    transition: none;
+  }
 }
