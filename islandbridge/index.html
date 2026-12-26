@@ -21,22 +21,43 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header><a class="brand" href="#"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 16 Q8 2 13 16 T23 16 T33 16 L36 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>IslandBridge</a>
-<nav><a href="../">All projects</a><button id="theme">Light</button><a class="solid" href="https://github.com/va1orance/islandbridge">GitHub ↗</a></nav></header>
+<header>
+<a class="brand" href="#"><svg viewBox="0 0 40 30" aria-hidden="true"><defs><linearGradient id="spectrum"><stop stop-color="#ff76ba"/><stop offset=".48" stop-color="#987aff"/><stop offset="1" stop-color="#23d8bf"/></linearGradient></defs><path d="M3 16 Q8 2 13 16 T23 16 T33 16 L36 19" fill="none" stroke="url(#spectrum)" stroke-width="4" stroke-linecap="round"/></svg>IslandBridge</a>
+<nav><a href="../">All projects</a><button id="theme" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button><a href="https://github.com/va1orance/islandbridge">GitHub ↗</a></nav>
+</header>
 <main>
 <section class="hero">
-<svg id="wave" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
-<defs><linearGradient id="glow"><stop stop-color="#ff669f"/><stop offset=".36" stop-color="#926bff"/><stop offset=".68" stop-color="#339aff"/><stop offset="1" stop-color="#16ebbd"/></linearGradient></defs>
-<g fill="none" stroke="url(#glow)"></g></svg>
-<div class="intro"><div class="eyebrow">Android 16+ &nbsp; / &nbsp; Live Updates</div>
-<h1>Watch your<br><span>uploads flow.</span></h1>
-<p>See how fast your Immich backup is moving. Open the Island for the last minute of activity, then get back to what you were doing.</p>
-<a class="solid" href="#setup">Get started ↓</a> <a class="link" href="https://github.com/va1orance/islandbridge">View source ↗</a></div>
-<figure><img class="pill" src="mini.png" alt="Compact Island with a gradient upload curve" width="426" height="152"><img src="progress.png" width="1380" height="900" alt="IslandBridge sample card showing a 1.42 MB/s upload and a pink to mint speed curve over 60 seconds"><figcaption>Island views &nbsp; · &nbsp; Xiaomi 14 Pro &nbsp; · &nbsp; Sample data</figcaption></figure>
+<div class="intro">
+<div class="eyebrow">Android 16+ <i></i> HyperOS</div>
+<h1>Watch your<br>uploads flow.</h1>
+<p>Follow your Immich backup in the Island. Tap the live graph to see the last minute of upload activity.</p>
+<div class="actions"><a class="solid" href="#setup">Get started <span>↓</span></a><a class="link" href="progress.png">Full screenshot ↗</a></div>
+</div>
+<figure>
+<div class="stage" aria-hidden="true"><div class="phone compact">
+  <div class="display">
+    <div class="wall"></div>
+    <div class="status"><span></span><svg viewBox="0 0 72 14"><path fill="currentColor" d="M0 13V10H3V13M5 13V7H8V13M10 13V4H13V13M15 13V1H18V13M23 4Q32 -4 41 4L32 14Z"/><rect x="47" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="49" y="3" width="16" height="8" rx="1.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" d="M71 5V9"/></svg></div>
+    <img class="island" src="mini.png" alt="" width="426" height="152"><div class="time">09:41</div><div class="date">Wednesday, 16 September</div>
+    <i class="bar"></i>
+  </div>
+</div><div class="phone expanded">
+  <div class="display">
+    <div class="wall"></div>
+    <div class="status"><span>9:41</span><svg viewBox="0 0 72 14"><path fill="currentColor" d="M0 13V10H3V13M5 13V7H8V13M10 13V4H13V13M15 13V1H18V13M23 4Q32 -4 41 4L32 14Z"/><rect x="47" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="49" y="3" width="16" height="8" rx="1.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" d="M71 5V9"/></svg></div>
+    <i class="lens"></i><img class="chart" src="progress.png" alt="" width="1380" height="900">
+    <i class="bar"></i>
+  </div>
+</div></div>
+<figcaption><span class="sr">Phone mockups featuring the compact upload curve and expanded 60-second chart with sample data.</span>
+<div class="switch" role="group" aria-label="Bring a phone to the front" hidden>
+<button data-view="compact" aria-pressed="false">Compact</button><button data-view="expanded" aria-pressed="true">Expanded</button>
+</div></figcaption>
+</figure>
 </section>
-<section id="setup"><div class="eyebrow">On your phone</div><h2>From a glance to a full minute.</h2>
+<section id="setup"><div class="eyebrow">Setup</div><h2>Set up IslandBridge.</h2>
 <div class="steps"><article><b>01</b><h3>Build and install</h3><p>Use the <a href="https://github.com/va1orance/islandbridge#build">build guide</a> to sign your own copy. Enable notifications and Live Updates. Your phone controls the compact layout and color.</p></article>
-<article><b>02</b><h3>Choose what to bridge</h3><p>Notification access lets the app read your notifications. Enable it only if you’re comfortable with that access. Choose Immich, other progress notifications, or both.</p></article>
+<article><b>02</b><h3>Choose what to show</h3><p>Notification access lets the app read your notifications. Enable it only if you’re comfortable with that access. Choose Immich, other progress notifications, or both.</p></article>
 <article><b>03</b><h3>Follow a backup</h3><p>Tap the live notification to open the chart. Drag the card around a floating video. An ≈ marks device-wide traffic estimates, which can include other apps.</p></article></div>
 </section>
 </main>

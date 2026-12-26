@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1300">
+<defs>
+<linearGradient id="base" x2=".8" y2="1"><stop stop-color="#090b1b"/><stop offset=".42" stop-color="#252652"/><stop offset="1" stop-color="#141334"/></linearGradient>
+<linearGradient id="a" x1=".2" y1="0" x2=".75" y2=".87"><stop stop-color="#101225"/><stop offset=".4" stop-color="#47419e"/><stop offset=".6" stop-color="#aea0ff"/><stop offset=".7" stop-color="#eac7ff"/><stop offset=".74" stop-color="#946bdf"/><stop offset="1" stop-color="#171142"/></linearGradient>
+<linearGradient id="b" x1=".12" y1=".25" x2=".7" y2=".86"><stop stop-color="#ffeaff"/><stop offset=".1" stop-color="#e196fb"/><stop offset=".26" stop-color="#925cef"/><stop offset=".44" stop-color="#37288f"/><stop offset=".8" stop-color="#100d26"/></linearGradient>
+<linearGradient id="c" x1=".25" y1=".25" x2=".79" y2=".7"><stop stop-color="#252469"/><stop offset=".22" stop-color="#5452c7"/><stop offset=".45" stop-color="#9fafff"/><stop offset=".56" stop-color="#ede7ff"/><stop offset=".59" stop-color="#af84f8"/><stop offset=".74" stop-color="#3c32a4"/><stop offset="1" stop-color="#121026"/></linearGradient>
+<linearGradient id="d" x1=".25" y1=".05" x2=".71" y2=".82"><stop stop-color="#f5b4ff"/><stop offset=".06" stop-color="#985ce7"/><stop offset=".25" stop-color="#5639c2"/><stop offset=".55" stop-color="#1c1540"/><stop offset=".9" stop-color="#070613"/></linearGradient>
+<radialGradient id="e" cx=".7" cy=".7" r=".8"><stop stop-color="#0e0a24"/><stop offset=".55" stop-color="#171542"/><stop offset=".8" stop-color="#4630a6"/><stop offset=".94" stop-color="#a589ff"/><stop offset="1" stop-color="#edc4ff"/></radialGradient>
+</defs>
+<path fill="url(#base)" d="M0 0H600V1300H0z"/>
+<path fill="url(#a)" d="M-50 230Q420 660 730 415V1340H-50Z"/>
+<path fill="url(#b)" d="M-20 436C250 818 532 336 695 318V1380H-20Z"/>
+<path fill="url(#c)" d="M-40 980C106 432 508 718 660 144V1340H-40Z"/>
+<path fill="url(#d)" d="M-42 1220C20 758 370 654 645 594V1340H-42Z"/>
+<path fill="url(#e)" d="M-50 1430C80 868 516 998 650 401V1450Z"/>
+</svg>
