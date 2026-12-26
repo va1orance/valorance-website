@@ -34,7 +34,7 @@ const check = (name, value) => { assert.ok(value, name); result.checks.push(name
       check(`home ${width}px ${theme}: no horizontal overflow`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       check(`home ${width}px ${theme}: theme applied`, await page.locator('html').getAttribute('data-theme') === theme);
       check(`home ${width}px ${theme}: borderless cards`, await page.locator('.project-card').evaluateAll(cards => cards.every(c => getComputedStyle(c).borderTopWidth === '0px')));
-      check(`home ${width}px ${theme}: four projects in order`, JSON.stringify(await page.locator('.project-card h3').allTextContents()) === JSON.stringify(['TritonLog', 'Learneth', 'Night', 'Typetris']));
+      check(`home ${width}px ${theme}: projects in order`, JSON.stringify(await page.locator('.project-card h3').allTextContents()) === JSON.stringify(['Orbit', 'IslandBridge', 'TritonLog', 'Learneth', 'Night', 'Typetris', 'ドロドロ']));
       check(`home ${width}px ${theme}: project cards link to requested pages`, await page.locator('a.tritonlog-card').getAttribute('href') === 'https://valorance.net/tritionlog' && await page.locator('a.learneth-card').getAttribute('href') === 'https://valorance.net/learneth');
       check(`home ${width}px ${theme}: artwork fits previews`, await page.locator('.tritonlog-preview, .learneth-preview').evaluateAll(previews => previews.every(p => { const a = p.firstElementChild.getBoundingClientRect(), b = p.getBoundingClientRect(); return a.x >= b.x && a.y >= b.y && a.right <= b.right && a.bottom <= b.bottom; })));
       check(`home ${width}px ${theme}: gold project titles`, await page.locator('.project-heading h3').evaluateAll(es => es.every(e => getComputedStyle(e).color === getComputedStyle(document.querySelector('h1 a')).color)));
@@ -124,7 +124,7 @@ const check = (name, value) => { assert.ok(value, name); result.checks.push(name
   const nojs = await browser.newContext({javaScriptEnabled:false});
   const np = await nojs.newPage();
   await np.goto(base + '/', {waitUntil: 'domcontentloaded'});
-  check('projects usable without JS', await np.locator('.project-card').count() === 4);
+  check('projects usable without JS', await np.locator('.project-card').count() === 7);
   await np.locator('.night-card').click();
   check('Night navigates without JS', np.url() === base + '/night/');
   check('no uncaught browser errors', result.errors.length === 0);

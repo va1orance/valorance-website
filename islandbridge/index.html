@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>IslandBridge — Live upload graphs for Android</title>
+<meta name="description" content="Follow Immich backups with a rolling speed graph on Android. Explore the phone preview and source code.">
+<link rel="canonical" href="https://valorance.net/islandbridge/">
+<link rel="icon" href="../val_backgroundless.ico">
+<meta property="og:title" content="IslandBridge — Live upload graphs for Android">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valorance.net/islandbridge/">
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="page.css">
+<script src="page.js" defer></script>
+<meta property="og:image" content="https://valorance.net/assets/islandbridge-website-dark.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="670">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header><a class="brand" href="#"><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M3 16 Q8 2 13 16 T23 16 T33 16 L36 19" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>IslandBridge</a>
+<nav><a href="../">All projects</a><button id="theme">Light</button><a class="solid" href="https://github.com/va1orance/islandbridge">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<svg id="wave" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="glow"><stop stop-color="#ff669f"/><stop offset=".36" stop-color="#926bff"/><stop offset=".68" stop-color="#339aff"/><stop offset="1" stop-color="#16ebbd"/></linearGradient></defs>
+<g fill="none" stroke="url(#glow)"></g></svg>
+<div class="intro"><div class="eyebrow">Android 16+ &nbsp; / &nbsp; Live Updates</div>
+<h1>Watch your<br><span>uploads flow.</span></h1>
+<p>See how fast your Immich backup is moving. Open the Island for the last minute of activity, then get back to what you were doing.</p>
+<a class="solid" href="#setup">Get started ↓</a> <a class="link" href="https://github.com/va1orance/islandbridge">View source ↗</a></div>
+<figure><img class="pill" src="mini.png" alt="Compact Island with a gradient upload curve" width="426" height="152"><img src="progress.png" width="1380" height="900" alt="IslandBridge sample card showing a 1.42 MB/s upload and a pink to mint speed curve over 60 seconds"><figcaption>Island views &nbsp; · &nbsp; Xiaomi 14 Pro &nbsp; · &nbsp; Sample data</figcaption></figure>
+</section>
+<section id="setup"><div class="eyebrow">On your phone</div><h2>From a glance to a full minute.</h2>
+<div class="steps"><article><b>01</b><h3>Build and install</h3><p>Use the <a href="https://github.com/va1orance/islandbridge#build">build guide</a> to sign your own copy. Enable notifications and Live Updates. Your phone controls the compact layout and color.</p></article>
+<article><b>02</b><h3>Choose what to bridge</h3><p>Notification access lets the app read your notifications. Enable it only if you’re comfortable with that access. Choose Immich, other progress notifications, or both.</p></article>
+<article><b>03</b><h3>Follow a backup</h3><p>Tap the live notification to open the chart. Drag the card around a floating video. An ≈ marks device-wide traffic estimates, which can include other apps.</p></article></div>
+</section>
+</main>
+<footer><a href="../">← Valorance</a><a href="progress.png" download>Save sample screenshot ↓</a><a href="https://github.com/va1orance/islandbridge/blob/main/SECURITY.md">Privacy &amp; security ↗</a></footer>
+</body></html>

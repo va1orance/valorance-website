@@ -7,6 +7,7 @@ Static portfolio and project showcase hosted on GitHub Pages at [valorance.net](
 | Path | Project | Description |
 | --- | --- | --- |
 | `/` | **Valorance Homepage** | Main portfolio hub (`index.html`, `style.css`, `script.js`, `theme-init.js`) with scroll-driven liquid SVG logo, dynamic pointer lighting, and light/dark theme persistence. |
+| `/islandbridge/` | **IslandBridge** | Live upload history for Android, including sample captures and a [source build guide](https://github.com/va1orance/islandbridge). |
 | `/orbit/` | **Orbit 3.1** | Product page for Orbit — Mobile Agent OS for Android (`orbit/index.html`, `orbit/orbit.css`, `orbit/orbit.js`, `orbit/theme-init.js`), featuring Snapdragon 8 Gen 3 Hexagon HTP NPU & Adreno OpenCL benchmarks, interactive preview stage, and v3.1 architecture details. Source: [va1orance/orbit](https://github.com/va1orance/orbit). |
 | `/tritonlog/` | **TritonLog** | Landing page and interactive screenshot showcase for the UCSD campus dining, nutrition, and workout Android app (`tritonlog/index.html`, `tritonlog/styles.css`, `tritonlog/assets/site.js`). Source: [va1orance/tritonlog](https://github.com/va1orance/tritonlog). |
 | `/learneth/` | **Learneth** | Open-source active learning workspace showcase and live interactive web demo (`learneth/index.html`, `learneth/demo/index.html`). Source: [va1orance/learneth-website](https://github.com/va1orance/learneth-website). |
