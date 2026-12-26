@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valorance.net/orbit/">
 <meta property="og:title" content="Orbit 3.1 — Mobile Agent OS for Android">
-<meta property="og:description" content="Up to 64.8 tok/s decode and 1,816 tok/s prefill on Hexagon HTP NPU. 35+ tools, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, 0% screen-off wake word, +67ms lockscreen launch, and Termux CLI Bridge.">
+<meta property="og:description" content="Up to 64.8 tok/s decode and 1,816 tok/s prefill on Hexagon HTP NPU. 35+ tools, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, +67ms lockscreen launch, and Termux CLI Bridge.">
 <script src="theme-init.js"></script>
 <link rel="stylesheet" href="orbit.css">
 <script src="orbit.js" defer></script>
@@ -40,16 +40,16 @@
 
 <main>
   <section class="hero">
-    <canvas id="orbit-canvas" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
-      <p class="hero-kicker reveal">Orbit 3.1 · Mobile Agent OS</p>
-      <h1 class="reveal d1">Your phone’s Agent OS.<br><em>Actually native.</em></h1>
-      <p class="hero-sub reveal d2">Hexagon NPU speed. 35+ native tools with Web Search, Jina &amp; Firecrawl. Persistent <code>MEMORY.md</code> &amp; <code>SKILL.md</code> playbooks, <code>AlarmManager</code> cron, Keystore AES-256-GCM security, and Termux CLI Bridge.</p>
-      <div class="hero-actions reveal d3">
-        <a class="btn-solid" href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">Explore on GitHub</a>
-        <a class="btn-link" href="#silicon">See live benchmarks ›</a>
+      <div class="folio"><span>Android voice assistant</span><span>Local + Cloud</span><span>Orbit / 3.1</span></div>
+      <div class="print">
+        <h1>ORBIT</h1>
+        <img src="signal.webp" width="1983" height="793" fetchpriority="high" alt="A satellite trail crosses a vermilion sun over Tokyo at dusk">
       </div>
-
+      <div class="legend">
+        <p>Set a timer, cue a playlist or run a routine.<br>Choose what stays on your phone.</p>
+        <a href="#experience">Try the demo ↓</a>
+      </div>
       <div class="metrics-strip reveal d3">
         <div class="metric-cell">
           <div class="metric-num"><span>64.8</span> tok/s</div>
@@ -75,8 +75,8 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-eyebrow">Live Interaction</div>
-        <h2>Hold power. Tap Bluetooth.<br>Ready in +67ms.</h2>
-        <p>Launch straight over the lockscreen or via Bluetooth headset button &amp; mic with 0% screen-off wake word drain. Local NPU handles instant control; complex workflows route through web tools, cron, or Termux.</p>
+        <h2>Hold power. Speak.<br>See what happens.</h2>
+        <p>Choose a sample request to see which tools Orbit uses and whether it needs a cloud model.</p>
       </div>
 
       <div class="stage-grid">
@@ -161,11 +161,19 @@
         </div>
         <div class="b-row" data-tg="30.3" data-pp="1168">
           <div>
-            <div class="b-name">Qwen3.5-2B (Q4_0) · Daily Driver</div>
-            <div class="b-sub">Hexagon HTP NPU · 1.1 GiB · 4/4 flawless tools</div>
+            <div class="b-name">Qwen3.5-2B (Q4_0)</div>
+            <div class="b-sub">Hexagon HTP NPU · 1.1 GiB</div>
           </div>
           <div class="b-track"><div class="b-fill"></div></div>
           <div class="b-val">30.3 tok/s</div>
+        </div>
+        <div class="b-row" data-tg="14.8" data-pp="68.5">
+          <div>
+            <div class="b-name">Qwen3.5-4B (Q4_0)</div>
+            <div class="b-sub">Hexagon HTP NPU · 2.4 GiB · Short prompt</div>
+          </div>
+          <div class="b-track"><div class="b-fill"></div></div>
+          <div class="b-val">14.8 tok/s</div>
         </div>
         <div class="b-row" data-tg="12.3" data-pp="29">
           <div>
@@ -183,7 +191,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div class="sec-eyebrow">Mobile Agent OS · v3.1</div>
-        <h2>One app. Full Agent OS.</h2>
+        <h2>From words to actions.</h2>
         <p>No Tasker. No fragile glue scripts. Orbit 3.1 unifies 35+ native tools, live web extraction, persistent Markdown memory and skills, exact cron scheduling, and Termux CLI bridging inside a hardware-encrypted Android runtime.</p>
       </div>
 

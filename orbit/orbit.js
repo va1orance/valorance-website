@@ -3,7 +3,6 @@
 
   // Theme switcher
   const btn = document.getElementById('theme-toggle');
-  let redrawCanvas = () => {};
 
   function syncTheme() {
     const t = document.documentElement.getAttribute('data-theme') || 'dark';
@@ -16,106 +15,7 @@
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('orbit-theme', next); } catch (_) {}
       syncTheme();
-      redrawCanvas();
     });
-  }
-
-  // Subtle architectural orbital canvas in hero — pauses on hidden tab, offscreen, or reduced motion
-  const canvas = document.getElementById('orbit-canvas');
-  const heroSection = document.querySelector('.hero');
-  const ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
-  const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-
-  if (ctx) {
-    let w = 0;
-    let h = 0;
-    let rafId = 0;
-    let heroVisible = true;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const t0 = performance.now();
-
-    function isReducedMotion() {
-      return !!(reducedMotionQuery && reducedMotionQuery.matches);
-    }
-
-    function renderFrame(now) {
-      const dt = (now - t0) * 0.00022;
-      ctx.clearRect(0, 0, w, h);
-      const dark = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark';
-      const cx = w * 0.5;
-      const cy = h * 0.44;
-      const base = Math.min(w, h) * 0.34;
-      for (let i = 0; i < 3; i++) {
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(dt * (i % 2 ? -0.7 : 0.9) + i * 0.9);
-        ctx.scale(1.45, 0.52);
-        ctx.beginPath();
-        ctx.arc(0, 0, base * (0.72 + i * 0.24), 0, Math.PI * 2);
-        ctx.strokeStyle = dark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        const ang = dt * (2.4 - i * 0.55) + i * 2.1;
-        const sx = Math.cos(ang) * base * (0.72 + i * 0.24);
-        const sy = Math.sin(ang) * base * (0.72 + i * 0.24);
-        ctx.beginPath();
-        ctx.arc(sx, sy, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = i === 0 ? '#30d158' : (i === 1 ? '#2997ff' : (dark ? '#f5f5f7' : '#1d1d1f'));
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
-    function stopCanvas() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    }
-
-    function loop(now) {
-      rafId = 0;
-      if (document.hidden || !heroVisible || isReducedMotion()) return;
-      renderFrame(now);
-      rafId = requestAnimationFrame(loop);
-    }
-
-    function syncCanvasLoop() {
-      if (document.hidden || !heroVisible || isReducedMotion()) {
-        stopCanvas();
-        if (isReducedMotion() && !document.hidden) renderFrame(t0);
-        return;
-      }
-      if (!rafId) rafId = requestAnimationFrame(loop);
-    }
-
-    function resize() {
-      w = canvas.offsetWidth;
-      h = canvas.offsetHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      renderFrame(isReducedMotion() ? t0 : performance.now());
-    }
-
-    redrawCanvas = () => {
-      if (isReducedMotion()) renderFrame(t0);
-    };
-
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', syncCanvasLoop);
-    if (reducedMotionQuery && reducedMotionQuery.addEventListener) {
-      reducedMotionQuery.addEventListener('change', syncCanvasLoop);
-    }
-    if (heroSection && 'IntersectionObserver' in window) {
-      const heroObserver = new IntersectionObserver((entries) => {
-        heroVisible = entries[0] ? entries[0].isIntersecting : true;
-        syncCanvasLoop();
-      }, { threshold: 0.01 });
-      heroObserver.observe(heroSection);
-    }
-    syncCanvasLoop();
   }
 
   // Scroll reveals + benchmark bar animations
