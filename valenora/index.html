@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="description" content="Valenora is a Mobile Agent OS for Android featuring Snapdragon 8 Gen 3 Hexagon HTP NPU inference, 35+ tools, Web Search/Jina/Firecrawl, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, and Termux Subscription CLI Bridge.">
+<title>Valenora — Intelligence on your silicon.</title>
+<link rel="icon" href="../val_backgroundless.ico" type="image/x-icon">
+<link rel="canonical" href="https://valorance.net/valenora/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valorance.net/valenora/">
+<meta property="og:title" content="Valenora — Mobile Agent OS for Android">
+<meta property="og:description" content="Up to 64.8 tok/s decode and 1,816 tok/s prefill on Hexagon HTP NPU. 35+ tools, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, +67ms lockscreen launch, and Termux CLI Bridge.">
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="valenora.css">
+<script src="valenora.js" defer></script>
+<meta property="og:image" content="https://valorance.net/assets/valenora-website-dark.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="670">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#">Valenora</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#experience">Experience</a>
+      <a href="#silicon">Silicon</a>
+      <a href="#agent-os">Agent OS</a>
+      <a href="../">All projects</a>
+    </nav>
+    <div class="nav-right">
+      <button id="theme-toggle" class="nav-btn" type="button">Light</button>
+      <a class="nav-cta" href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="product-tag">Valenora · Android</p>
+        <h1>Intelligence that runs<br>on your silicon.</h1>
+        <p class="hero-sub">A mobile Agent OS powered by Snapdragon Hexagon HTP NPU, 35+ native tools, and hardware-encrypted local memory.</p>
+        <div class="hero-actions">
+          <a class="cta-primary" href="#experience">See it in action</a>
+          <a class="cta-link" href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">Explore on GitHub ›</a>
+        </div>
+      </div>
+
+      <figure class="cinema-frame">
+        <img src="signal.webp" width="1983" height="793" fetchpriority="high" alt="A satellite trail crosses a vermilion sun over Tokyo at dusk">
+      </figure>
+
+      <div class="metrics-strip reveal">
+        <div class="metric-cell">
+          <div class="metric-num">64.8<span> tok/s</span></div>
+          <div class="metric-lbl">Peak Hexagon HTP NPU decode</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">1,816<span> tok/s</span></div>
+          <div class="metric-lbl">Measured NPU prompt prefill</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">35+</div>
+          <div class="metric-lbl">Native, web, cron &amp; Termux tools</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num">+67<span>ms</span></div>
+          <div class="metric-lbl">Lockscreen cold-to-ready launch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="chapter surface">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Hold power. Speak.<br>Watch it execute.</h2>
+        <p>Choose a request to see how Valenora routes between on-device NPU inference, live web tools, exact cron scheduling, and Termux.</p>
+      </div>
+
+      <div class="stage-grid">
+        <div class="scenario-list reveal">
+          <button class="scenario-btn" type="button" aria-pressed="true" data-sc="lockscreen">
+            <div class="scenario-title">“Set a 5 minute timer for pasta”</div>
+            <div class="scenario-desc">Launches in +67ms over the lockscreen or Bluetooth mic. Runs Qwen3.5-2B on Hexagon HTP with zero cloud round-trip.</div>
+            <span class="scenario-meta">Hexagon NPU · 30.3 tok/s · +67ms</span>
+          </button>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="research">
+            <div class="scenario-title">“Summarize the latest Snapdragon NPU release notes”</div>
+            <div class="scenario-desc">Chains Web Search, Jina Reader, and Firecrawl extraction, then writes durable facts to MEMORY.md.</div>
+            <span class="scenario-meta">Web Search · Jina · Firecrawl · MEMORY.md</span>
+          </button>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="cron">
+            <div class="scenario-title">“Every weekday at 7:30 AM, check traffic and read my brief”</div>
+            <div class="scenario-desc">Compiles a reusable SKILL.md playbook and schedules an exact Android AlarmManager cron job with 0% idle drain.</div>
+            <span class="scenario-meta">AlarmManager Cron · SKILL.md</span>
+          </button>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="termux">
+            <div class="scenario-title">“Run my repo tests in Termux and summarize failures”</div>
+            <div class="scenario-desc">Bridges into your on-device Termux CLI using credentials encrypted in Android Keystore AES-256-GCM.</div>
+            <span class="scenario-meta">Termux CLI Bridge · AES-256-GCM</span>
+          </button>
+        </div>
+
+        <div class="phone-stage reveal">
+          <div class="phone-shell" aria-label="Interactive Valenora phone preview">
+            <div class="phone-inner">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-bar">
+                <strong>Valenora</strong>
+                <span id="ph-route" class="phone-route">HEXAGON NPU · +67ms</span>
+              </div>
+              <div class="phone-body" id="ph-body"></div>
+              <div class="phone-composer">
+                <span>Ask Valenora or hold power…</span>
+                <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="silicon" class="chapter">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Tuned to the metal.</h2>
+        <p>Measured head-to-head on Xiaomi 14 Pro (Snapdragon 8 Gen 3). Spin-polling and batched Hexagon HTP dispatches deliver desktop-class prompt speeds.</p>
+      </div>
+
+      <div class="bench-toolbar reveal" role="group" aria-label="Benchmark metric">
+        <button class="seg-btn" type="button" aria-pressed="true" data-metric="tg">Token Generation</button>
+        <button class="seg-btn" type="button" aria-pressed="false" data-metric="pp">Prompt Prefill</button>
+      </div>
+
+      <div class="bench-list reveal" id="bench-list">
+        <div class="b-row" data-tg="64.8" data-pp="1816">
+          <div>
+            <div class="b-name">Qwen3.5-0.8B (Q4_0)</div>
+            <div class="b-sub">Hexagon HTP NPU · 484 MB · 95% DRAM ceiling</div>
+          </div>
+          <div class="b-track"><div class="b-fill"></div></div>
+          <div class="b-val">64.8 tok/s</div>
+        </div>
+        <div class="b-row" data-tg="38.7" data-pp="151">
+          <div>
+            <div class="b-name">Ternary-Bonsai-2-2B (Q2_0)</div>
+            <div class="b-sub">Adreno 750 OpenCL · DP4A=0 fix · 4/4 tools</div>
+          </div>
+          <div class="b-track"><div class="b-fill gpu"></div></div>
+          <div class="b-val">38.7 tok/s</div>
+        </div>
+        <div class="b-row" data-tg="36.2" data-pp="1693">
+          <div>
+            <div class="b-name">LFM3-1.7B (QAD-Q4_0)</div>
+            <div class="b-sub">Hexagon HTP NPU · 0.9 GiB · 4/4 tools</div>
+          </div>
+          <div class="b-track"><div class="b-fill"></div></div>
+          <div class="b-val">36.2 tok/s</div>
+        </div>
+        <div class="b-row" data-tg="30.3" data-pp="1168">
+          <div>
+            <div class="b-name">Qwen3.5-2B (Q4_0)</div>
+            <div class="b-sub">Hexagon HTP NPU · 1.1 GiB</div>
+          </div>
+          <div class="b-track"><div class="b-fill"></div></div>
+          <div class="b-val">30.3 tok/s</div>
+        </div>
+        <div class="b-row" data-tg="14.8" data-pp="68.5">
+          <div>
+            <div class="b-name">Qwen3.5-4B (Q4_0)</div>
+            <div class="b-sub">Hexagon HTP NPU · 2.4 GiB · Short prompt</div>
+          </div>
+          <div class="b-track"><div class="b-fill"></div></div>
+          <div class="b-val">14.8 tok/s</div>
+        </div>
+        <div class="b-row" data-tg="12.3" data-pp="29">
+          <div>
+            <div class="b-name">Ternary-Bonsai-2-9B (Q2_0)</div>
+            <div class="b-sub">Adreno 750 OpenCL · FA=OFF (+78% vs AUTO)</div>
+          </div>
+          <div class="b-track"><div class="b-fill gpu"></div></div>
+          <div class="b-val">12.3 tok/s</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agent-os" class="chapter surface">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>From words to actions.</h2>
+        <p>35+ native tools, live web extraction, persistent Markdown memory and skills, exact cron scheduling, and Termux CLI bridging inside a hardware-encrypted Android runtime.</p>
+      </div>
+
+      <div class="bento">
+        <article class="tile span-7 reveal">
+          <h3>35+ native &amp; web tools.</h3>
+          <p>Both local Hexagon NPU models and cloud models call structured tools with haptic confirmation cards — spanning Android intents, UI automation, Web Search, Jina Reader, and Firecrawl.</p>
+          <div class="tool-tags">
+            <code>web_search</code><code>jina_read</code><code>firecrawl_scrape</code><code>memory_write</code>
+            <code>skill_run</code><code>schedule_cron</code><code>termux_exec</code><code>play_music</code>
+            <code>media_control</code><code>set_volume</code><code>set_timer</code><code>set_alarm</code>
+            <code>navigate</code><code>open_app</code><code>flashlight</code><code>send_sms</code>
+            <code>call</code><code>calendar_event</code><code>ui_click</code><code>ui_type</code>
+          </div>
+        </article>
+
+        <article class="tile span-5 reveal">
+          <h3>Built for daily carry.</h3>
+          <p>Hardware-rooted privacy and zero idle battery drain, without giving up instant voice access.</p>
+          <ul class="spec-list">
+            <li><span>Encryption</span><strong>Keystore AES-256-GCM</strong></li>
+            <li><span>Lockscreen launch</span><strong>+67ms cold-to-ready</strong></li>
+            <li><span>Screen-off wake</span><strong>0% battery drain</strong></li>
+            <li><span>Hands-free audio</span><strong>Bluetooth button &amp; mic</strong></li>
+          </ul>
+        </article>
+
+        <article class="tile span-12 reveal">
+          <div class="split-tile">
+            <div>
+              <h3>Self-extending playbooks.</h3>
+              <p>Valenora keeps <code>AGENT.md</code>, <code>MEMORY.md</code>, and <code>SKILL.md</code> synced on-device. When Valenora can’t do something yet, it compiles a reusable native macro or exact <code>AlarmManager</code> routine.</p>
+            </div>
+            <pre class="agent-code"><strong>[[CREATE_ABILITY]]</strong>
+{
+  "name": <em>"open_liked_songs"</em>,
+  "kind": <em>"macro"</em>,
+  "steps": [
+    { "type": "launch_app",    "app": "Spotify" },
+    { "type": "wait_for_text", "text": "Your Library" },
+    { "type": "click_text",    "text": "Liked Songs" }
+  ]
+}
+<strong>[[/CREATE_ABILITY]]</strong></pre>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Valenora · Built by Valorance</span>
+    <div class="foot-links">
+      <a href="../">valorance.net</a>
+      <a href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -13,7 +13,7 @@
     btn.addEventListener('click', () => {
       const next = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('orbit-theme', next); } catch (_) {}
+      try { localStorage.setItem('valenora-theme', next); } catch (_) {}
       syncTheme();
     });
   }
@@ -61,7 +61,7 @@
     });
   });
 
-  // Interactive phone stage (Orbit v3.1 scenarios)
+  // Interactive phone stage (Valenora v3.1 scenarios)
   const scenarios = {
     lockscreen: {
       route: 'HEXAGON NPU · +67ms', cloud: false,
