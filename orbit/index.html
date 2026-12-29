@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="description" content="Orbit 3.1 is a Mobile Agent OS for Android featuring Snapdragon 8 Gen 3 Hexagon HTP NPU inference, 35+ tools, Web Search/Jina/Firecrawl, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, and Termux Subscription CLI Bridge.">
-<title>Orbit 3.1 — Mobile Agent OS for Android</title>
+<title>Orbit 3.1 — Intelligence on your silicon.</title>
 <link rel="icon" href="../val_backgroundless.ico" type="image/x-icon">
 <link rel="canonical" href="https://valorance.net/orbit/">
 <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 <body>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="#"><span class="brand-ring" aria-hidden="true"></span>Orbit</a>
+    <a class="brand" href="#">Orbit <span>3.1</span></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#experience">Experience</a>
       <a href="#silicon">Silicon</a>
@@ -40,80 +40,86 @@
 
 <main>
   <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="folio"><span>Android voice assistant</span><span>Local + Cloud</span><span>Orbit / 3.1</span></div>
-      <div class="print">
-        <h1>ORBIT</h1>
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="product-tag">Orbit 3.1 · Android</p>
+        <h1>Intelligence that runs<br>on your silicon.</h1>
+        <p class="hero-sub">A mobile Agent OS powered by Snapdragon Hexagon HTP NPU, 35+ native tools, and hardware-encrypted local memory.</p>
+        <div class="hero-actions">
+          <a class="cta-primary" href="#experience">See it in action</a>
+          <a class="cta-link" href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">Explore on GitHub ›</a>
+        </div>
+      </div>
+
+      <figure class="cinema-frame">
         <img src="signal.webp" width="1983" height="793" fetchpriority="high" alt="A satellite trail crosses a vermilion sun over Tokyo at dusk">
-      </div>
-      <div class="legend">
-        <p>Set a timer, cue a playlist or run a routine.<br>Choose what stays on your phone.</p>
-        <a href="#experience">Try the demo ↓</a>
-      </div>
-      <div class="metrics-strip reveal d3">
+      </figure>
+
+      <div class="metrics-strip reveal">
         <div class="metric-cell">
-          <div class="metric-num"><span>64.8</span> tok/s</div>
+          <div class="metric-num">64.8<span> tok/s</span></div>
           <div class="metric-lbl">Peak Hexagon HTP NPU decode</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-num"><span>1,816</span> tok/s</div>
+          <div class="metric-num">1,816<span> tok/s</span></div>
           <div class="metric-lbl">Measured NPU prompt prefill</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-num"><span>35+</span> tools</div>
-          <div class="metric-lbl">Native, web, cron &amp; Termux</div>
+          <div class="metric-num">35+</div>
+          <div class="metric-lbl">Native, web, cron &amp; Termux tools</div>
         </div>
         <div class="metric-cell">
-          <div class="metric-num"><span>+67</span>ms</div>
-          <div class="metric-lbl">Lockscreen launch latency</div>
+          <div class="metric-num">+67<span>ms</span></div>
+          <div class="metric-lbl">Lockscreen cold-to-ready launch</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="experience" class="stage-bg">
+  <section id="experience" class="chapter surface">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-eyebrow">Live Interaction</div>
-        <h2>Hold power. Speak.<br>See what happens.</h2>
-        <p>Choose a sample request to see which tools Orbit uses and whether it needs a cloud model.</p>
+        <h2>Hold power. Speak.<br>Watch it execute.</h2>
+        <p>Choose a request to see how Orbit routes between on-device NPU inference, live web tools, exact cron scheduling, and Termux.</p>
       </div>
 
       <div class="stage-grid">
         <div class="scenario-list reveal">
           <button class="scenario-btn" type="button" aria-pressed="true" data-sc="lockscreen">
             <div class="scenario-title">“Set a 5 minute timer for pasta”</div>
-            <div class="scenario-desc">Triggers in +67ms over the lockscreen or via Bluetooth button &amp; mic. Runs Qwen3.5-2B on Hexagon HTP NPU with zero cloud round-trip.</div>
-            <span class="scenario-meta">HEXAGON NPU · 30.3 tok/s · +67ms LAUNCH</span>
+            <div class="scenario-desc">Launches in +67ms over the lockscreen or Bluetooth mic. Runs Qwen3.5-2B on Hexagon HTP with zero cloud round-trip.</div>
+            <span class="scenario-meta">Hexagon NPU · 30.3 tok/s · +67ms</span>
           </button>
           <button class="scenario-btn" type="button" aria-pressed="false" data-sc="research">
             <div class="scenario-title">“Summarize the latest Snapdragon NPU release notes”</div>
-            <div class="scenario-desc">Chains Web Search, Jina Reader, and Firecrawl extraction, then persists durable takeaways into your on-device MEMORY.md.</div>
-            <span class="scenario-meta cloud">WEB SEARCH · JINA · FIRECRAWL · MEMORY.MD</span>
+            <div class="scenario-desc">Chains Web Search, Jina Reader, and Firecrawl extraction, then writes durable facts to MEMORY.md.</div>
+            <span class="scenario-meta">Web Search · Jina · Firecrawl · MEMORY.md</span>
           </button>
           <button class="scenario-btn" type="button" aria-pressed="false" data-sc="cron">
             <div class="scenario-title">“Every weekday at 7:30 AM, check traffic and read my brief”</div>
-            <div class="scenario-desc">Compiles a reusable SKILL.md routine and schedules an exact Android AlarmManager cron job with zero background polling.</div>
-            <span class="scenario-meta">ALARMMANAGER CRON · SKILL.MD · 0% IDLE DRAIN</span>
+            <div class="scenario-desc">Compiles a reusable SKILL.md playbook and schedules an exact Android AlarmManager cron job with 0% idle drain.</div>
+            <span class="scenario-meta">AlarmManager Cron · SKILL.md</span>
           </button>
           <button class="scenario-btn" type="button" aria-pressed="false" data-sc="termux">
             <div class="scenario-title">“Run my repo tests in Termux and summarize failures”</div>
-            <div class="scenario-desc">Routes through the Termux Subscription CLI Bridge using credentials encrypted in Android Keystore AES-256-GCM.</div>
-            <span class="scenario-meta cloud">TERMUX CLI BRIDGE · KEYSTORE AES-256-GCM</span>
+            <div class="scenario-desc">Bridges into your on-device Termux CLI using credentials encrypted in Android Keystore AES-256-GCM.</div>
+            <span class="scenario-meta">Termux CLI Bridge · AES-256-GCM</span>
           </button>
         </div>
 
-        <div class="phone-shell reveal d1" aria-label="Interactive Orbit preview">
-          <div class="phone-inner">
-            <div class="phone-island" aria-hidden="true"></div>
-            <div class="phone-bar">
-              <strong>Orbit 3.1</strong>
-              <span id="ph-route" class="phone-route">HEXAGON NPU · +67ms</span>
-            </div>
-            <div class="phone-body" id="ph-body"></div>
-            <div class="phone-composer">
-              <span>Ask Orbit, tap Bluetooth, or hold power…</span>
-              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="phone-stage reveal">
+          <div class="phone-shell" aria-label="Interactive Orbit phone preview">
+            <div class="phone-inner">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-bar">
+                <strong>Orbit 3.1</strong>
+                <span id="ph-route" class="phone-route">HEXAGON NPU · +67ms</span>
+              </div>
+              <div class="phone-body" id="ph-body"></div>
+              <div class="phone-composer">
+                <span>Ask Orbit or hold power…</span>
+                <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
             </div>
           </div>
         </div>
@@ -121,17 +127,16 @@
     </div>
   </section>
 
-  <section id="silicon">
+  <section id="silicon" class="chapter">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-eyebrow">Measured on Xiaomi 14 Pro</div>
         <h2>Tuned to the metal.</h2>
-        <p>Every backend was benchmarked head-to-head on Snapdragon 8 Gen 3. Spin-polling and batched Hexagon HTP dispatches deliver NPU efficiency with desktop-class prompt speeds.</p>
+        <p>Measured head-to-head on Xiaomi 14 Pro (Snapdragon 8 Gen 3). Spin-polling and batched Hexagon HTP dispatches deliver desktop-class prompt speeds.</p>
       </div>
 
       <div class="bench-toolbar reveal" role="group" aria-label="Benchmark metric">
-        <button class="seg-btn" type="button" aria-pressed="true" data-metric="tg">Token Generation (tok/s)</button>
-        <button class="seg-btn" type="button" aria-pressed="false" data-metric="pp">Prompt Prefill (tok/s)</button>
+        <button class="seg-btn" type="button" aria-pressed="true" data-metric="tg">Token Generation</button>
+        <button class="seg-btn" type="button" aria-pressed="false" data-metric="pp">Prompt Prefill</button>
       </div>
 
       <div class="bench-list reveal" id="bench-list">
@@ -187,69 +192,55 @@
     </div>
   </section>
 
-  <section id="agent-os" class="stage-bg">
+  <section id="agent-os" class="chapter surface">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="sec-eyebrow">Mobile Agent OS · v3.1</div>
         <h2>From words to actions.</h2>
-        <p>No Tasker. No fragile glue scripts. Orbit 3.1 unifies 35+ native tools, live web extraction, persistent Markdown memory and skills, exact cron scheduling, and Termux CLI bridging inside a hardware-encrypted Android runtime.</p>
+        <p>35+ native tools, live web extraction, persistent Markdown memory and skills, exact cron scheduling, and Termux CLI bridging inside a hardware-encrypted Android runtime.</p>
       </div>
 
       <div class="bento">
         <article class="tile span-7 reveal">
-          <div class="tile-kicker">35+ Native &amp; Web Tools</div>
-          <h3>Device intents, UI control &amp; live web extraction.</h3>
-          <p>Both local Hexagon NPU models and cloud models call structured tools with haptic confirmation cards — spanning Android system intents, accessibility UI automation, Web Search, Jina Reader, and Firecrawl.</p>
+          <h3>35+ native &amp; web tools.</h3>
+          <p>Both local Hexagon NPU models and cloud models call structured tools with haptic confirmation cards — spanning Android intents, UI automation, Web Search, Jina Reader, and Firecrawl.</p>
           <div class="tool-tags">
             <code>web_search</code><code>jina_read</code><code>firecrawl_scrape</code><code>memory_write</code>
             <code>skill_run</code><code>schedule_cron</code><code>termux_exec</code><code>play_music</code>
             <code>media_control</code><code>set_volume</code><code>set_timer</code><code>set_alarm</code>
             <code>navigate</code><code>open_app</code><code>flashlight</code><code>send_sms</code>
             <code>call</code><code>calendar_event</code><code>ui_click</code><code>ui_type</code>
-            <code>ui_global</code><code>read_screen</code>
           </div>
         </article>
 
-        <article class="tile span-5 reveal d1">
-          <div class="tile-kicker">Hardware, Power &amp; Security</div>
-          <h3>Built for always-on daily carry.</h3>
-          <p>Engineered for zero background tax and hardware-rooted privacy without sacrificing instant voice access.</p>
+        <article class="tile span-5 reveal">
+          <h3>Built for daily carry.</h3>
+          <p>Hardware-rooted privacy and zero idle battery drain, without giving up instant voice access.</p>
           <ul class="spec-list">
-            <li><span>Secret encryption</span><strong>Keystore AES-256-GCM</strong></li>
+            <li><span>Encryption</span><strong>Keystore AES-256-GCM</strong></li>
             <li><span>Lockscreen launch</span><strong>+67ms cold-to-ready</strong></li>
-            <li><span>Screen-off wake word</span><strong>0% battery drain</strong></li>
+            <li><span>Screen-off wake</span><strong>0% battery drain</strong></li>
             <li><span>Hands-free audio</span><strong>Bluetooth button &amp; mic</strong></li>
           </ul>
         </article>
 
-        <article class="tile span-6 reveal">
-          <div class="tile-kicker">Persistent Memory &amp; Cron</div>
-          <h3><code>MEMORY.md</code>, <code>SKILL.md</code> &amp; <code>AlarmManager</code>.</h3>
-          <p>Orbit stores durable user preferences and facts in human-readable <code>MEMORY.md</code>, loads modular workflows from <code>SKILL.md</code> playbooks, and executes scheduled routines via Android’s exact <code>AlarmManager</code> cron engine.</p>
-        </article>
-
-        <article class="tile span-6 reveal d1">
-          <div class="tile-kicker">Developer Bridge</div>
-          <h3>Termux Subscription CLI Bridge.</h3>
-          <p>Connect Orbit directly to your on-device Termux environment and subscription coding CLIs. Run shell workflows, inspect repositories, or delegate multi-step terminal tasks by voice from anywhere.</p>
-        </article>
-
         <article class="tile span-12 reveal">
-          <div class="tile-kicker">Self-Extending Playbooks</div>
-          <h3>When Orbit can’t do something yet, it writes the skill.</h3>
-          <p>Orbit keeps <code>AGENT.md</code>, <code>MEMORY.md</code>, and <code>SKILL.md</code> synced with your installed apps and saved routines. Ask for a new workflow and it compiles a reusable native macro executed by <code>OrbitAutomationService</code> — or schedules it via <code>AlarmManager</code>.</p>
-<pre class="agent-code"><strong>[[CREATE_ABILITY]]</strong>
+          <div class="split-tile">
+            <div>
+              <h3>Self-extending playbooks.</h3>
+              <p>Orbit keeps <code>AGENT.md</code>, <code>MEMORY.md</code>, and <code>SKILL.md</code> synced on-device. When Orbit can’t do something yet, it compiles a reusable native macro or exact <code>AlarmManager</code> routine.</p>
+            </div>
+            <pre class="agent-code"><strong>[[CREATE_ABILITY]]</strong>
 {
   "name": <em>"open_liked_songs"</em>,
   "kind": <em>"macro"</em>,
   "steps": [
     { "type": "launch_app",    "app": "Spotify" },
     { "type": "wait_for_text", "text": "Your Library" },
-    { "type": "click_text",    "text": "Your Library" },
     { "type": "click_text",    "text": "Liked Songs" }
   ]
 }
 <strong>[[/CREATE_ABILITY]]</strong></pre>
+          </div>
         </article>
       </div>
     </div>

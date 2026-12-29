@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-accent="amber">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Valorance Vista — Widget-first Android launcher</title>
-<meta name="description" content="A calm, widget-first Android launcher with blended live panels, drag-to-resize side-by-side widgets, adaptive colors, and zero internet permission.">
+<title>Valorance Vista — Your home screen, already open.</title>
+<meta name="description" content="A minimalist, widget-first Android launcher with blended live panels, drag-to-resize side-by-side widgets, adaptive colors, and zero internet permission.">
 <link rel="canonical" href="https://valorance.net/vista/">
 <link rel="icon" href="../val_backgroundless.ico">
-<meta property="og:title" content="Valorance Vista — Widget-first Android launcher">
-<meta property="og:description" content="Your home, already open. Blended live widgets, curved week rail, drag-to-resize panels, and zero internet permission.">
+<meta property="og:title" content="Valorance Vista — Your home screen, already open.">
+<meta property="og:description" content="Blended live widgets, drag-to-resize side-by-side panels, curved week rail, and inline search. Zero internet permission.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://valorance.net/vista/">
 <script src="theme-init.js"></script>
@@ -18,188 +18,220 @@
 <script src="page.js" defer></script>
 </head>
 <body>
-<div class="horizon" aria-hidden="true"></div>
-<header class="shell">
-  <a class="brand" href="#">
-    <svg viewBox="0 0 44 26" aria-hidden="true">
-      <path d="M2 18 C11 18 14 7 22 7 C30 7 33 20 42 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="22" cy="7" r="4" class="brand-dot"/>
-      <circle cx="22" cy="7" r="1.5" class="brand-core"/>
-    </svg>
-    <span>Valorance Vista</span>
-  </a>
-  <nav>
-    <a href="../">Valorance</a>
-    <a href="#editions">Editions</a>
-    <a href="https://github.com/va1orance/vista">GitHub ↗</a>
-    <button id="theme" type="button" aria-label="Toggle color theme">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" fill="none" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor"/></svg>
-    </button>
-  </nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">Valorance Vista</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#widgets">Widgets</a>
+      <a href="#editions">Editions</a>
+      <a href="../">All projects</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle color theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg>
+      </button>
+      <a class="pill-cta" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download</a>
+    </div>
+  </div>
 </header>
 
-<main class="shell">
+<main>
   <section class="hero">
-    <div class="editorial">
-      <p class="eyebrow">Android 11+ · Jetpack Compose · Zero Internet Permission</p>
-      <h1>Your home,<br><em>already open.</em></h1>
-      <p class="lede">Vista replaces icon grids with blended live widgets, a curved week rail, and an inline search bar. Long-press any widget to drag its height or snap panels side-by-side.</p>
-
-      <div class="palette-bar" role="group" aria-label="Try Vista adaptive accent colors">
-        <span class="palette-label">Accent</span>
-        <button class="swatch" data-accent="amber" aria-pressed="true" aria-label="Amber"></button>
-        <button class="swatch" data-accent="coral" aria-pressed="false" aria-label="Coral"></button>
-        <button class="swatch" data-accent="lavender" aria-pressed="false" aria-label="Lavender"></button>
-        <button class="swatch" data-accent="sky" aria-pressed="false" aria-label="Sky"></button>
-        <button class="swatch" data-accent="mint" aria-pressed="false" aria-label="Mint"></button>
+    <div class="wrap hero-copy">
+      <h1>Your home screen,<br>already open.</h1>
+      <p class="subtitle">Vista replaces icon grids with live blended widgets, a curved week rail, and inline search. Completely offline.</p>
+      <div class="hero-cta">
+        <a class="btn-solid" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download v1.0 APK</a>
+        <a class="btn-text" href="https://github.com/va1orance/vista">View on GitHub ›</a>
       </div>
-
-      <div class="actions">
-        <a class="btn primary" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download v1.0 APK ↓</a>
-        <a class="btn ghost" href="https://github.com/va1orance/vista">Source on GitHub ↗</a>
-      </div>
-      <p class="hint">Try the live Vista home screen → tap a day on the curve, drag the glowing handles on <strong>Tasks</strong>, or search apps below.</p>
     </div>
 
-    <div class="device-wrap">
-      <div class="vista-canvas" aria-label="Interactive Valorance Vista home screen preview">
-        <div class="v-topbar">
-          <div class="v-clock" id="v-clock">09:41</div>
-          <div class="v-alarm">
-            <span class="v-alarm-dot"></span>
-            <span>Tue 07:30</span>
+    <div class="wrap">
+      <div class="studio-stage">
+        <div class="hardware-phone" data-mode="home" id="vista-phone" aria-label="Valorance Vista phone preview">
+          <div class="phone-bezel">
+            <div class="phone-screen">
+              <div class="status-bar">
+                <span id="status-time">09:41</span>
+                <span class="camera-dot" aria-hidden="true"></span>
+                <span class="status-right">5G · 88%</span>
+              </div>
+
+              <div class="v-header">
+                <div class="v-clock" id="v-clock">09:41</div>
+                <div class="v-alarm">Tue 07:30</div>
+              </div>
+
+              <div class="v-week">
+                <div class="v-date" id="v-date">Monday, Dec 29</div>
+                <div class="v-rail">
+                  <svg viewBox="0 0 320 44" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 26 L23 26 C46 26 46 21 69 21 C92 21 92 14 114 14 C137 14 137 12 160 12 C183 12 183 18 206 18 C229 18 229 24 251 24 C274 24 274 30 297 30 L320 30" fill="none" stroke="var(--v-accent)" stroke-width="1.5"/>
+                  </svg>
+                  <div class="v-days" role="group" aria-label="Select day">
+                    <button type="button" class="v-day" data-i="0" aria-pressed="true"><small>M</small><i></i><b>29</b></button>
+                    <button type="button" class="v-day" data-i="1" aria-pressed="false"><small>T</small><i></i><b>30</b></button>
+                    <button type="button" class="v-day" data-i="2" aria-pressed="false"><small>W</small><i></i><b>31</b></button>
+                    <button type="button" class="v-day" data-i="3" aria-pressed="false"><small>T</small><i></i><b>1</b></button>
+                    <button type="button" class="v-day" data-i="4" aria-pressed="false"><small>F</small><i></i><b>2</b></button>
+                    <button type="button" class="v-day" data-i="5" aria-pressed="false"><small>S</small><i></i><b>3</b></button>
+                    <button type="button" class="v-day" data-i="6" aria-pressed="false"><small>S</small><i></i><b>4</b></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v-grid">
+                <div class="v-panel" id="panel-inbox" data-span="1">
+                  <div class="v-rule"></div>
+                  <div class="v-phead"><span>Inbox</span></div>
+                  <div class="v-pbody">
+                    <div class="v-item"><strong>GitHub</strong><span>va1orance/vista v1.0</span></div>
+                    <div class="v-item"><strong>Immich</strong><span>Backup verified</span></div>
+                    <div class="v-item"><strong>Lab Notes</strong><span>Draft ready</span></div>
+                  </div>
+                </div>
+
+                <div class="v-panel" id="panel-tasks" data-span="1">
+                  <div class="v-rule"></div>
+                  <div class="v-phead">
+                    <span>Tasks</span>
+                    <button type="button" class="v-size-tag" id="tasks-size-btn">Half · 132dp</button>
+                  </div>
+                  <div class="v-pbody v-tasks-body" id="tasks-body">
+                    <div class="v-check"><i></i><span>Ship Vista 1.0</span></div>
+                    <div class="v-check"><i></i><span>Publish site</span></div>
+                    <div class="v-check"><i></i><span>Review notes</span></div>
+                    <div class="v-check"><i></i><span>Pack camera</span></div>
+                    <div class="v-handle-bottom" id="handle-bottom" title="Drag vertically to resize height"><span></span></div>
+                    <div class="v-handle-side" id="handle-side" title="Drag horizontally for Half or Full width"><span></span></div>
+                  </div>
+                </div>
+
+                <div class="v-panel" data-span="2">
+                  <div class="v-rule"></div>
+                  <div class="v-phead"><span>Agenda</span></div>
+                  <div class="v-agenda" id="v-agenda">
+                    <div class="v-event"><i></i><div><strong>Design Review · 14:00</strong><span>Valorance Vista v1.0 release</span></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v-apps" id="v-apps-box">
+                <div class="v-rule"></div>
+                <label class="v-search">
+                  <input id="v-query" type="search" placeholder="Search apps…" autocomplete="off">
+                </label>
+                <div class="v-results" id="v-results"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="v-week">
-          <div class="v-date" id="v-date">Monday, Dec 29</div>
-          <div class="v-rail-wrap">
-            <svg class="v-rail-svg" viewBox="0 0 320 52" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="v-rail-grad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" class="grad-a"/>
-                  <stop offset="55%" class="grad-b"/>
-                  <stop offset="100%" class="grad-c"/>
-                </linearGradient>
-              </defs>
-              <path d="M0 30 L23 30 C46 30 46 25 69 25 C92 25 92 18 114 18 C137 18 137 15 160 15 C183 15 183 21 206 21 C229 21 229 28 251 28 C274 28 274 34 297 34 L320 34" fill="none" stroke="url(#v-rail-grad)" stroke-width="1.6"/>
-            </svg>
-            <div class="v-days" id="v-days" role="group" aria-label="Week selector">
-              <button type="button" class="v-day" data-i="0" data-lift="0" aria-pressed="true"><small>M</small><i class="node"></i><b>29</b></button>
-              <button type="button" class="v-day" data-i="1" data-lift="5" aria-pressed="false"><small>T</small><i class="node"></i><b>30</b></button>
-              <button type="button" class="v-day" data-i="2" data-lift="12" aria-pressed="false"><small>W</small><i class="node"></i><b>31</b></button>
-              <button type="button" class="v-day" data-i="3" data-lift="15" aria-pressed="false"><small>T</small><i class="node"></i><b>1</b></button>
-              <button type="button" class="v-day" data-i="4" data-lift="9" aria-pressed="false"><small>F</small><i class="node"></i><b>2</b></button>
-              <button type="button" class="v-day" data-i="5" data-lift="2" aria-pressed="false"><small>S</small><i class="node"></i><b>3</b></button>
-              <button type="button" class="v-day" data-i="6" data-lift="-4" aria-pressed="false"><small>S</small><i class="node"></i><b>4</b></button>
-            </div>
+        <div class="stage-controls">
+          <div class="seg-tabs" role="tablist" aria-label="Explore Vista modes">
+            <button type="button" class="seg-tab" data-view="home" aria-selected="true">Widget home</button>
+            <button type="button" class="seg-tab" data-view="resize" aria-selected="false">Drag to resize</button>
+            <button type="button" class="seg-tab" data-view="search" aria-selected="false">Inline search</button>
           </div>
-        </div>
-
-        <div class="v-grid" id="v-grid">
-          <div class="v-panel" id="panel-inbox" data-span="1">
-            <div class="v-rule"></div>
-            <div class="v-phead">
-              <span class="v-ptitle">Inbox</span>
-              <button type="button" class="v-pbtn" data-toggle-span="panel-inbox" title="Toggle Half/Full width">⇄</button>
-            </div>
-            <div class="v-pbody">
-              <div class="v-row"><strong>GitHub</strong><span>va1orance/vista v1.0</span></div>
-              <div class="v-row"><strong>Immich</strong><span>Backup verified</span></div>
-              <div class="v-row"><strong>Lab Notes</strong><span>Draft ready</span></div>
-            </div>
-          </div>
-
-          <div class="v-panel is-resizing" id="panel-tasks" data-span="1">
-            <div class="v-rule"></div>
-            <div class="v-phead">
-              <span class="v-ptitle">Tasks</span>
-              <button type="button" class="v-pbtn" id="tasks-done" title="Toggle resize frame">✓</button>
-            </div>
-            <div class="v-rbar" id="tasks-rbar">
-              <button type="button" class="v-rpill" id="tasks-size-btn">Half · 138dp</button>
-            </div>
-            <div class="v-pbody v-rframe" id="tasks-body">
-              <div class="v-check"><i></i><span>Ship Vista 1.0</span></div>
-              <div class="v-check"><i></i><span>Publish site</span></div>
-              <div class="v-check"><i></i><span>Review notes</span></div>
-              <div class="v-check"><i></i><span>Pack camera</span></div>
-              <div class="v-handle-bottom" id="handle-bottom" title="Drag vertically to resize height"><span></span></div>
-              <div class="v-handle-side" id="handle-side" title="Drag horizontally to toggle Half / Full width"><span></span></div>
-            </div>
-          </div>
-
-          <div class="v-panel" data-span="2">
-            <div class="v-rule"></div>
-            <div class="v-phead"><span class="v-ptitle">Agenda</span></div>
-            <div class="v-agenda" id="v-agenda">
-              <div class="v-event"><i class="v-bar"></i><div><strong>Design Review · 14:00</strong><span>Valorance Vista v1.0 release</span></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="v-rule v-apps-rule"></div>
-        <div class="v-apps">
-          <div class="v-ptitle v-apps-title">Apps</div>
-          <label class="v-search">
-            <span class="v-search-icon" aria-hidden="true">⌕</span>
-            <input id="v-query" type="search" placeholder="Search apps…" autocomplete="off">
-          </label>
-          <div class="v-results" id="v-results"></div>
+          <p class="stage-caption" id="stage-caption">Live mail, tasks, and calendar sit directly on your wallpaper — no opaque boxes, no icon grid.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="editorial-band">
-    <div class="band-rule"></div>
-    <div class="band-grid">
-      <article>
-        <span class="num">01</span>
-        <h2>Blended, not boxed.</h2>
-        <p>Vista strips opaque backgrounds from supported mail, task, and calendar widgets so your live information rests directly on your wallpaper.</p>
-      </article>
-      <article>
-        <span class="num">02</span>
-        <h2>Drag to shape.</h2>
-        <p>Hold any widget to reveal its interactive resize frame. Pull the bottom handle for exact height or pull the side handle to pair widgets side-by-side.</p>
-      </article>
-      <article>
-        <span class="num">03</span>
-        <h2>Calm, search-first apps.</h2>
-        <p>No permanent icon grid or alphabet rail clutter. Keep scrolling down past your widgets and type to launch immediately.</p>
-      </article>
+  <section id="widgets" class="story">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <h2>Shape your widgets directly on home.</h2>
+        <p>Hold any widget to reveal its interactive resize frame. Drag the bottom handle to dial in exact height, or pull a side handle to snap two widgets side-by-side — like a tall, narrow Inbox paired next to Tasks.</p>
+      </div>
+      <div class="story-visual">
+        <div class="macro-card">
+          <div class="macro-pair">
+            <div class="macro-col">
+              <span class="macro-label">Inbox</span>
+              <div class="macro-box">
+                <div class="m-line w70"></div>
+                <div class="m-line w50 muted"></div>
+                <div class="m-line w80"></div>
+                <div class="m-line w45 muted"></div>
+                <div class="m-line w65"></div>
+              </div>
+            </div>
+            <div class="macro-col">
+              <span class="macro-label active">Tasks · Half</span>
+              <div class="macro-box active">
+                <div class="m-line w75"></div>
+                <div class="m-line w60"></div>
+                <div class="m-line w80"></div>
+                <div class="m-line w50"></div>
+                <span class="m-pill-b"></span>
+                <span class="m-pill-r"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="editions" class="editorial-band">
-    <div class="band-rule"></div>
-    <div class="editions-head">
-      <p class="eyebrow">Two builds · Same clean core</p>
-      <h2>Choose your edition.</h2>
+  <section class="story alt">
+    <div class="wrap story-grid reverse">
+      <div class="story-copy">
+        <h2>Colors that belong to your wallpaper.</h2>
+        <p>Vista never locks you into hardcoded themes. Choose your system wallpaper or any photo from your device, adjust the shade, and let Vista derive a legible accent triad automatically — or pick your own Hue and Saturation.</p>
+        <div class="swatches" role="group" aria-label="Preview Vista wallpaper accents">
+          <button type="button" class="sw" data-accent="amber" aria-pressed="true" aria-label="Amber"></button>
+          <button type="button" class="sw" data-accent="coral" aria-pressed="false" aria-label="Coral"></button>
+          <button type="button" class="sw" data-accent="lavender" aria-pressed="false" aria-label="Lavender"></button>
+          <button type="button" class="sw" data-accent="sky" aria-pressed="false" aria-label="Sky"></button>
+          <button type="button" class="sw" data-accent="mint" aria-pressed="false" aria-label="Mint"></button>
+        </div>
+      </div>
+      <div class="story-visual">
+        <div class="spec-card">
+          <dl class="clean-specs">
+            <div><dt>Typography</dt><dd>DM Serif Display &amp; Manrope</dd></div>
+            <div><dt>Network access</dt><dd>Zero internet permission</dd></div>
+            <div><dt>Media controls</dt><dd>Any active Android media session</dd></div>
+            <div><dt>App drawer</dt><dd>Continuous inline scroll-down search</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
-    <div class="editions-grid">
-      <article class="edition">
-        <span class="num">Google Play Edition</span>
-        <h3>Valorance Vista</h3>
-        <p>Minimalist widget home, drag-to-resize panels, curved week rail, adaptive/manual colors, universal media controls, and inline app search. Requests only <code>ACCESS_NETWORK_STATE</code> — zero Accessibility or privileged permissions.</p>
-        <a class="text-link" href="https://github.com/va1orance/vista">Build Play flavor from source ↗</a>
-      </article>
-      <article class="edition">
-        <span class="num">Direct · HyperOS Edition</span>
-        <h3>Vista Direct</h3>
-        <p>Everything in the Play edition plus optional full-screen edge gestures (left Back, right browser Forward, bottom-bar RAM app switcher) and automatic HyperOS navigation-bar hiding via ADB/Shizuku.</p>
-        <a class="text-link" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download signed v1.0 APK ↓</a>
-      </article>
+  </section>
+
+  <section id="editions" class="editions">
+    <div class="wrap">
+      <h2>Two editions. Same quiet core.</h2>
+      <div class="edition-cols">
+        <article class="edition-item">
+          <h3>Google Play Edition</h3>
+          <p class="edition-id">app.valorance.vista</p>
+          <p>The pure widget-first launcher. Includes interactive drag-to-resize widgets, curved week rail, adaptive colors, universal media controls, and inline search. Requests only <code>ACCESS_NETWORK_STATE</code>.</p>
+          <a class="btn-text" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download Play APK ›</a>
+        </article>
+        <article class="edition-item">
+          <h3>Direct · HyperOS Edition</h3>
+          <p class="edition-id">GitHub &amp; valorance.net</p>
+          <p>Adds optional full-screen edge gestures (left Back, right browser Forward, bottom-bar RAM app switcher excluding keyboards) and automatic HyperOS navigation-bar hiding via ADB or Shizuku.</p>
+          <a class="btn-text" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download Direct APK ›</a>
+        </article>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="shell">
-  <a href="../">← Valorance</a>
-  <a href="https://github.com/va1orance/vista">GitHub ↗</a>
-  <a href="https://valorance.net/legal/privacy">Privacy policy ↗</a>
-  <a href="https://github.com/va1orance/vista/blob/main/SECURITY.md">Security ↗</a>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>Valorance Vista · v1.0</span>
+    <div class="foot-links">
+      <a href="../">Valorance</a>
+      <a href="https://github.com/va1orance/vista">GitHub</a>
+      <a href="https://valorance.net/legal/privacy">Privacy</a>
+      <a href="https://github.com/va1orance/vista/blob/main/SECURITY.md">Security</a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

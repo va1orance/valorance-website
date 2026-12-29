@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>IslandBridge — Live upload graphs for Android</title>
-<meta name="description" content="Follow Immich backups with a rolling speed graph on Android. Explore the phone preview and source code.">
+<meta name="description" content="Follow Immich backups with a rolling speed graph on Android 16+ and HyperOS. Explore the phone preview and source code.">
 <link rel="canonical" href="https://valorance.net/islandbridge/">
 <link rel="icon" href="../val_backgroundless.ico">
 <meta property="og:title" content="IslandBridge — Live upload graphs for Android">
@@ -21,45 +21,127 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header>
-<a class="brand" href="#"><svg viewBox="0 0 40 30" aria-hidden="true"><defs><linearGradient id="spectrum"><stop stop-color="#ff76ba"/><stop offset=".48" stop-color="#987aff"/><stop offset="1" stop-color="#23d8bf"/></linearGradient></defs><path d="M3 16 Q8 2 13 16 T23 16 T33 16 L36 19" fill="none" stroke="url(#spectrum)" stroke-width="4" stroke-linecap="round"/></svg>IslandBridge</a>
-<nav><a href="../">All projects</a><button id="theme" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button><a href="https://github.com/va1orance/islandbridge">GitHub ↗</a></nav>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 36 22" aria-hidden="true"><path d="M2 13 Q7 2 12 13 T22 13 T32 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>IslandBridge</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#preview">Preview</a>
+      <a href="#setup">Setup</a>
+      <a href="../">All projects</a>
+    </nav>
+    <div class="nav-right">
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle color theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor"/></svg>
+      </button>
+      <a class="cta-pill" href="https://github.com/va1orance/islandbridge">GitHub</a>
+    </div>
+  </div>
 </header>
+
 <main>
-<section class="hero">
-<div class="intro">
-<div class="eyebrow">Android 16+ <i></i> HyperOS</div>
-<h1>Watch your<br>uploads flow.</h1>
-<p>Follow your Immich backup in the Island. Tap the live graph to see the last minute of upload activity.</p>
-<div class="actions"><a class="solid" href="#setup">Get started <span>↓</span></a><a class="link" href="progress.png">Full screenshot ↗</a></div>
-</div>
-<figure>
-<div class="stage" aria-hidden="true"><div class="phone compact">
-  <div class="display">
-    <div class="wall"></div>
-    <div class="status"><span></span><svg viewBox="0 0 72 14"><path fill="currentColor" d="M0 13V10H3V13M5 13V7H8V13M10 13V4H13V13M15 13V1H18V13M23 4Q32 -4 41 4L32 14Z"/><rect x="47" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="49" y="3" width="16" height="8" rx="1.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" d="M71 5V9"/></svg></div>
-    <img class="island" src="mini.png" alt="" width="426" height="152"><div class="time">09:41</div><div class="date">Wednesday, 16 September</div>
-    <i class="bar"></i>
-  </div>
-</div><div class="phone expanded">
-  <div class="display">
-    <div class="wall"></div>
-    <div class="status"><span>9:41</span><svg viewBox="0 0 72 14"><path fill="currentColor" d="M0 13V10H3V13M5 13V7H8V13M10 13V4H13V13M15 13V1H18V13M23 4Q32 -4 41 4L32 14Z"/><rect x="47" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="49" y="3" width="16" height="8" rx="1.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" d="M71 5V9"/></svg></div>
-    <i class="lens"></i><img class="chart" src="progress.png" alt="" width="1380" height="900">
-    <i class="bar"></i>
-  </div>
-</div></div>
-<figcaption><span class="sr">Phone mockups featuring the compact upload curve and expanded 60-second chart with sample data.</span>
-<div class="switch" role="group" aria-label="Bring a phone to the front" hidden>
-<button data-view="compact" aria-pressed="false">Compact</button><button data-view="expanded" aria-pressed="true">Expanded</button>
-</div></figcaption>
-</figure>
-</section>
-<section id="setup"><div class="eyebrow">Setup</div><h2>Set up IslandBridge.</h2>
-<div class="steps"><article><b>01</b><h3>Build and install</h3><p>Use the <a href="https://github.com/va1orance/islandbridge#build">build guide</a> to sign your own copy. Enable notifications and Live Updates. Your phone controls the compact layout and color.</p></article>
-<article><b>02</b><h3>Choose what to show</h3><p>Notification access lets the app read your notifications. Enable it only if you’re comfortable with that access. Choose Immich, other progress notifications, or both.</p></article>
-<article><b>03</b><h3>Follow a backup</h3><p>Tap the live notification to open the chart. Drag the card around a floating video. An ≈ marks device-wide traffic estimates, which can include other apps.</p></article></div>
-</section>
+  <section class="hero">
+    <div class="wrap hero-head">
+      <p class="eyebrow">Android 16+ · HyperOS Island</p>
+      <h1>Watch your uploads flow.</h1>
+      <p class="lede">Follow Immich backups with a live rolling speed curve right in the Island. Tap to expand the last 60 seconds of activity.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#setup">Get started</a>
+        <a class="btn-link" href="progress.png">Full screenshot ›</a>
+      </div>
+    </div>
+
+    <div class="wrap" id="preview">
+      <div class="gallery-stage">
+        <div class="hw-phone" id="ib-phone" data-view="compact" aria-label="IslandBridge phone preview">
+          <div class="hw-bezel">
+            <div class="hw-screen">
+              <div class="hw-wall"></div>
+              <div class="hw-status">
+                <span class="st-time">09:41</span>
+                <span class="st-icons">5G · 88%</span>
+              </div>
+              <div class="view-compact">
+                <img class="island-pill" src="mini.png" width="426" height="152" alt="Compact IslandBridge live upload pill">
+                <div class="lock-clock">09:41</div>
+                <div class="lock-date">Wednesday, 16 September</div>
+              </div>
+              <div class="view-expanded">
+                <div class="cam-dot" aria-hidden="true"></div>
+                <img class="chart-card" src="progress.png" width="1380" height="900" alt="Expanded 60-second live upload speed graph">
+              </div>
+              <div class="home-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-bar">
+          <div class="seg" role="group" aria-label="Switch IslandBridge view">
+            <button type="button" data-view="compact" aria-pressed="true">Compact Island</button>
+            <button type="button" data-view="expanded" aria-pressed="false">Expanded 60s Graph</button>
+          </div>
+          <p class="stage-note" id="ib-caption">A quiet live pill at the top of your screen tracks transfer throughput without leaving your current app.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="details">
+    <div class="wrap detail-grid">
+      <div class="detail-item">
+        <div class="detail-media"><img src="mini.png" width="426" height="152" alt="Compact Island pill close-up"></div>
+        <h2>Glanceable in the Island.</h2>
+        <p>Your phone controls the compact layout and adaptive tinting. IslandBridge feeds it real-time backup progress and a clean throughput sparkline.</p>
+      </div>
+      <div class="detail-item">
+        <div class="detail-media wide"><img src="progress.png" width="1380" height="900" alt="60-second rolling upload graph"></div>
+        <h2>Tap for the last minute.</h2>
+        <p>Open the live notification to inspect the full 60-second rolling speed curve, drag it clear of a floating video, or check device-wide traffic estimates (marked with ≈).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" class="setup">
+    <div class="wrap">
+      <h2>Set up in three minutes.</h2>
+      <ol class="setup-list">
+        <li>
+          <span class="step-idx">01</span>
+          <div>
+            <h3>Build and install</h3>
+            <p>Follow the <a href="https://github.com/va1orance/islandbridge#build">build guide</a> to sign your own copy, then enable notifications and Live Updates.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-idx">02</span>
+          <div>
+            <h3>Choose what to follow</h3>
+            <p>Grant Notification Access only if you’re comfortable with local notification reading. Track Immich, other progress notifications, or both.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-idx">03</span>
+          <div>
+            <h3>Follow any backup</h3>
+            <p>Start a backup and tap the compact Island pill whenever you want the expanded 60-second speed chart.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
 </main>
-<footer><a href="../">← Valorance</a><a href="progress.png" download>Save sample screenshot ↓</a><a href="https://github.com/va1orance/islandbridge/blob/main/SECURITY.md">Privacy &amp; security ↗</a></footer>
-</body></html>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <span>IslandBridge · Built by Valorance</span>
+    <div class="foot-links">
+      <a href="../">Valorance</a>
+      <a href="progress.png" download>Save screenshot</a>
+      <a href="https://github.com/va1orance/islandbridge/blob/main/SECURITY.md">Privacy &amp; security</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

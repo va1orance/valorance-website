@@ -1,34 +1,56 @@
 const root = document.documentElement;
+const phone = document.querySelector('#vista-phone');
 
 // Theme toggle
-const themeBtn = document.querySelector('#theme');
-themeBtn.addEventListener('click', () => {
+document.querySelector('#theme').addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('vista-theme', root.dataset.theme); } catch {}
 });
 
-// Adaptive accent switcher (re-themes both page and live Vista canvas)
-const swatches = document.querySelectorAll('.swatch');
-for (const sw of swatches) {
-  sw.addEventListener('click', () => {
-    root.dataset.accent = sw.dataset.accent;
-    for (const s of swatches) s.setAttribute('aria-pressed', String(s === sw));
+// Live clock
+const clockEl = document.querySelector('#v-clock');
+const statusEl = document.querySelector('#status-time');
+function tick() {
+  const d = new Date();
+  const t = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  clockEl.textContent = t;
+  statusEl.textContent = t;
+}
+tick();
+setInterval(tick, 15000);
+
+// Stage mode tabs (Google Pixel / Apple feature switcher)
+const captions = {
+  home: 'Live mail, tasks, and calendar sit directly on your wallpaper — no opaque boxes, no icon grid.',
+  resize: 'Drag the bottom pill on Tasks to resize height, or pull the side pill to snap Half and Full width.',
+  search: 'Keep scrolling past your widgets and type to launch — no permanent icon clutter.'
+};
+const captionEl = document.querySelector('#stage-caption');
+const queryEl = document.querySelector('#v-query');
+const resultsEl = document.querySelector('#v-results');
+const tabs = document.querySelectorAll('.seg-tab');
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => {
+    const view = tab.dataset.view;
+    phone.dataset.mode = view;
+    captionEl.textContent = captions[view];
+    for (const t of tabs) t.setAttribute('aria-selected', String(t === tab));
+    if (view === 'search') {
+      if (!queryEl.value) {
+        queryEl.value = 'vi';
+        renderSearch();
+      }
+      queryEl.focus();
+    } else if (queryEl.value === 'vi') {
+      queryEl.value = '';
+      renderSearch();
+    }
   });
 }
 
-// Live clock in Vista canvas
-const clockEl = document.querySelector('#v-clock');
-function tickClock() {
-  const now = new Date();
-  const h = String(now.getHours()).padStart(2, '0');
-  const m = String(now.getMinutes()).padStart(2, '0');
-  clockEl.textContent = `${h}:${m}`;
-}
-tickClock();
-setInterval(tickClock, 15000);
-
-// Interactive 7-day curved week rail
-const dayEvents = [
+// Interactive week rail
+const weekData = [
   ['Monday, Dec 29', 'Design Review · 14:00', 'Valorance Vista v1.0 release'],
   ['Tuesday, Dec 30', 'Lab Sync · 11:00', 'Sequence alignment & notes'],
   ['Wednesday, Dec 31', 'New Year Dinner · 19:30', 'Downtown · 4 guests'],
@@ -44,130 +66,103 @@ for (const btn of dayBtns) {
   btn.addEventListener('click', () => {
     const idx = Number(btn.dataset.i);
     for (const b of dayBtns) b.setAttribute('aria-pressed', String(b === btn));
-    const [dateLabel, title, sub] = dayEvents[idx];
-    dateEl.textContent = dateLabel;
+    const [dLabel, title, sub] = weekData[idx];
+    dateEl.textContent = dLabel;
     agendaEl.textContent = '';
     const ev = document.createElement('div');
     ev.className = 'v-event';
     const bar = document.createElement('i');
-    bar.className = 'v-bar';
-    const copy = document.createElement('div');
+    const div = document.createElement('div');
     const st = document.createElement('strong');
     st.textContent = title;
     const sp = document.createElement('span');
     sp.textContent = sub;
-    copy.append(st, sp);
-    ev.append(bar, copy);
+    div.append(st, sp);
+    ev.append(bar, div);
     agendaEl.append(ev);
   });
 }
 
-// Interactive Lawnchair-style widget resize on Tasks + Half/Full toggle on Inbox
+// Drag-to-resize handles inside phone preview
 const tasksPanel = document.querySelector('#panel-tasks');
 const tasksBody = document.querySelector('#tasks-body');
-const tasksSizeBtn = document.querySelector('#tasks-size-btn');
-const tasksDone = document.querySelector('#tasks-done');
+const sizeBtn = document.querySelector('#tasks-size-btn');
 const bottomHandle = document.querySelector('#handle-bottom');
 const sideHandle = document.querySelector('#handle-side');
-
-let curH = 138;
-function updateSizeReadout() {
-  const isHalf = tasksPanel.dataset.span === '1';
-  tasksSizeBtn.textContent = `${isHalf ? 'Half' : 'Full'} · ${Math.round(curH)}dp`;
+let curH = 132;
+function syncLabel() {
+  sizeBtn.textContent = `${tasksPanel.dataset.span === '1' ? 'Half' : 'Full'} · ${Math.round(curH)}dp`;
 }
-tasksDone.addEventListener('click', () => {
-  const on = tasksPanel.classList.toggle('is-resizing');
-  tasksDone.textContent = on ? '✓' : '···';
-});
-tasksSizeBtn.addEventListener('click', () => {
+sizeBtn.addEventListener('click', () => {
   tasksPanel.dataset.span = tasksPanel.dataset.span === '1' ? '2' : '1';
-  updateSizeReadout();
+  syncLabel();
 });
-document.querySelector('[data-toggle-span="panel-inbox"]').addEventListener('click', () => {
-  const p = document.querySelector('#panel-inbox');
-  p.dataset.span = p.dataset.span === '1' ? '2' : '1';
-});
-
-// Drag bottom handle vertically
 bottomHandle.addEventListener('pointerdown', (e) => {
   e.preventDefault();
   bottomHandle.setPointerCapture(e.pointerId);
-  const startY = e.clientY;
-  const startH = curH;
-  const onMove = (ev) => {
-    curH = Math.max(92, Math.min(250, startH + (ev.clientY - startY)));
+  const y0 = e.clientY, h0 = curH;
+  const move = (ev) => {
+    curH = Math.max(88, Math.min(220, h0 + (ev.clientY - y0)));
     tasksBody.style.height = `${Math.round(curH)}px`;
-    updateSizeReadout();
+    syncLabel();
   };
-  const onUp = () => {
-    bottomHandle.removeEventListener('pointermove', onMove);
-    bottomHandle.removeEventListener('pointerup', onUp);
-    bottomHandle.removeEventListener('pointercancel', onUp);
+  const up = () => {
+    bottomHandle.removeEventListener('pointermove', move);
+    bottomHandle.removeEventListener('pointerup', up);
+    bottomHandle.removeEventListener('pointercancel', up);
   };
-  bottomHandle.addEventListener('pointermove', onMove);
-  bottomHandle.addEventListener('pointerup', onUp);
-  bottomHandle.addEventListener('pointercancel', onUp);
+  bottomHandle.addEventListener('pointermove', move);
+  bottomHandle.addEventListener('pointerup', up);
+  bottomHandle.addEventListener('pointercancel', up);
 });
-
-// Drag side handle horizontally to snap Half <-> Full
 sideHandle.addEventListener('pointerdown', (e) => {
   e.preventDefault();
   sideHandle.setPointerCapture(e.pointerId);
-  const startX = e.clientX;
-  let snapped = false;
-  const onMove = (ev) => {
-    if (snapped) return;
-    const dx = ev.clientX - startX;
-    if (tasksPanel.dataset.span === '1' && dx > 28) {
-      tasksPanel.dataset.span = '2';
-      snapped = true;
-      updateSizeReadout();
-    } else if (tasksPanel.dataset.span === '2' && dx < -28) {
-      tasksPanel.dataset.span = '1';
-      snapped = true;
-      updateSizeReadout();
+  const x0 = e.clientX;
+  let done = false;
+  const move = (ev) => {
+    if (done) return;
+    const dx = ev.clientX - x0;
+    if (tasksPanel.dataset.span === '1' && dx > 24) {
+      tasksPanel.dataset.span = '2'; done = true; syncLabel();
+    } else if (tasksPanel.dataset.span === '2' && dx < -24) {
+      tasksPanel.dataset.span = '1'; done = true; syncLabel();
     }
   };
-  const onUp = () => {
-    sideHandle.removeEventListener('pointermove', onMove);
-    sideHandle.removeEventListener('pointerup', onUp);
-    sideHandle.removeEventListener('pointercancel', onUp);
+  const up = () => {
+    sideHandle.removeEventListener('pointermove', move);
+    sideHandle.removeEventListener('pointerup', up);
+    sideHandle.removeEventListener('pointercancel', up);
   };
-  sideHandle.addEventListener('pointermove', onMove);
-  sideHandle.addEventListener('pointerup', onUp);
-  sideHandle.addEventListener('pointercancel', onUp);
+  sideHandle.addEventListener('pointermove', move);
+  sideHandle.addEventListener('pointerup', up);
+  sideHandle.addEventListener('pointercancel', up);
 });
 
-// Live inline search-first app drawer
-const sampleApps = [
-  ['Vivaldi', 'Browser'],
-  ['FairEmail', 'Mail'],
-  ['jtx Board', 'Tasks'],
-  ['Signal', 'Messages'],
-  ['Immich', 'Photos'],
-  ['Spotify', 'Music'],
-  ['Bitwarden', 'Vault'],
-  ['WireGuard', 'VPN'],
-  ['AnkiDroid', 'Study'],
-  ['Camera', 'Capture']
-];
-const queryEl = document.querySelector('#v-query');
-const resultsEl = document.querySelector('#v-results');
-queryEl.addEventListener('input', () => {
+// Accent swatches
+const swatches = document.querySelectorAll('.sw');
+for (const sw of swatches) {
+  sw.addEventListener('click', () => {
+    root.dataset.accent = sw.dataset.accent;
+    for (const s of swatches) s.setAttribute('aria-pressed', String(s === sw));
+  });
+}
+
+// Inline search
+const apps = [['Vivaldi', 'Browser'], ['FairEmail', 'Mail'], ['jtx Board', 'Tasks'], ['Signal', 'Messages'], ['Immich', 'Photos'], ['Bitwarden', 'Vault']];
+function renderSearch() {
   const q = queryEl.value.trim().toLowerCase();
   resultsEl.textContent = '';
   if (!q) return;
-  const hits = sampleApps
-    .filter(([name]) => name.toLowerCase().includes(q))
-    .slice(0, 4);
-  for (const [name, tag] of hits) {
+  for (const [name, tag] of apps.filter(([n]) => n.toLowerCase().includes(q)).slice(0, 3)) {
     const row = document.createElement('div');
-    row.className = 'v-app-item';
-    const label = document.createElement('span');
-    label.textContent = name;
-    const kind = document.createElement('em');
-    kind.textContent = tag;
-    row.append(label, kind);
+    row.className = 'v-app-row';
+    const sp = document.createElement('span');
+    sp.textContent = name;
+    const em = document.createElement('em');
+    em.textContent = tag;
+    row.append(sp, em);
     resultsEl.append(row);
   }
-});
+}
+queryEl.addEventListener('input', renderSearch);
