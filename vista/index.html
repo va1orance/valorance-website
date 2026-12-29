@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Valorance Vista — Widget-first Android launcher</title>
+<meta name="description" content="A minimalist, widget-first Android launcher with interactive drag-to-resize widgets, adaptive colors, inline app search, and full-screen edge gestures.">
+<link rel="canonical" href="https://valorance.net/vista/">
+<link rel="icon" href="../val_backgroundless.ico">
+<meta property="og:title" content="Valorance Vista — Widget-first Android launcher">
+<meta property="og:description" content="Live widgets, drag-to-resize side-by-side panels, adaptive colors, and edge gestures. Zero internet permission.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://valorance.net/vista/">
+<script src="theme-init.js"></script>
+<link rel="stylesheet" href="page.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<header>
+<a class="brand" href="#"><svg viewBox="0 0 40 30" aria-hidden="true"><defs><linearGradient id="rail" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f2bc88"/><stop offset="1" stop-color="#ff956d"/></linearGradient></defs><path d="M3 20 C11 20 13 8 20 8 C27 8 29 22 37 22" fill="none" stroke="url(#rail)" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4" fill="#ff956d"/><circle cx="20" cy="8" r="1.6" fill="#faf3e3"/></svg>Vista</a>
+<nav><a href="../">All projects</a><button id="theme" aria-label="Toggle color theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.6"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg></button><a href="https://github.com/va1orance/vista">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow">Android 11+ <i></i> Jetpack Compose <i></i> Offline</div>
+<h1>Your home,<br>already open.</h1>
+<p>Replace icon grids with live blended widgets, drag-to-resize side-by-side panels, adaptive wallpaper colors, and edge gestures that work even on HyperOS.</p>
+<div class="actions"><a class="solid" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download v1.0 <span>↓</span></a><a class="link" href="#setup">How it works ↓</a></div>
+</div>
+<figure>
+<div class="stage" data-view="home" aria-hidden="true">
+  <div class="phone compact">
+    <div class="display">
+      <img class="screen-art" src="screen-gestures.svg" alt="" width="360" height="760">
+    </div>
+  </div>
+  <div class="phone expanded">
+    <div class="display">
+      <img class="screen-art" src="screen-home.svg" alt="" width="360" height="760">
+    </div>
+  </div>
+</div>
+<figcaption><span class="sr">Phone mockups showing Vista's widget home with interactive drag-to-resize frames and inline search with edge gestures.</span>
+<div class="switch" role="group" aria-label="Bring a phone to the front" hidden>
+<button data-view="home" aria-pressed="true">Widget home</button><button data-view="gestures" aria-pressed="false">Search &amp; gestures</button>
+</div></figcaption>
+</figure>
+</section>
+<section id="setup"><div class="eyebrow">v1.0</div><h2>Built for daily control.</h2>
+<div class="steps">
+<article><b>01</b><h3>Drag-to-resize widgets</h3><p>Long-press any widget to reveal its interactive resize frame. Drag top or bottom handles to expand height live, or pull left and right handles to snap side-by-side.</p></article>
+<article><b>02</b><h3>Adaptive, never hardcoded</h3><p>Use your system wallpaper or pick any photo from your device. Vista extracts an accent triad automatically, or lets you dial in custom Hue and Saturation.</p></article>
+<article><b>03</b><h3>Full-screen edge gestures</h3><p>Left edge goes Back, right edge goes Forward in browsers, and bottom-bar swipes cycle open apps in RAM while keeping the HyperOS navigation bar hidden. <a href="https://github.com/va1orance/vista#build-from-source">Build from source</a> or grab the <a href="https://github.com/va1orance/vista/releases/tag/v1.0">signed v1.0 APK</a>.</p></article>
+</div>
+</section>
+</main>
+<footer><a href="../">← Valorance</a><a href="https://github.com/va1orance/vista/releases/tag/v1.0">Vista v1.0 APK ↓</a><a href="https://github.com/va1orance/vista/blob/main/SECURITY.md">Privacy &amp; security ↗</a></footer>
+</body></html>

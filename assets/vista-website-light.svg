@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 670" width="1440" height="670">
+  <defs>
+    <radialGradient id="gl" cx="68%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#e4b587" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#f7f5f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f2bc88"/><stop offset="100%" stop-color="#ff956d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="670" fill="#f7f5f1"/>
+  <rect width="1440" height="670" fill="url(#gl)"/>
+  <text x="110" y="175" fill="#9e531b" font-family="ui-monospace,monospace" font-size="20" font-weight="700" letter-spacing="3">ANDROID 11+ · COMPOSE · OFFLINE</text>
+  <text x="110" y="290" fill="#151412" font-family="Helvetica Neue,Arial,sans-serif" font-size="104" font-weight="700" letter-spacing="-5">Your home,</text>
+  <text x="110" y="395" fill="#151412" font-family="Helvetica Neue,Arial,sans-serif" font-size="104" font-weight="700" letter-spacing="-5">already open.</text>
+  <text x="110" y="468" fill="#5a554e" font-family="Helvetica Neue,Arial,sans-serif" font-size="26">Live blended widgets, drag-to-resize side-by-side panels,</text>
+  <text x="110" y="504" fill="#5a554e" font-family="Helvetica Neue,Arial,sans-serif" font-size="26">adaptive colors, and full-screen edge gestures.</text>
+  <g transform="translate(880,62) rotate(5)">
+    <rect width="340" height="580" rx="44" fill="#131924" stroke="#151412" stroke-opacity=".2" stroke-width="3"/>
+    <text x="28" y="88" fill="#fff3da" font-family="Georgia,serif" font-size="52">09:41</text>
+    <path d="M26 142 C85 142 105 124 170 124 C235 124 255 146 314 146" fill="none" stroke="url(#rl)" stroke-width="2.5"/>
+    <circle cx="72" cy="138" r="8" fill="#ff956d"/><circle cx="72" cy="138" r="3" fill="#fff3da"/>
+    <rect x="24" y="176" width="138" height="190" rx="18" fill="#ffffff" fill-opacity=".06"/>
+    <text x="38" y="206" fill="#fff3da" font-family="Georgia,serif" font-size="20">Inbox</text>
+    <rect x="38" y="226" width="104" height="10" rx="5" fill="#fff3da" fill-opacity=".28"/>
+    <rect x="38" y="246" width="84" height="8" rx="4" fill="#b6b0a6" fill-opacity=".24"/>
+    <rect x="38" y="274" width="104" height="10" rx="5" fill="#fff3da" fill-opacity=".28"/>
+    <rect x="176" y="176" width="140" height="190" rx="18" fill="#f2bc88" fill-opacity=".12" stroke="#f2bc88" stroke-width="2.5"/>
+    <text x="190" y="206" fill="#f2bc88" font-family="Georgia,serif" font-size="20">Tasks</text>
+    <rect x="190" y="226" width="102" height="10" rx="5" fill="#fff3da" fill-opacity=".35"/>
+    <rect x="190" y="254" width="88" height="10" rx="5" fill="#fff3da" fill-opacity=".35"/>
+    <rect x="226" y="172" width="40" height="7" rx="3.5" fill="#f2bc88"/>
+    <rect x="226" y="362" width="40" height="7" rx="3.5" fill="#f2bc88"/>
+    <rect x="172" y="252" width="7" height="40" rx="3.5" fill="#f2bc88"/>
+    <rect x="313" y="252" width="7" height="40" rx="3.5" fill="#f2bc88"/>
+    <rect x="24" y="392" width="292" height="68" rx="18" fill="#f2bc88" fill-opacity=".14"/>
+    <rect x="24" y="484" width="292" height="48" rx="24" fill="#0d131c" stroke="#ffffff" stroke-opacity=".14"/>
+  </g>
+</svg>
