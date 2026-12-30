@@ -159,3 +159,48 @@ footer{border-top:1px solid var(--rule);padding:26px 0 40px;font-size:13.5px;col
   .b-track{grid-column:1 / -1}
   .span-7,.span-5{grid-column:span 12}
 }
+
+@font-face{font-family:Manrope;src:url(../vista/fonts/manrope.ttf);font-weight:200 800;font-display:swap}
+.hero{overflow:hidden;padding:clamp(44px,6vw,96px) 0;background:radial-gradient(ellipse 37% 65% at 76% 54%,#ff622745,transparent)}
+.hero .stage-grid{grid-template-columns:1.2fr 1fr;max-width:1190px;gap:5%}
+.request h1{font:800 clamp(40px,5.4vw,82px)/1.06 Manrope,sans-serif;letter-spacing:-.08em;margin:0}
+.request h1 span{color:#ff7140}
+[data-theme=light] .request h1 span{color:#c4421a}
+.request p{font:500 clamp(18px,1.5vw,23px)/1.5 Manrope,sans-serif;letter-spacing:-.03em;max-width:490px;margin:26px 0}
+.request .sim{font-size:13px;color:var(--fg);opacity:.75;margin:14px 0 30px}
+.scenario-list{flex-flow:row wrap;gap:8px}
+.scenario-list .scenario-btn{border-radius:30px;padding:11px 16px;border:1px solid var(--rule);color:var(--fg);font-weight:600;background:var(--tile)}
+.scenario-list .scenario-btn[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.phone-stage{position:relative;isolation:isolate;min-width:0}
+.phone-stage:before{pointer-events:none;content:"";position:absolute;z-index:-1;inset:5% -50%;background:repeating-radial-gradient(ellipse at center,transparent 0 12px,#ff73455c 13px,transparent 14px 17px);transform:rotate(-24deg) scaleY(.75);mask-image:linear-gradient(90deg,transparent,#000 28% 72%,transparent)}
+.phone-shell{max-width:396px}
+.phone-inner{min-height:574px}
+.phone-body .bubble-a,.phone-body .bubble-u{font-size:15px}
+.phone-body .bubble-head,.phone-route,.phone-composer{color:#c4c5cd}
+.phone-body .bubble-head{font-size:12px}.phone-route{color:#ff9763}
+.receipt{display:grid;gap:4px;padding:20px;border-radius:20px;color:#ffc498;background:linear-gradient(112deg,#432319,#221a1a);font-size:14px}
+.receipt strong{font:700 30px/1.15 Manrope,sans-serif;letter-spacing:-.04em;color:white}
+.receipt.lockscreen strong,.receipt.cron strong{font-size:48px}
+@media(prefers-reduced-motion:no-preference){
+.phone-body>*{animation:message .38s both}
+.bubble-a{animation-delay:.16s}.receipt{animation-delay:.32s}
+@keyframes message{from{opacity:0;transform:translateY(12px)}}
+}
+@media(max-width:810px){
+.hero .stage-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+.request .sim{margin-bottom:12px}.request p{margin:18px 0}.request .cta-primary{display:none}
+.scenario-list .scenario-btn{font-size:13px;padding:10px 12px}
+.phone-stage:before{inset:0 -20%}
+}
+
+/* Keep the selected product in view during same-origin navigation. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  .phone-shell{view-transition-name:show-valenora}
+  ::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
+}
+
+@media(max-width:810px){.request h1{font-size:clamp(36px,9.5vw,62px)}}

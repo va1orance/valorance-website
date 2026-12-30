@@ -23,7 +23,7 @@ setInterval(tick, 15000);
 const captions = {
   home: 'Live mail, tasks, and calendar sit directly on your wallpaper — no opaque boxes, no icon grid.',
   resize: 'Drag the bottom pill on Tasks to resize height, or pull the side pill to snap Half and Full width.',
-  search: 'Keep scrolling past your widgets and type to launch — no permanent icon clutter.'
+  search: 'Type part of an app name in the search field below your widgets.'
 };
 const captionEl = document.querySelector('#stage-caption');
 const queryEl = document.querySelector('#v-query');
@@ -35,7 +35,7 @@ for (const tab of tabs) {
     const view = tab.dataset.view;
     phone.dataset.mode = view;
     captionEl.textContent = captions[view];
-    for (const t of tabs) t.setAttribute('aria-selected', String(t === tab));
+    for (const t of tabs) t.setAttribute('aria-pressed', String(t === tab));
     if (view === 'search') {
       if (!queryEl.value) {
         queryEl.value = 'vi';
@@ -91,10 +91,19 @@ const bottomHandle = document.querySelector('#handle-bottom');
 const sideHandle = document.querySelector('#handle-side');
 let curH = 132;
 function syncLabel() {
+  bottomHandle.setAttribute('aria-valuenow', String(Math.round(curH)));
   sizeBtn.textContent = `${tasksPanel.dataset.span === '1' ? 'Half' : 'Full'} · ${Math.round(curH)}dp`;
 }
 sizeBtn.addEventListener('click', () => {
   tasksPanel.dataset.span = tasksPanel.dataset.span === '1' ? '2' : '1';
+  syncLabel();
+});
+bottomHandle.addEventListener('keydown', e => {
+  const targets = {ArrowUp:curH + 8, ArrowDown:curH - 8, Home:88, End:220};
+  if (!Object.hasOwn(targets, e.key)) return;
+  e.preventDefault();
+  curH = Math.max(88, Math.min(220,targets[e.key]));
+  tasksBody.style.height = curH + 'px';
   syncLabel();
 });
 bottomHandle.addEventListener('pointerdown', (e) => {
@@ -144,7 +153,7 @@ const swatches = document.querySelectorAll('.sw');
 for (const sw of swatches) {
   sw.addEventListener('click', () => {
     root.dataset.accent = sw.dataset.accent;
-    for (const s of swatches) s.setAttribute('aria-pressed', String(s === sw));
+    for (const s of swatches) s.setAttribute('aria-pressed', String(s.dataset.accent === sw.dataset.accent));
   });
 }
 

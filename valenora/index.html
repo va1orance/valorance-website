@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="description" content="Valenora is a Mobile Agent OS for Android featuring Snapdragon 8 Gen 3 Hexagon HTP NPU inference, 35+ tools, Web Search/Jina/Firecrawl, MEMORY.md, SKILL.md, AlarmManager cron, Keystore AES-256-GCM, and Termux Subscription CLI Bridge.">
 <title>Valenora — Intelligence on your silicon.</title>
 <link rel="icon" href="../val_backgroundless.ico" type="image/x-icon">
@@ -39,22 +39,41 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="product-tag">Valenora · Android</p>
-        <h1>Intelligence that runs<br>on your silicon.</h1>
-        <p class="hero-sub">A mobile Agent OS powered by Snapdragon Hexagon HTP NPU, 35+ native tools, and hardware-encrypted local memory.</p>
-        <div class="hero-actions">
-          <a class="cta-primary" href="#experience">See it in action</a>
-          <a class="cta-link" href="https://github.com/va1orance/orbit" target="_blank" rel="noopener noreferrer">Explore on GitHub ›</a>
+  <section class="hero" id="experience">
+    <div class="wrap stage-grid">
+      <div class="request">
+        <h1>Ask your phone.<br><span>Watch it work.</span></h1>
+        <p>Valenora turns a spoken request into actions on Android. Pick a task to see the tools it uses and what comes back.</p>
+        <div class="scenario-list">
+          <button class="scenario-btn" type="button" aria-pressed="true" data-sc="lockscreen">Timer</button>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="research">Research</button>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="cron">Morning brief</button>
+          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="termux">Run tests</button>
         </div>
+
+
+        <p class="sim">Interactive examples · No microphone or network requests</p>
+        <a class="cta-primary" href="#agent-os">Explore the tools ↓</a>
       </div>
-
-      <figure class="cinema-frame">
-        <img src="signal.webp" width="1983" height="793" fetchpriority="high" alt="A satellite trail crosses a vermilion sun over Tokyo at dusk">
-      </figure>
-
+        <div class="phone-stage">
+          <div class="phone-shell" aria-label="Interactive Valenora phone preview">
+            <div class="phone-inner">
+              <div class="phone-island" aria-hidden="true"></div>
+              <div class="phone-bar">
+                <strong>Valenora</strong>
+                <span id="ph-route" class="phone-route">HEXAGON NPU · +67ms</span>
+              </div>
+              <div class="phone-body" id="ph-body" aria-live="polite"></div>
+              <div class="phone-composer">
+                <span>Ask Valenora or hold power…</span>
+                <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </section>
+  <div class="wrap">
       <div class="metrics-strip reveal">
         <div class="metric-cell">
           <div class="metric-num">64.8<span> tok/s</span></div>
@@ -73,60 +92,7 @@
           <div class="metric-lbl">Lockscreen cold-to-ready launch</div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="experience" class="chapter surface">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <h2>Hold power. Speak.<br>Watch it execute.</h2>
-        <p>Choose a request to see how Valenora routes between on-device NPU inference, live web tools, exact cron scheduling, and Termux.</p>
-      </div>
-
-      <div class="stage-grid">
-        <div class="scenario-list reveal">
-          <button class="scenario-btn" type="button" aria-pressed="true" data-sc="lockscreen">
-            <div class="scenario-title">“Set a 5 minute timer for pasta”</div>
-            <div class="scenario-desc">Launches in +67ms over the lockscreen or Bluetooth mic. Runs Qwen3.5-2B on Hexagon HTP with zero cloud round-trip.</div>
-            <span class="scenario-meta">Hexagon NPU · 30.3 tok/s · +67ms</span>
-          </button>
-          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="research">
-            <div class="scenario-title">“Summarize the latest Snapdragon NPU release notes”</div>
-            <div class="scenario-desc">Chains Web Search, Jina Reader, and Firecrawl extraction, then writes durable facts to MEMORY.md.</div>
-            <span class="scenario-meta">Web Search · Jina · Firecrawl · MEMORY.md</span>
-          </button>
-          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="cron">
-            <div class="scenario-title">“Every weekday at 7:30 AM, check traffic and read my brief”</div>
-            <div class="scenario-desc">Compiles a reusable SKILL.md playbook and schedules an exact Android AlarmManager cron job with 0% idle drain.</div>
-            <span class="scenario-meta">AlarmManager Cron · SKILL.md</span>
-          </button>
-          <button class="scenario-btn" type="button" aria-pressed="false" data-sc="termux">
-            <div class="scenario-title">“Run my repo tests in Termux and summarize failures”</div>
-            <div class="scenario-desc">Bridges into your on-device Termux CLI using credentials encrypted in Android Keystore AES-256-GCM.</div>
-            <span class="scenario-meta">Termux CLI Bridge · AES-256-GCM</span>
-          </button>
-        </div>
-
-        <div class="phone-stage reveal">
-          <div class="phone-shell" aria-label="Interactive Valenora phone preview">
-            <div class="phone-inner">
-              <div class="phone-island" aria-hidden="true"></div>
-              <div class="phone-bar">
-                <strong>Valenora</strong>
-                <span id="ph-route" class="phone-route">HEXAGON NPU · +67ms</span>
-              </div>
-              <div class="phone-body" id="ph-body"></div>
-              <div class="phone-composer">
-                <span>Ask Valenora or hold power…</span>
-                <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+</div>
   <section id="silicon" class="chapter">
     <div class="wrap">
       <div class="sec-head reveal">

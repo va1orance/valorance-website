@@ -127,3 +127,30 @@ h1{font-size:clamp(42px,6vw,78px);margin-bottom:18px}
   .nav-links{display:none}
   .detail-grid{grid-template-columns:1fr}
 }
+
+@font-face{font-family:Manrope;src:url(../vista/fonts/manrope.ttf);font-weight:200 800;font-display:swap}
+.hero{padding-bottom:0;background:radial-gradient(ellipse 95% 72% at bottom,#6b9ddb 0%,#b3d7ff77 48%,transparent 94%)}
+.hero .hero-head{max-width:1290px;margin-bottom:24px}
+.hero h1{font:800 clamp(46px,6.2vw,98px)/1.1 Manrope,sans-serif;letter-spacing:-.075em;text-wrap:balance}
+.lede{max-width:760px;text-wrap:balance}
+.gallery-stage{padding:0;background:none;gap:18px;border-radius:0}
+.stage-bar{order:-1}.stage-note{display:none}
+#preview{max-width:1040px}
+.hw-phone{width:min(100%,940px);height:clamp(280px,45vw,485px);aspect-ratio:auto;cursor:pointer;padding:clamp(6px,1vw,13px);border-radius:clamp(46px,10vw,140px) clamp(46px,10vw,140px) 0 0;padding-bottom:0}
+.hw-bezel,.hw-screen{border-radius:clamp(40px,9vw,130px) clamp(40px,9vw,130px) 0 0;padding-bottom:0}
+.hw-wall{background:radial-gradient(ellipse 72% 125% at 85% 142%,#214dba 14%,#9eb8ff 59%,#e9feff 60%,transparent 61%),linear-gradient(122deg,#f6d8ff,#98dfff);opacity:1}
+.hw-status,.home-bar,.cam-dot{display:none}
+.chart-card{top:5%;width:min(78%,590px);border-radius:clamp(24px,4.5vw,62px)}
+.island-pill{top:6%;width:min(44%,345px)}
+.lock-clock{top:42%;font-size:clamp(66px,10vw,130px);color:#182a54}
+.lock-date{top:78%;color:#182a54;font-size:clamp(14px,2vw,22px)}
+
+/* Keep the selected product in view during same-origin navigation. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){
+  #ib-phone{view-transition-name:show-islandbridge}
+  ::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
+}

@@ -124,6 +124,19 @@
       a.appendChild(tc);
     }
     phBody.appendChild(a);
+
+    const receipt = document.createElement('div');
+    receipt.className = 'receipt ' + key;
+    const title = document.createElement('strong');
+    const detail = document.createElement('span');
+    [title.textContent, detail.textContent] = {
+      lockscreen: ['05:00', 'Pasta · Timer started'],
+      research: ['Notes saved', 'Snapdragon NPU · Release notes'],
+      cron: ['07:30', 'Morning brief · Mon – Fri'],
+      termux: ['42 / 43 passed', '1 timeout · sync_worker.py'],
+    }[key];
+    receipt.append(title,detail);
+    phBody.appendChild(receipt);
   }
 
   renderScenario('lockscreen');

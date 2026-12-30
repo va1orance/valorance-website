@@ -4,29 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
-    <title>Typetris Competitive</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+    <title>Typetris · TypeRise</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1 id="main-title">Typetris</h1>
+    <canvas id="valley" aria-hidden="true"></canvas>
+    <header><a href="../">← Valorance</a><strong>Typetris</strong><span>Solo vs CPU</span></header>
+    <h1 id="main-title">Type<span>Rise</span></h1>
+    <p id="guide">Type each word and press <kbd>Space</kbd>. Send your combo with <kbd>Enter</kbd>.</p>
     <div id="how-to-play">
         <button id="how-to-play-toggle" type="button" aria-expanded="false" aria-controls="how-to-play-content">How to Play ▼</button>
         <div id="how-to-play-content" class="hidden">
             <ul>
-                <li>This is currently a proof of concept! Many more features to come...</li>
-                <li>Type words to build combos.</li>
-                <li>Press <strong>Enter</strong> to send your combo as an attack to your opponent.</li>
-                <li>Making a mistake will also send your current combo.</li>
-                <li>Don't let your grid reach the top!</li>
-                <li>Dev notes: The opponent right now is your WPM + base WPM + randomly sending lines.<br /><br />
-                    If you have any feature ideas, DM me on Discord: <strong>val0rance</strong><br /><br />
-                    Attacks currently send exactly your combo (the amount of words you typed correctly consecutively). 
-                    In the future, they will have multipliers.
-                </li>
+                <li>Start typing the highlighted word to begin. The clock and CPU start together.</li>
+                <li>Complete a word with Space to add one to your combo. Clear five words to finish a row.</li>
+                <li>Enter sends your combo. A typo also sends it and resets the current word.</li>
+                <li>Combos clear extra words on your board first, then send the rest to the CPU. The first board to exceed eight rows loses.</li>
             </ul>
         </div>
     </div>
@@ -45,14 +39,14 @@
             <div id="player-status-bar" class="status-bar">
                 <span>WPM: <span id="player-wpm">0</span></span>
                 <span>Combo: <span id="player-combo">0</span></span>
-                <span>Grid Height: <span id="player-grid-height">4</span></span>
+                <span>Rows: <span id="player-grid-height">4</span></span>
             </div>
-            <input type="text" id="player-input" aria-label="Type the target word" placeholder="Type the target word here..." autofocus autocomplete="off" spellcheck="false">
+            <input type="text" id="player-input" aria-label="Type the target word" placeholder="Start typing…" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false">
             <button id="restart-btn" type="button" class="hidden">Retry</button>
         </div>
 
         <div id="opponent-game" class="game-instance">
-            <h2>Opponent</h2>
+            <h2>CPU</h2>
             <div id="opponent-caret" class="caret"></div>
             <div id="opponent-word-grid" class="word-grid">
                 <!-- Opponent words will be generated here -->
@@ -60,11 +54,12 @@
             <div id="opponent-status-bar" class="status-bar">
                 <span>WPM: <span id="opponent-wpm">0</span></span>
                 <span>Combo: <span id="opponent-combo">0</span></span>
-                <span>Grid Height: <span id="opponent-grid-height">4</span></span>
+                <span>Rows: <span id="opponent-grid-height">4</span></span>
             </div>
         </div>
     </div>
 
+    <script src="landscape.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 </html>

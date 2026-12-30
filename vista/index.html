@@ -42,8 +42,23 @@
 <main>
   <section class="hero">
     <div class="wrap hero-copy">
-      <h1>Your home screen,<br>already open.</h1>
-      <p class="subtitle">Vista replaces icon grids with live blended widgets, a curved week rail, and inline search. Completely offline.</p>
+      <h1>Your day,<br><em>at a glance.</em></h1>
+      <p class="subtitle">See your inbox, tasks, and next appointment together. Try rearranging your Android home screen here.</p>
+      <div class="stage-controls">
+          <div class="seg-tabs" role="group" aria-label="Explore Vista modes">
+            <button type="button" class="seg-tab" data-view="home" aria-pressed="true">My day</button>
+            <button type="button" class="seg-tab" data-view="resize" aria-pressed="false">Resize</button>
+            <button type="button" class="seg-tab" data-view="search" aria-pressed="false">Search</button>
+          </div>
+          <p class="stage-caption" id="stage-caption" aria-live="polite">Live mail, tasks, and calendar sit directly on your wallpaper — no opaque boxes, no icon grid.</p>
+        </div>
+      <div class="swatches" role="group" aria-label="Preview Vista wallpaper accents">
+          <button type="button" class="sw" data-accent="amber" aria-pressed="true" aria-label="Amber"></button>
+          <button type="button" class="sw" data-accent="coral" aria-pressed="false" aria-label="Coral"></button>
+          <button type="button" class="sw" data-accent="lavender" aria-pressed="false" aria-label="Lavender"></button>
+          <button type="button" class="sw" data-accent="sky" aria-pressed="false" aria-label="Sky"></button>
+          <button type="button" class="sw" data-accent="mint" aria-pressed="false" aria-label="Mint"></button>
+        </div>
       <div class="hero-cta">
         <a class="btn-solid" href="https://github.com/va1orance/vista/releases/tag/v1.0">Download v1.0 APK</a>
         <a class="btn-text" href="https://github.com/va1orance/vista">View on GitHub ›</a>
@@ -106,7 +121,7 @@
                     <div class="v-check"><i></i><span>Publish site</span></div>
                     <div class="v-check"><i></i><span>Review notes</span></div>
                     <div class="v-check"><i></i><span>Pack camera</span></div>
-                    <div class="v-handle-bottom" id="handle-bottom" title="Drag vertically to resize height"><span></span></div>
+                    <div class="v-handle-bottom" id="handle-bottom" role="slider" aria-label="Tasks height" aria-orientation="vertical" aria-valuemin="88" aria-valuemax="220" aria-valuenow="132" tabindex="0" title="Drag vertically to resize height"><span></span></div>
                     <div class="v-handle-side" id="handle-side" title="Drag horizontally for Half or Full width"><span></span></div>
                   </div>
                 </div>
@@ -123,7 +138,7 @@
               <div class="v-apps" id="v-apps-box">
                 <div class="v-rule"></div>
                 <label class="v-search">
-                  <input id="v-query" type="search" placeholder="Search apps…" autocomplete="off">
+                  <input id="v-query" aria-label="Search example apps" type="search" placeholder="Search apps…" autocomplete="off">
                 </label>
                 <div class="v-results" id="v-results"></div>
               </div>
@@ -131,14 +146,6 @@
           </div>
         </div>
 
-        <div class="stage-controls">
-          <div class="seg-tabs" role="tablist" aria-label="Explore Vista modes">
-            <button type="button" class="seg-tab" data-view="home" aria-selected="true">Widget home</button>
-            <button type="button" class="seg-tab" data-view="resize" aria-selected="false">Drag to resize</button>
-            <button type="button" class="seg-tab" data-view="search" aria-selected="false">Inline search</button>
-          </div>
-          <p class="stage-caption" id="stage-caption">Live mail, tasks, and calendar sit directly on your wallpaper — no opaque boxes, no icon grid.</p>
-        </div>
       </div>
     </div>
   </section>

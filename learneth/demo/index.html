@@ -2,11 +2,53 @@
 <html lang="en" data-theme="light"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
-<meta name="description" content="Try Learneth with your own OpenAI-compatible API key. Memory-only browser session."><title>Welcome to Learneth!</title>
+<meta name="description" content="Try Learneth with your own OpenAI-compatible API key. Memory-only browser session."><title>Learneth · Study workspace</title>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/typewriter.css"><link rel="stylesheet" href="../assets/live.css"><script src="../assets/render.js" defer></script><script src="../assets/textbook-canvas.js" defer></script><script src="../assets/live.js" defer></script>
-</head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="../"><img class="wordmark-mark" src="../assets/mark.svg" width="20" height="20" alt="">Learneth</a><nav aria-label="Main navigation"><a href="../?example=fullscreen#preview">Example document</a><a href="../#approach">About Learneth</a></nav><div class="header-controls"><div class="theme-switcher" role="group" aria-label="Color theme"><button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true">Light</button><button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div></header>
-<main id="main" class="live-main"><h1 class="demo-title">Try Learneth</h1><p class="live-intro">Try immediately with our free public model, paste your own API key (memory-only, never stored), or explore the scripted example.</p>
-<button type="button" id="reopen-welcome" class="action-control action-control-sm">Switch mode or view example <span class="chev" aria-hidden="true">›</span></button><dialog id="welcome" aria-labelledby="welcome-title"><button id="welcome-close" class="dialog-close" type="button" aria-label="Close welcome"><span aria-hidden="true">×</span></button><h2 id="welcome-title">How do you want to try Learneth?</h2><button id="free-choice" class="choice-row" type="button"><span class="choice-body"><span class="choice-title">Try right now with free public model</span><span class="choice-desc">No API key needed. Uses a slower, rate-limited public router — don’t paste private or sensitive notes.</span></span><span class="chev" aria-hidden="true">›</span></button><button id="live-choice" class="choice-row" type="button"><span class="choice-body"><span class="choice-title">Paste your own API key</span><span class="choice-desc">Best quality and direct browser-to-provider requests. Key stays in memory only.</span></span><span class="chev" aria-hidden="true">›</span></button><button id="textbook-choice" class="choice-row" type="button"><span class="choice-body"><span class="choice-title">Open Interactive Textbook Canvas</span><span class="choice-desc">Draw or tap to type inside worked-example response boxes, press ⌘/ for floating annotation tools, and zoom deep into any step.</span></span><span class="chev" aria-hidden="true">›</span></button><a id="example-choice" class="action-link welcome-alt" href="../?example=fullscreen#preview">No, show me the scripted example <span class="chev" aria-hidden="true">›</span></a></dialog>
+<script src="../assets/practice.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="../"><img class="wordmark-mark" src="../assets/mark.svg" width="20" height="20" alt="">Learneth</a><nav aria-label="Main navigation"><a href="../?example=fullscreen#preview">Example document</a><a href="../#approach">About Learneth</a></nav><div class="header-controls"><div class="theme-switcher" role="group" aria-label="Color theme"><button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="true">Light</button><button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button></div></div></header>
+<main id="main" class="live-main"><h1 id="setup" class="demo-title">Learneth workspace</h1><section id="practice" hidden aria-labelledby="practice-title">
+  <aside class="syllabus">
+    <div class="subject">Physics</div>
+    <p>Kinematics</p>
+    <div id="topics" aria-label="Practice topics">
+      <button type="button">Velocity</button>
+      <button type="button">Acceleration</button>
+      <button type="button">Distance</button>
+    </div>
+    <progress id="mastery" value="0" max="3" aria-label="Lesson progress"></progress>
+    <small id="mastery-text">0 of 3 complete</small>
+    <button id="open-canvas" type="button">Textbook canvas ↗</button>
+  </aside>
+  <article class="practice-page">
+    <div class="chapter-line"><span>Guided practice</span><span>Offline lesson</span></div>
+    <h2 id="practice-title" tabindex="-1">Velocity</h2>
+    <p id="context"></p>
+    <div class="experiment">
+      <svg viewBox="0 0 660 180" aria-hidden="true">
+        <path d="M0 147H660" stroke="currentColor" opacity=".3"/>
+        <path d="M0 147V123L125 52L250 123L398 40L535 122L612 88L660 121V147Z" fill="currentColor" opacity=".06"/>
+        <path d="M0 147V115Q82 90 175 135T442 118T660 99V147Z" fill="currentColor" opacity=".1"/>
+        <g id="rider" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <circle cx="56" cy="124" r="22"/><circle cx="126" cy="124" r="22"/>
+          <path d="M56 124L79 94H113L88 124H56M88 124L74 84H65H81M126 124L110 82H123"/>
+          <path d="M76 83L98 61L110 77L119 82M76 83L100 99L88 122" stroke-width="8"/>
+          <circle cx="108" cy="48" r="9" fill="currentColor"/>
+          <path d="M12 96H44M27 83H53M19 110H26" opacity=".55"/>
+        </g>
+        <path d="M535 43H619l-12-10m12 10-12 10" fill="none" stroke="currentColor" stroke-width="3"/>
+        <text x="555" y="29" font-size="16" fill="currentColor">East</text>
+      </svg>
+      <button id="ride" type="button">Run example →</button>
+    </div>
+    <form id="practice-form">
+      <label for="estimate" id="question"></label>
+      <div class="response"><input id="estimate" type="number" step="any" inputmode="decimal" required placeholder="Your answer" autocomplete="off"><button class="nav-cta" type="submit">Check answer</button></div>
+    </form>
+    <div class="practice-actions"><button type="button" id="hint">Show hint</button><button type="button" id="advance" hidden>Next topic →</button></div>
+    <p id="verdict" role="status"></p>
+  </article>
+</section>
+<p class="live-intro">Try immediately with our free public model, paste your own API key (memory-only, never stored), or explore the scripted example.</p>
+<button type="button" id="reopen-welcome" class="action-control action-control-sm">Choose a study mode <span class="chev" aria-hidden="true">›</span></button><dialog id="welcome" aria-labelledby="welcome-title"><button id="welcome-close" class="dialog-close" type="button" aria-label="Close welcome"><span aria-hidden="true">×</span></button><h2 id="welcome-title">Choose a study mode</h2><button id="practice-choice" class="choice-row" type="button"><span class="choice-body"><span class="choice-title">Guided practice</span><span class="choice-desc">Three physics exercises, with instant feedback. Runs offline.</span></span><span aria-hidden="true">→</span></button><button id="free-choice" class="choice-row" type="button"><span class="choice-body"><span class="choice-title">Use the free public model</span><span class="choice-desc">No API key needed. Uses a slower, rate-limited public router — don’t paste private or sensitive notes.</span></span><span class="chev" aria-hidden="true">›</span></button><button id="live-choice" class="choice-row" type="button"><span class="choice-body"><span class="choice-title">Connect your provider</span><span class="choice-desc">Best quality and direct browser-to-provider requests. Key stays in memory only.</span></span><span class="chev" aria-hidden="true">›</span></button><button id="textbook-choice" class="choice-row" type="button"><span class="choice-body"><span class="choice-title">Interactive textbook canvas</span><span class="choice-desc">Draw or tap to type inside worked-example response boxes, press ⌘/ for floating annotation tools, and zoom deep into any step.</span></span><span class="chev" aria-hidden="true">›</span></button><a id="example-choice" class="action-link welcome-alt" href="../?example=fullscreen#preview">Watch a sample session <span class="chev" aria-hidden="true">›</span></a></dialog>
 <form id="onboarding" autocomplete="off" data-free-demo-url="https://learneth-example-proxy.va1orance.workers.dev/demo">
 <section class="onboard-step" data-step="0"><p class="eyebrow">01 / Your material</p><h2>What are we working through?</h2><label for="material">Upload a document, or type out a topic!</label><input id="upload" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" aria-label="Upload a text or Markdown document"><p class="field-note">Text or Markdown only; up to 64 KiB and 12,000 characters. PDF is not supported: export it as text first. Files are read locally; extracted text goes to your chosen endpoint only when you begin.</p><textarea id="material" rows="7" maxlength="12000" required placeholder="For example: Velocity includes direction. Acceleration is a change in velocity over time."></textarea><p id="material-count" class="field-note char-count">0 / 12,000 characters</p><button type="button" id="material-next" class="action-control">Continue <span class="chev" aria-hidden="true">›</span></button></section>
 <section class="onboard-step" data-step="1" hidden><p class="eyebrow">02 / Your starting point</p><h2>Should I?</h2><fieldset><legend>Teaching approach</legend><label><input type="radio" name="teaching" value="only" checked> Teach from your material(s) only</label><label><input type="radio" name="teaching" value="attached"> Teach from your material(s) with my knowledge attached</label><label><input type="radio" name="teaching" value="custom"> You tell me how I should teach:</label><label for="goal">Your teaching instructions (for the custom choice)</label><input id="goal" maxlength="500"></fieldset><label for="starting">How familiar is it?</label><select id="starting"><option value="Start with the basics">Start with the basics</option><option value="Diagnose my understanding with one question">Ask a question to find my starting point</option><option value="I know the basics; help me apply them">I know the basics; help me apply them</option></select><div class="step-actions"><button type="button" class="quiet-control back">← Back</button><button type="button" id="goal-next" class="action-control">Continue <span class="chev" aria-hidden="true">›</span></button></div></section>

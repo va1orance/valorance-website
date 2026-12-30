@@ -20,7 +20,7 @@
       toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
     }
   }
-  applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+  applyTheme(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   document.addEventListener('DOMContentLoaded', () => {
   applyTheme(themeRoot.dataset.theme);
   document.querySelector('#theme-toggle').addEventListener('click', () => {

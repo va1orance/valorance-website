@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>IslandBridge — Live upload graphs for Android</title>
 <meta name="description" content="Follow Immich backups with a rolling speed graph on Android 16+ and HyperOS. Explore the phone preview and source code.">
 <link rel="canonical" href="https://valorance.net/islandbridge/">
@@ -45,8 +45,8 @@
   <section class="hero">
     <div class="wrap hero-head">
       <p class="eyebrow">Android 16+ · HyperOS Island</p>
-      <h1>Watch your uploads flow.</h1>
-      <p class="lede">Follow Immich backups with a live rolling speed curve right in the Island. Tap to expand the last 60 seconds of activity.</p>
+      <h1>How’s that backup going?</h1>
+      <p class="lede">See the last minute of Immich uploads in your HyperOS Island.</p>
       <div class="hero-cta">
         <a class="btn-primary" href="#setup">Get started</a>
         <a class="btn-link" href="progress.png">Full screenshot ›</a>
@@ -55,7 +55,7 @@
 
     <div class="wrap" id="preview">
       <div class="gallery-stage">
-        <div class="hw-phone" id="ib-phone" data-view="compact" aria-label="IslandBridge phone preview">
+        <div class="hw-phone" id="ib-phone" data-view="expanded" role="button" tabindex="0" aria-label="Switch between compact and expanded Island" aria-pressed="true">
           <div class="hw-bezel">
             <div class="hw-screen">
               <div class="hw-wall"></div>
@@ -64,7 +64,7 @@
                 <span class="st-icons">5G · 88%</span>
               </div>
               <div class="view-compact">
-                <img class="island-pill" src="mini.png" width="426" height="152" alt="Compact IslandBridge live upload pill">
+                <img class="island-pill" src="mini.png" width="426" height="152" alt="CompactBridge live upload pill">
                 <div class="lock-clock">09:41</div>
                 <div class="lock-date">Wednesday, 16 September</div>
               </div>
@@ -79,10 +79,10 @@
 
         <div class="stage-bar">
           <div class="seg" role="group" aria-label="Switch IslandBridge view">
-            <button type="button" data-view="compact" aria-pressed="true">Compact Island</button>
-            <button type="button" data-view="expanded" aria-pressed="false">Expanded 60s Graph</button>
+            <button type="button" data-view="compact" aria-pressed="false">Compact</button>
+            <button type="button" data-view="expanded" aria-pressed="true">Last minute</button>
           </div>
-          <p class="stage-note" id="ib-caption">A quiet live pill at the top of your screen tracks transfer throughput without leaving your current app.</p>
+          <p class="stage-note" id="ib-caption">Tap the phone to switch views.</p>
         </div>
       </div>
     </div>
@@ -91,7 +91,7 @@
   <section class="details">
     <div class="wrap detail-grid">
       <div class="detail-item">
-        <div class="detail-media"><img src="mini.png" width="426" height="152" alt="Compact Island pill close-up"></div>
+        <div class="detail-media"><img src="mini.png" width="426" height="152" alt="Compact pill close-up"></div>
         <h2>Glanceable in the Island.</h2>
         <p>Your phone controls the compact layout and adaptive tinting. IslandBridge feeds it real-time backup progress and a clean throughput sparkline.</p>
       </div>

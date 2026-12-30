@@ -271,3 +271,47 @@ body {
     transition: none;
   }
 }
+
+/* TypeRise arena */
+*{box-sizing:border-box}
+body{padding:0 0 44px;background:#1c1838;color:#fff;font-family:ui-monospace,'Courier New',monospace}
+#valley{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+header{display:flex;align-items:center;justify-content:space-between;width:min(91%,1440px);padding:22px 0;font-weight:bold;letter-spacing:.02em}
+header a{color:#fff;text-decoration:none}header strong{font-size:21px;letter-spacing:-.06em}
+#main-title{font:1000 italic clamp(62px,8vw,123px)/1 system-ui,sans-serif;letter-spacing:-.088em;text-transform:uppercase;transform:skewX(-6deg);margin:3svh 0 20px;color:#fffbdf;text-shadow:0 4px #9a77ce,0 9px #261d4e,5px 10px #261d4e;-webkit-text-stroke:2px #251944;paint-order:stroke fill}
+#main-title span{color:#6bffdb;text-shadow:0 4px #3088aa,0 9px #261d4e,5px 10px #261d4e}
+#guide{font:600 clamp(14px,1.28vw,18px)/1.7 system-ui,sans-serif;text-wrap:balance;text-align:center;margin:4px 12px 10px;text-shadow:0 1px 4px #1a133d}
+kbd{border:1px solid #fff6;background:#201738cc;border-radius:5px;padding:2px 7px}
+#how-to-play-toggle{border:0;background:#271c4ebb;color:#fff6cf;font-size:14px;border-radius:6px;padding:9px 16px}
+#how-to-play-content{line-height:1.45;margin-inline:12px}
+#how-to-play{margin-bottom:clamp(24px,5svh,65px)}
+#multiplayer-container{width:min(91%,1190px);gap:54px}
+.game-instance{--neon:#72ffdf;min-width:0;flex:1;padding:20px 22px 24px;background:linear-gradient(160deg,#191831f7,#100e25f7);border:2px solid var(--neon);border-radius:9px;box-shadow:0 0 0 5px #241a42,0 9px #22183b,0 15px 32px #16142670;container-type:inline-size}
+#opponent-game{--neon:#ff9fbc}
+.game-instance h2{text-transform:uppercase;letter-spacing:.12em;color:var(--neon);font-size:20px;text-align:left;display:flex;align-items:center;gap:10px;margin:0 0 19px}
+.game-instance h2:before{content:"";width:13px;height:13px;background:var(--neon);box-shadow:inset 3px 3px #fff7,inset -3px -3px #0004}
+.game-instance h2:after{content:"";flex:1;height:8px;background:repeating-linear-gradient(-45deg,var(--neon) 0 3px,transparent 3px 7px);opacity:.32}
+.word-row{flex-wrap:wrap;opacity:.74;gap:.4em;padding:12px 0;font-size:clamp(11px,3.42cqw,20px)}
+.word-cell{font-size:inherit;padding:0;overflow:visible}
+.target-word{color:var(--neon);text-decoration-color:var(--neon);text-underline-offset:4px}
+.status-bar{background:#07071c88;padding:12px;gap:8px;flex-wrap:wrap;color:#c3c1de;font-size:clamp(12px,3cqw,16px);margin:0}
+.status-bar span span{color:var(--neon);font-weight:700}
+#player-input{background:#272741;color:white;border-color:#55547a;outline-color:var(--neon);font-size:17px;margin-top:18px}
+#player-input::placeholder{color:#cbc9dc}
+#danger-bar-container{width:10px;margin-left:20px;border-radius:0}
+#combo-diff-indicator{right:5%;top:-28px;font-size:32px;opacity:1;text-shadow:2px 2px #1a1436}
+@media(max-width:850px){
+#multiplayer-container{flex-direction:column;align-items:center;gap:24px;width:92%}
+.game-instance{width:100%;flex:none;max-width:560px;padding:14px}
+#danger-bar-container{left:auto;right:2px;top:4px;bottom:4px;width:5px;margin:0}
+header{font-size:12px;padding:15px 0}header strong{font-size:16px}
+#main-title{margin:4px 0 12px;font-size:clamp(48px,13vw,78px)}
+#guide{margin:6px 16px}
+#how-to-play{margin-bottom:16px}
+.word-row{padding-block:8px;flex-wrap:wrap;row-gap:6px;font-size:clamp(13px,4.3cqw,18px)}
+.word-grid{margin-bottom:12px}.game-instance h2{font-size:16px;margin-bottom:10px}
+.status-bar{padding:8px}
+}
+.attack-pulse{position:absolute;top:12px;right:16px;color:#051f29;background:#74ffe0;font-weight:bold;padding:7px 12px;z-index:3;pointer-events:none;animation:score-up .82s ease-out both}
+@keyframes score-up{0%{opacity:0;transform:translateY(16px)}25%,65%{opacity:1}100%{opacity:0;transform:translateY(-36px)}}
+@media(max-width:650px){#guide{background:#170e3999;padding:5px 10px;border-radius:8px}}

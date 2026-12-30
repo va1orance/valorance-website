@@ -19,3 +19,14 @@ for (const btn of buttons) {
     for (const b of buttons) b.setAttribute('aria-pressed', String(b === btn));
   });
 }
+
+for (const button of buttons) {
+  button.addEventListener('click', () => phone.setAttribute('aria-pressed',String(phone.dataset.view==='expanded')));
+}
+phone.addEventListener('click', () => buttons[phone.dataset.view==='compact'?1:0].click());
+phone.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    phone.click();
+  }
+});

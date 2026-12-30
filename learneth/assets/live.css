@@ -864,3 +864,59 @@ body.textbook-fullscreen #textbook-studio .tb-studio-shell {
   background: transparent;
   color: var(--ink-strong);
 }
+
+/* One local, interactive lesson with the provider workflow kept separate. */
+body:not(.textbook-fullscreen){background:var(--bg-subtle)}
+body:has(#practice:not([hidden])) .live-main{max-width:1240px;display:flex;flex-direction:column;gap:20px;padding-top:24px}
+body:has(#practice:not([hidden])) .live-intro,body:has(#session:not([hidden])) :is(.demo-title,.live-intro){display:none}
+body:has(#practice:not([hidden])) #reopen-welcome{order:-1;align-self:flex-end;margin:0;background:var(--surface)}
+#practice{display:grid;grid-template-columns:minmax(170px,22%) minmax(0,1fr);gap:4%;color:var(--ink)}
+.syllabus{padding-top:30px}
+.syllabus .subject{font:700 25px var(--font-display);letter-spacing:-.04em}
+.syllabus p{font-size:15px;color:var(--muted);margin:6px 0 28px}
+#topics{counter-reset:topic;display:grid;gap:6px}
+#topics button,#open-canvas,.practice-actions button,#ride{color:var(--accent-text);background:none;border:none;font:600 15px var(--font-sans);cursor:pointer;padding:10px 0}
+#topics button{padding:14px;color:var(--ink);border-radius:12px;text-align:left}
+#topics button:before{counter-increment:topic;content:counter(topic,decimal-leading-zero);margin-right:12px;opacity:.64;font-size:13px}
+#topics button.solved:before{content:"✓"}
+#topics button[aria-current=step],#topics button:hover{background:var(--accent-soft);color:var(--accent-text)}
+#mastery{display:block;width:100%;height:7px;accent-color:var(--accent);margin:28px 0 4px}
+.syllabus small{color:var(--muted);font-size:13px}
+#open-canvas{display:block;margin:20px 0}
+.practice-page,.onboard-step,#session{background:var(--surface);color:var(--ink);border-radius:24px;border:1px solid var(--line);box-shadow:0 12px 36px -22px #15294a33}
+.practice-page{padding:clamp(22px,4vw,58px);min-width:0}
+.chapter-line,.practice-actions,.response{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.chapter-line{font-size:14px;color:var(--muted);margin-bottom:18px}
+#practice-title{font:normal clamp(42px,5vw,68px)/1.08 Georgia,serif;color:var(--ink-strong);letter-spacing:-.05em;margin:0 0 14px}
+#context,#question{font:500 clamp(17px,1.5vw,21px)/1.55 var(--font-sans);letter-spacing:-.02em}
+.experiment{background:linear-gradient(140deg,var(--bg-subtle),var(--accent-soft));border-radius:18px;overflow:hidden;margin:25px 0;color:var(--accent-text)}
+.experiment svg{width:100%;display:block}
+#ride{display:block;margin:0 auto 6px}
+.response{margin-top:16px}
+#estimate{min-width:0;flex:1;background:var(--bg);border:1px solid var(--control-border);border-radius:13px;font-size:17px;padding:14px;color:var(--ink)}
+.practice-actions{margin-top:6px}
+#verdict:not(:empty){border-left:3px solid var(--accent-text);padding:9px 17px;background:var(--accent-soft);margin:8px 0}
+#session{padding:clamp(12px,2vw,28px)}
+body:has(#session:not([hidden])) .live-main{max-width:1100px}
+.session-bar{gap:12px;flex-wrap:wrap}
+#welcome{border-radius:25px}
+#welcome h2{font-size:28px;letter-spacing:-.04em}
+#welcome .choice-row{padding:16px 10px}
+#welcome .choice-row:hover{background:var(--accent-soft)}
+#welcome #practice-choice{background:var(--accent-soft);border-radius:14px;padding:15px;border:0;margin-bottom:8px}
+.onboard-step h2{letter-spacing:-.04em}
+@media(max-width:760px){
+#practice{display:flex;flex-direction:column;gap:16px}
+.syllabus{padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.syllabus .subject,.syllabus p,#mastery{display:none}
+#open-canvas{margin:0;font-size:13px}
+#topics{display:flex;justify-content:space-between;width:100%;gap:2px}
+#topics button{font-size:clamp(12px,3.35vw,15px);padding:11px 7px}
+#topics button:before{display:none}
+.chapter-line{font-size:12px}
+.practice-page{padding:20px 16px}
+.response{flex-wrap:wrap}
+#estimate{flex-basis:140px}
+#practice .nav-cta{font-size:15px;padding:14px 16px}
+}
+body:has(#practice:not([hidden])) #setup{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}

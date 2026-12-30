@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearInterval(this.wpmInterval);
                 this.wpmInterval = setInterval(() => this.updateWPM(), 1000);
             }
-            if (!this.config.isPlayer) {
+            if (!this.config.isPlayer && this.startTime !== null) {
                 this.scheduleNextAIWord();
             }
         }
@@ -440,6 +440,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 this.updateCaretPosition();
             }
 
+            if (this.config.isPlayer && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                const pulse = document.createElement('span');
+                pulse.className = 'attack-pulse';
+                pulse.setAttribute('aria-hidden','true');
+                pulse.textContent = netAttackToOpponent ? '+' + netAttackToOpponent + ' sent' : wordsToClearFromSelf + ' cleared';
+                this.elements.container.append(pulse);
+                setTimeout(() => pulse.remove(), 850);
+            }
             this.combo = 0;
             this.updateStatus();
 
@@ -598,10 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 playerInput.disabled = false;
                 playerInput.value = '';
                 restartBtn.classList.add('hidden');
-                playerInput.focus();
-            } else {
-                // Start the AI loop for the opponent
-                this.startAI();
+                if (matchMedia("(pointer:fine)").matches) playerInput.focus({ preventScroll:true });
             }
             this.renderGrid();
             this.updateCaretPosition();
@@ -690,6 +695,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Start WPM timer on first input of the game
         if (playerGame.startTime === null) {
+            opponentGame.startAI();
             playerGame.startTime = Date.now();
             playerGame.totalPausedMs = 0;
             playerGame.wpmInterval = setInterval(() => playerGame.updateWPM(), 1000);

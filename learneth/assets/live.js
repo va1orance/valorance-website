@@ -1046,6 +1046,7 @@
   }
 
   function openTextbookStudio(chapterId) {
+    $('practice').hidden = true;
     document.body.classList.add('textbook-fullscreen');
     if ($('textbook-studio')) $('textbook-studio').hidden = false;
     $('onboarding').hidden = true;
@@ -1074,12 +1075,13 @@
   }
 
   function closeTextbookStudio() {
+    $('practice').hidden = true;
     document.body.classList.remove('textbook-fullscreen');
     if ($('textbook-studio')) $('textbook-studio').hidden = true;
     $('onboarding').hidden = false;
   }
 
-  function clear() {
+  function clear({focus=true}={}) {
     epoch++; controller?.abort(); controller = null;
     key = ''; model = ''; messages = []; calls = 0; base = ''; endpoint = '';
     sessionMaterial = ''; sessionStarting = ''; sessionTeaching = 'only'; sessionGoal = ''; sessionSystem = '';
@@ -1098,12 +1100,25 @@
     updateCount('answer', 'answer-count', 4000);
     $('session').hidden = true; $('onboarding').hidden = false;
     if ($('textbook-studio')) $('textbook-studio').hidden = true;
-    showStep(0, {focus: !$('welcome')?.open});
+    showStep(0, {focus: focus && !$('welcome')?.open});
   }
   $('clear').addEventListener('click', clear);
   window.addEventListener('pagehide', clear);
 
   const welcome = $('welcome');
+  function openPractice() {
+    document.body.classList.remove('textbook-fullscreen');
+    $('textbook-studio').hidden = true;
+    $('onboarding').hidden = true;
+    $('session').hidden = true;
+    $('practice').hidden = false;
+  }
+  $('practice-choice').addEventListener('click', () => {
+    welcome.close();
+    clear({focus:false});
+    openPractice();
+  });
+  $('open-canvas').addEventListener('click', () => openTextbookStudio());
   $('reopen-welcome').addEventListener('click', () => welcome.showModal());
   $('welcome-close').addEventListener('click', () => welcome.close());
   welcome.addEventListener('keydown', event => {
@@ -1157,26 +1172,21 @@
   }
   const isTextbookHash = () => location.hash === '#textbook-studio' || location.hash === '#textbook';
 
-  window.addEventListener('load', () => {
+  function routeDemo() {
     if (isTextbookHash()) {
+      if (welcome.open) welcome.close();
       openTextbookStudio();
-      return;
+    } else if (location.hash === '#setup') {
+      if (!welcome.open) welcome.showModal();
+    } else if (!location.hash) {
+      if (welcome.open) welcome.close();
+      openPractice();
     }
-    welcome.showModal();
-    $('welcome-close').focus();
-  });
-  // Prevent restored forms or back/forward cache from resurrecting a session.
+  }
+  // Restore the chosen view without retaining credentials across navigation.
   window.addEventListener('pageshow', () => {
-    clear();
-    if (isTextbookHash()) {
-      if (welcome.open) welcome.close();
-      openTextbookStudio();
-    }
+    clear({focus:false});
+    routeDemo();
   });
-  window.addEventListener('hashchange', () => {
-    if (isTextbookHash()) {
-      if (welcome.open) welcome.close();
-      openTextbookStudio();
-    }
-  });
+  window.addEventListener('hashchange', routeDemo);
 })();
