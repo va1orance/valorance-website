@@ -33,3 +33,24 @@ for (const item of document.querySelectorAll('.product,#projects a')) {
     item.addEventListener(event, () => peer.classList.toggle('raised',event==='focus'||event==='pointerenter'));
   }
 }
+
+// Track the project under the reading line without changing scroll position.
+const rail = document.querySelector('.rail');
+const links = [...rail.querySelectorAll('a')];
+const stories = links.map(link => document.querySelector(link.hash));
+let current;
+function trackChapter() {
+  const next = links[stories.findLastIndex(story => story.getBoundingClientRect().top <= innerHeight * .4)];
+  if (next === current) return;
+  current?.removeAttribute('aria-current');
+  current = next;
+  if (!current) return;
+  current.setAttribute('aria-current','location');
+  if (rail.scrollWidth > rail.clientWidth && !rail.querySelector(':focus-visible')) {
+    const center = current.getBoundingClientRect().left + current.offsetWidth/2;
+    rail.scrollLeft += center - rail.getBoundingClientRect().left - rail.clientWidth/2;
+  }
+}
+addEventListener('scroll',trackChapter,{passive:true});
+addEventListener('resize',trackChapter);
+trackChapter();

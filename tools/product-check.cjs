@@ -38,6 +38,20 @@ const origin = new URL(base).origin;
     await p.click('header button');
     assert.equal(await p.getAttribute('html','data-theme'),'light');
     assert.match(await p.getAttribute('#learneth img','src'),/practice-light.png/);
+    await p.emulateMedia({reducedMotion:'reduce'});
+    for (const width of [390,1440]) {
+      await p.setViewportSize({width,height:844});
+      for (const chapter of await p.locator('.rail a').all()) {
+        await chapter.click();
+        await p.waitForFunction(id=>document.querySelector('.rail [aria-current]')?.hash===id,await chapter.getAttribute('href'));
+        const rect=await p.locator(await chapter.getAttribute('href')).boundingBox();
+        assert(rect.y >= 52 && rect.y < 120);
+      }
+      await p.click('.chapters > a');
+      await p.waitForFunction(()=>scrollY===0);
+    }
+    await p.setViewportSize({width:1280,height:870});
+    await p.emulateMedia({reducedMotion:'no-preference'});
     await go('vista/');
     await p.click('[data-view=resize]');
     await p.press('#handle-bottom','ArrowUp');
