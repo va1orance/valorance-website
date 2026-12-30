@@ -47,12 +47,12 @@ const dir = 'assets/showcase/';
     if(process.argv.includes('--web'))return;
     const studio=await createStudio(browser);
     await studio.render(dir+'titanium.png',null,0,0,4);
-    for(const [app,selector,yaw,roll,theme] of [
-      ['vista','.phone-screen',-.52,.19],
-      ['valenora','.phone-inner',.48,-.23],
-      ['islandbridge','.hw-screen',-.31,.16],
-      ['macrolift','.hero-main .display',.55,.11],
-      ['macrolift','.hero-main .display',.55,.11,'dark']
+    for(const [app,selector,yaw,theme] of [
+      ['vista','.phone-screen',-.49],
+      ['valenora','.phone-inner',.32],
+      ['islandbridge','.hw-screen',-.32],
+      ['macrolift','.hero-main .display',.49],
+      ['macrolift','.hero-main .display',.49,'dark']
     ]){
       if(process.argv.includes('--island') && app!=='islandbridge')continue;
       const p=await visit(app,app==='islandbridge'?1.5:3,theme);
@@ -61,7 +61,7 @@ const dir = 'assets/showcase/';
       const screen=p.locator(selector);
       await screen.evaluate(el=>Promise.all([...el.querySelectorAll('img')].map(i=>i.decode())));
       const pixels=await screen.screenshot({animations:'disabled'});
-      await studio.render(dir+app+(theme?'-dark':'')+'.webp',pixels,yaw,roll,2.6);
+      await studio.render(dir+app+(theme?'-dark':'')+'.webp',pixels,yaw,0,2.6);
       await p.close();
     }
     await studio.close();
