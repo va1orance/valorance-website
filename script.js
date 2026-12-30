@@ -54,3 +54,59 @@ function trackChapter() {
 addEventListener('scroll',trackChapter,{passive:true});
 addEventListener('resize',trackChapter);
 trackChapter();
+
+// Keep the pre-rendered pose until the visitor requests WebGL.
+const zen=document.querySelector('.zen');
+const rotate=zen.querySelector('button');
+const canvas=zen.querySelector('canvas');
+const poster=zen.querySelector('img');
+const statusText=zen.querySelector('[role=status]');
+let render;
+let pitch=-.52, yaw=.08;
+function pose(x,y) {
+  yaw=Math.max(-1.1,Math.min(1.1,x));
+  pitch=Math.max(-1.25,Math.min(.6,y));
+  render(pitch,yaw,Math.min(1800,Math.round(zen.clientWidth*devicePixelRatio*1.4)));
+}
+rotate.hidden=false;
+rotate.onclick=async()=>{
+  if(!canvas.hidden){
+    canvas.hidden=true;
+    poster.hidden=false;
+    statusText.textContent='';
+    rotate.textContent='Rotate in 3D';
+    return;
+  }
+  rotate.disabled=true;
+  rotate.textContent='Loading…';
+  try {
+    if(!render)render=(await import('./assets/zen/model.js')).createZen(canvas);
+    pose(.08,-.52);
+    canvas.hidden=false;
+    poster.hidden=true;
+    rotate.textContent='Close 3D view';
+    statusText.textContent='Drag or use the arrow keys to rotate.';
+    canvas.focus({preventScroll:true});
+  } catch {
+    statusText.textContent='3D view unavailable. Showing the still preview.';
+    rotate.hidden=true;
+  } finally {rotate.disabled=false}
+};
+let start;
+canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+  canvas.setPointerCapture(e.pointerId);
+  start={x:e.clientX,y:e.clientY,yaw,pitch};
+};
+canvas.onlostpointercapture=()=>{start=null};
+canvas.onpointermove=e=>{
+  if(start && e.isPrimary)pose(start.yaw+(e.clientX-start.x)*.007,start.pitch+(e.clientY-start.y)*.007);
+};
+canvas.onkeydown=e=>{
+  const move={ArrowUp:[0,-.1],ArrowDown:[0,.1],ArrowLeft:[-.1,0],ArrowRight:[.1,0]}[e.key];
+  if(move)pose(yaw+move[0],pitch+move[1]);
+  else if(e.key==='Home')pose(.08,-.52);
+  else if(e.key==='Escape'){rotate.click();rotate.focus()}
+  else return;
+  e.preventDefault();
+};

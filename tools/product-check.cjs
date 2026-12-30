@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8787/';
 const origin = new URL(base).origin;
 (async () => {
-  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH});
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']});
   try {
     const p = await browser.newPage({viewport:{width:1280,height:870},colorScheme:'dark'});
     p.setDefaultTimeout(14000);
@@ -29,7 +29,8 @@ const origin = new URL(base).origin;
     for (const story of await p.locator('.story').all()){
       const id=await story.getAttribute('id');
       assert.equal(await story.locator('.launch').getAttribute('href'),id+'/');
-      assert.equal(await story.locator('.plate').getAttribute('href'),id+'/');
+      if(id==='night')assert.equal(await story.locator('.zen button').count(),1);
+      else assert.equal(await story.locator('.plate').getAttribute('href'),id+'/');
       await story.locator('.plate img').evaluate(img=>{img.loading='eager';return img.decode()});
     }
     assert.match(await p.getAttribute('#learneth img','src'),/practice-dark.png/);
@@ -50,6 +51,14 @@ const origin = new URL(base).origin;
       await p.click('.chapters > a');
       await p.waitForFunction(()=>scrollY===0);
     }
+    assert.equal(await p.locator('#projects svg,#projects img').count(),0);
+    await p.click('.rail a[href="#night"]');
+    await p.click('.zen button');
+    await p.waitForSelector('.zen canvas:visible',{timeout:30000});
+    assert.equal(await p.isVisible('.zen img'),false);
+    await p.press('.zen canvas','ArrowLeft');
+    await p.press('.zen canvas','Escape');
+    assert.equal(await p.isVisible('.zen img'),true);
     await p.setViewportSize({width:1280,height:870});
     await p.emulateMedia({reducedMotion:'no-preference'});
     await go('vista/');
@@ -134,7 +143,11 @@ const origin = new URL(base).origin;
         await p.setViewportSize({width,height:850});
         await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
         if(path==='' || path==='learneth/'){
-          const src=await p.locator(path ? '.study-shot img' : '#learneth img').evaluate(img=>img.currentSrc);
+          const src=await p.locator(path ? '.study-shot img' : '#learneth img').evaluate(async img=>{
+            img.loading='eager';
+            await img.decode();
+            return img.currentSrc;
+          });
           assert.equal(src.includes('-mobile-'),width<=620);
           assert.equal(await p.locator('.stream-pending').count(),0);
         }

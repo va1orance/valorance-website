@@ -5,7 +5,7 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const file = 'tools/preview-state.json';
 function snapshot(){
-  const files = ['tools/handset.cjs','tools/capture-showcase.cjs'];
+  const files = ['tools/zen.cjs','assets/zen/model.js','tools/handset.cjs','tools/capture-showcase.cjs'];
   function walk(path) {
     for (const entry of fs.readdirSync(path,{withFileTypes:true})) {
       const child = path+'/'+entry.name;

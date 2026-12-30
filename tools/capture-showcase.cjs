@@ -48,11 +48,11 @@ const dir = 'assets/showcase/';
     const studio=await createStudio(browser);
     await studio.render(dir+'titanium.png',null,0,0,4);
     for(const [app,selector,yaw,roll,theme] of [
-      ['vista','.phone-screen',-.34,-.055],
-      ['valenora','.phone-inner',.36,.06],
-      ['islandbridge','.hw-screen',-.22,-.045],
-      ['macrolift','.hero-main .display',.29,.04],
-      ['macrolift','.hero-main .display',.29,.04,'dark']
+      ['vista','.phone-screen',-.52,.19],
+      ['valenora','.phone-inner',.48,-.23],
+      ['islandbridge','.hw-screen',-.31,.16],
+      ['macrolift','.hero-main .display',.55,.11],
+      ['macrolift','.hero-main .display',.55,.11,'dark']
     ]){
       if(process.argv.includes('--island') && app!=='islandbridge')continue;
       const p=await visit(app,app==='islandbridge'?1.5:3,theme);
@@ -65,6 +65,9 @@ const dir = 'assets/showcase/';
       await p.close();
     }
     await studio.close();
-    if(process.argv.length===2)require("./preview-state.cjs").save();
+    if(process.argv.length===2){
+      require("node:child_process").execFileSync(process.execPath,["tools/zen.cjs"]);
+      require("./preview-state.cjs").save();
+    }
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

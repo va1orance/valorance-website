@@ -33,12 +33,12 @@
 <a class="product learneth" href="learneth/" aria-label="Explore Learneth"><img src="learneth/assets/practice-light.png" data-light="learneth/assets/practice-light.png" data-dark="learneth/assets/practice-dark.png" alt=""></a>
 <a class="product macrolift" href="macrolift/" aria-label="Explore MacroLift"><img src="assets/showcase/macrolift.webp" data-light="assets/showcase/macrolift.webp" data-dark="assets/showcase/macrolift-dark.webp" alt=""></a>
 <a class="product valenora" href="valenora/" aria-label="Explore Valenora"><img src="assets/showcase/valenora.webp" alt=""></a>
-</div><nav id="projects" aria-label="Projects"><a href="vista/"><svg class="glyph" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="white" stroke-linecap="round"><circle cx="15" cy="15" r="5" fill="#fff3ae" stroke="none"/><path d="m2 29 11-8 6 4 9-12 10 12v13H2Z" fill="#6d3c43" stroke="none"/><path d="m2 25 10-4 26 10v7H2Z" fill="#241e33" stroke="none"/></svg><strong>Vista <span>↗</span></strong><small>Android launcher</small></a>
-<a href="valenora/"><svg class="glyph" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="white" stroke-linecap="round"><path d="M8 18v5m6-11v16m6-21v26m6-19v12m6-9v6" stroke-width="3.5"/></svg><strong>Valenora <span>↗</span></strong><small>Phone assistant</small></a>
-<a href="islandbridge/"><svg class="glyph" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="white" stroke-linecap="round"><path d="M8 20h5l4-9 6 18 4-9h5" stroke-width="3.3"/></svg><strong>IslandBridge <span>↗</span></strong><small>Upload monitor</small></a>
-<a href="macrolift/"><svg class="glyph" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="white" stroke-linecap="round"><g transform="rotate(-85 20 20)" stroke-width="3.5" fill="none"><circle cx="20" cy="20" r="14" stroke="#ff4c68" stroke-dasharray="75 90"/><circle cx="20" cy="20" r="9" stroke="#a5f72a" stroke-dasharray="42 60"/><circle cx="20" cy="20" r="4" stroke="#4be5ff" stroke-dasharray="17 30"/></g></svg><strong>MacroLift <span>↗</span></strong><small>Meals & training</small></a>
-<a href="learneth/"><img class="glyph" src="learneth/assets/mark.svg" alt=""><strong>Learneth <span>↗</span></strong><small>Active reading</small></a>
-<a href="typetris/"><svg class="glyph" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="white" stroke-linecap="round"><path d="M8 29h8v-8h8v-8h8v16Z" fill="#69ffe6" stroke="none"/><path d="M10 10h6m-3-3v6" stroke-width="2.5"/></svg><strong>TypeRise <span>↗</span></strong><small>Typing arena</small></a>
+</div><nav id="projects" aria-label="Projects"><a href="vista/"><strong>Vista <span>↗</span></strong><small>Android launcher</small></a>
+<a href="valenora/"><strong>Valenora <span>↗</span></strong><small>Phone assistant</small></a>
+<a href="islandbridge/"><strong>IslandBridge <span>↗</span></strong><small>Upload monitor</small></a>
+<a href="macrolift/"><strong>MacroLift <span>↗</span></strong><small>Meals & training</small></a>
+<a href="learneth/"><strong>Learneth <span>↗</span></strong><small>Active reading</small></a>
+<a href="typetris/"><strong>TypeRise <span>↗</span></strong><small>Typing arena</small></a>
 </nav>
 </div>
 <nav class="chapters" aria-label="Jump to a showcase">
@@ -128,14 +128,16 @@
 <section class="story" id="night" aria-labelledby="night-title">
   <div class="story-inner">
     <div class="pitch">
-      <h2 id="night-title">Night <span> / Keyboard layout</span></h2>
-      <p class="headline">Put a letter<br> under your <em>thumb.</em></p>
-      <p class="summary">Night moves a letter to the thumb row. Explore how that changes the work your other fingers do.</p>
+      <h2 id="night-title">Night</h2>
+      <p class="headline">It’s a simple A+ thumbs-up letter layout.</p>
       <a class="launch" href="night/">Study the layout ↗</a>
     </div>
-    <a class="plate" href="night/" aria-label="Open Night">
-      <img src="assets/showcase/night.png" alt="Night split keyboard layout" loading="lazy" width="1800" height="1200">
-    </a>
+    <div class="plate zen">
+      <img src="assets/showcase/zen.webp" alt="Corne-ish Zen with Night’s split layout, R under the left thumb and Space under the right" loading="lazy" width="2200" height="1247">
+      <canvas hidden tabindex="0" aria-label="Night keyboard. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+      <button type="button" hidden>Rotate in 3D</button>
+      <span role="status"></span>
+    </div>
   </div>
 </section>
 <section class="story" id="doro-doro" aria-labelledby="doro-doro-title">
