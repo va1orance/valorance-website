@@ -2,7 +2,7 @@
   'use strict';
   // Apply before the stylesheet loads to avoid a light flash on dark visits.
   const themeRoot = document.documentElement;
-  const themeKey = 'tritonlog-website-theme';
+  const themeKey = 'macrolift-website-theme';
   let savedTheme;
   try { savedTheme = localStorage.getItem(themeKey); } catch (_) { /* Private/storage-restricted browsing. */ }
   function applyTheme(theme) {

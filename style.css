@@ -140,7 +140,7 @@ article.project-card:hover, article.project-card:active { transform: none; box-s
     .project-card:nth-child(3) { animation-delay: .32s; }
     .project-card:nth-child(4) { animation-delay: .4s; }
     .meal-progress { transition: stroke-dasharray .7s ease; }
-    .tritonlog-card:hover .meal-progress { stroke-dasharray: 302 340; }
+    .macrolift-card:hover .meal-progress { stroke-dasharray: 302 340; }
     .lesson-art { transition: transform .4s ease; }
     .learneth-card:hover .lesson-art { transform: translateY(-3px) rotate(3deg); }
     .learneth-card:hover .lesson-answer i { animation: caret-blink 1s steps(1) 4; }
