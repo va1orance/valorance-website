@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#projects">Skip to projects</a>
 <header><a class="logo" href="./"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path fill="currentColor" d="M0 6h11l13 28H13zm17 0h8l-4 9zm12 0h11L28 31l-5-11z"/></svg>Valorance</a>
 <nav><a href="night/">Night</a><a href="doro-doro/" aria-label="Doro Doro">ドロドロ</a><a href="https://www.youtube.com/@va1orance">YouTube ↗</a><button type="button" aria-label="Switch color theme">◐</button></nav></header>
@@ -27,15 +27,123 @@
 <div class="intro"><h1>Hi, I’m <span>Valorance.</span></h1>
 <p>I build Android apps, study tools, and games for fast fingers.</p></div>
 <div class="showcase">
-<a class="product islandbridge" href="islandbridge/" aria-label="Explore IslandBridge"><img src="islandbridge/progress.png" alt=""></a>
-<a class="product vista" href="vista/" aria-label="Explore Vista"><img src="assets/showcase/vista.png" alt=""></a>
-<a class="product learneth" href="learneth/" aria-label="Explore Learneth"><img src="learneth/assets/session-2-light.png" alt=""></a>
-<a class="product macrolift" href="macrolift/" aria-label="Explore MacroLift"><img src="macrolift/assets/screenshots/home.webp" alt=""></a>
-<a class="product valenora" href="valenora/" aria-label="Explore Valenora"><img src="assets/showcase/valenora.png" alt=""></a>
+<a class="product islandbridge" href="islandbridge/" aria-label="Explore IslandBridge"><img src="assets/showcase/islandbridge.webp" alt=""></a>
+<a class="product vista" href="vista/" aria-label="Explore Vista"><img src="assets/showcase/vista.webp" alt=""></a>
+<a class="product learneth" href="learneth/" aria-label="Explore Learneth"><img src="learneth/assets/practice-light.png" data-light="learneth/assets/practice-light.png" data-dark="learneth/assets/practice-dark.png" alt=""></a>
+<a class="product macrolift" href="macrolift/" aria-label="Explore MacroLift"><img src="assets/showcase/macrolift.webp" data-light="assets/showcase/macrolift.webp" data-dark="assets/showcase/macrolift-dark.webp" alt=""></a>
+<a class="product valenora" href="valenora/" aria-label="Explore Valenora"><img src="assets/showcase/valenora.webp" alt=""></a>
 </div><nav id="projects" aria-label="Projects"><a href="vista/"><strong>Vista <span>↗</span></strong><small>Android launcher</small></a>
 <a href="valenora/"><strong>Valenora <span>↗</span></strong><small>Phone assistant</small></a>
 <a href="islandbridge/"><strong>IslandBridge <span>↗</span></strong><small>Upload monitor</small></a>
 <a href="macrolift/"><strong>MacroLift <span>↗</span></strong><small>Meals & training</small></a>
 <a href="learneth/"><strong>Learneth <span>↗</span></strong><small>Active reading</small></a>
-<a href="typetris/"><strong>Typetris <span>↗</span></strong><small>TypeRise arena</small></a>
-</nav></main></body></html>
+<a href="typetris/"><strong>TypeRise <span>↗</span></strong><small>Typing arena</small></a>
+</nav>
+<a href="#vista" class="down">Scroll through the collection <span>↓</span></a>
+<section class="story" id="vista" aria-labelledby="vista-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="vista-title">Vista <span> / Android launcher</span></h2>
+      <p class="headline">A window into<br> <em>your day.</em></p>
+      <p class="summary">See your next meeting, check off a task, or find an app right on your home screen.</p>
+      <a class="launch" href="vista/">Arrange your widgets ↗</a>
+    </div>
+    <a class="plate" href="vista/" aria-label="Open Vista">
+      <img src="assets/showcase/vista.webp" alt="Vista home screen with a weekly calendar, inbox and tasks" loading="lazy" width="1300" height="2340">
+    </a>
+  </div>
+</section>
+<section class="story" id="valenora" aria-labelledby="valenora-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="valenora-title">Valenora <span> / Android assistant</span></h2>
+      <p class="headline">“Set a timer<br> for my pasta.”</p>
+      <p class="summary">Follow a spoken request from the first word to the five-minute countdown. See which tool your phone calls along the way.</p>
+      <a class="launch" href="valenora/">Try a request ↗</a>
+    </div>
+    <a class="plate" href="valenora/" aria-label="Open Valenora">
+      <div aria-hidden="true" class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><img src="assets/showcase/valenora.webp" alt="Valenora starting a five-minute timer" loading="lazy" width="1300" height="2340">
+    </a>
+  </div>
+</section>
+<section class="story" id="islandbridge" aria-labelledby="islandbridge-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="islandbridge-title">IslandBridge <span> / HyperOS · Immich</span></h2>
+      <p class="headline">Watch your<br> backup flow.</p>
+      <p class="summary">Tap the Island to see the last minute of upload speeds, then tuck it back into a pill.</p>
+      <a class="launch" href="islandbridge/">Switch views ↗</a>
+    </div>
+    <a class="plate" href="islandbridge/" aria-label="Open IslandBridge">
+      <svg class="flow" viewBox="0 0 1000 400" aria-hidden="true" fill="none" stroke="currentColor"><path id="signal" d="M-40 240 Q90 100 210 235 T460 230 T700 198 T1050 260"/><use href="#signal" y="7" transform="rotate(1 500 200)"/><use href="#signal" y="14" transform="rotate(2 500 200)"/><use href="#signal" y="21" transform="rotate(3 500 200)"/><use href="#signal" y="28" transform="rotate(4 500 200)"/><use href="#signal" y="35" transform="rotate(5 500 200)"/><use href="#signal" y="42" transform="rotate(6 500 200)"/><use href="#signal" y="49" transform="rotate(7 500 200)"/><use href="#signal" y="56" transform="rotate(8 500 200)"/><use href="#signal" y="63" transform="rotate(9 500 200)"/><use href="#signal" y="70" transform="rotate(10 500 200)"/><use href="#signal" y="77" transform="rotate(11 500 200)"/><use href="#signal" y="84" transform="rotate(12 500 200)"/><use href="#signal" y="91" transform="rotate(13 500 200)"/><use href="#signal" y="98" transform="rotate(14 500 200)"/></svg><img src="assets/showcase/islandbridge.webp" alt="Expanded IslandBridge upload graph on the lock screen" loading="lazy" width="1300" height="2340">
+    </a>
+  </div>
+</section>
+<section class="story" id="macrolift" aria-labelledby="macrolift-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="macrolift-title">MacroLift <span> / Meals & training</span></h2>
+      <p class="headline">Lunch.<br>Lift.<br><em>Repeat.</em></p>
+      <p class="summary">Log a dining hall meal and your next set of reps in the same place.</p>
+      <a class="launch" href="macrolift/">Explore MacroLift ↗</a>
+    </div>
+    <a class="plate" href="macrolift/" aria-label="Open MacroLift">
+      <svg class="rings" viewBox="0 0 500 500" aria-hidden="true"><g fill="none" stroke-width="31" stroke-linecap="round"><circle cx="250" cy="250" r="226" stroke="#ff4068" stroke-dasharray="1170 1500"/><circle cx="250" cy="250" r="187" stroke="#82d927" stroke-dasharray="920 1400"/><circle cx="250" cy="250" r="148" stroke="#13bcdf" stroke-dasharray="701 1050"/></g></svg><img src="assets/showcase/macrolift.webp" data-light="assets/showcase/macrolift.webp" data-dark="assets/showcase/macrolift-dark.webp" alt="MacroLift nutrition summary and meal log" loading="lazy" width="1300" height="2340">
+    </a>
+  </div>
+</section>
+<section class="story" id="learneth" aria-labelledby="learneth-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="learneth-title">Learneth <span> / Interactive lessons</span></h2>
+      <p class="headline">Work it out <em>on the page.</em></p>
+      <p class="summary">Watch a cyclist cross the screen, calculate her velocity, and check your answer.</p>
+      <a class="launch" href="learneth/">Meet Learneth ↗</a><a class="try" href="learneth/demo/">Try this lesson ↗</a>
+    </div>
+    <a class="plate" href="learneth/" aria-label="Open Learneth">
+      <picture><source media="(max-width:620px)" width="780" height="1688" srcset="learneth/assets/practice-mobile-light.png" data-light="learneth/assets/practice-mobile-light.png" data-dark="learneth/assets/practice-mobile-dark.png"><img src="learneth/assets/practice-light.png" data-light="learneth/assets/practice-light.png" data-dark="learneth/assets/practice-dark.png" alt="Guided velocity practice in Learneth" loading="lazy" width="1800" height="1200"></picture>
+    </a>
+  </div>
+</section>
+<section class="story" id="typetris" aria-labelledby="typetris-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="typetris-title">TypeRise <span> / Typing game</span></h2>
+      <p class="headline">Keep the combo alive.</p>
+      <p class="summary">Type each word, hit Space, then send the whole chain with Enter before your rival catches up.</p>
+      <a class="launch" href="typetris/">Play TypeRise ↗</a>
+    </div>
+    <a class="plate" href="typetris/" aria-label="Open TypeRise">
+      <img src="assets/showcase/typetris.png" alt="TypeRise night arena with player and CPU boards" loading="lazy" width="1800" height="1200">
+    </a>
+  </div>
+</section>
+<section class="story" id="night" aria-labelledby="night-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="night-title">Night <span> / Keyboard layout</span></h2>
+      <p class="headline">Put a letter<br> under your <em>thumb.</em></p>
+      <p class="summary">Night moves a letter to the thumb row. Explore how that changes the work your other fingers do.</p>
+      <a class="launch" href="night/">Study the layout ↗</a>
+    </div>
+    <a class="plate" href="night/" aria-label="Open Night">
+      <img src="assets/showcase/night.png" alt="Night split keyboard layout" loading="lazy" width="1800" height="1200">
+    </a>
+  </div>
+</section>
+<section class="story" id="doro-doro" aria-labelledby="doro-doro-title">
+  <div class="story-inner">
+    <div class="pitch">
+      <h2 id="doro-doro-title">ドロドロ <span> / Focus timer</span></h2>
+      <p class="headline">A skyline in<br> <em>25 minutes.</em></p>
+      <p class="summary">Start a focus session and watch a landmark take shape to a generative soundtrack.</p>
+      <a class="launch" href="doro-doro/">Start a timer ↗</a>
+    </div>
+    <a class="plate" href="doro-doro/" aria-label="Open ドロドロ">
+      <img src="assets/showcase/doro-doro.png" alt="Doro Doro focus timer, tower construction and piano roll" loading="lazy" width="1800" height="1200">
+    </a>
+  </div>
+</section>
+</main>
+<footer><a href="#top">Valorance ↑</a><a href="#projects">Project index ↑</a></footer>
+</body></html>

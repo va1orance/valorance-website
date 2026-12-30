@@ -14,7 +14,8 @@
     themeButtons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.themeChoice === next)));
   }
   const prefersDark = () => Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  setTheme(prefersDark() ? 'dark' : 'light');
+  const requestedTheme = new URLSearchParams(location.search).get('theme');
+  setTheme(['light','dark'].includes(requestedTheme) ? requestedTheme : (prefersDark() ? 'dark' : 'light'));
   themeButtons.forEach(btn => btn.addEventListener('click', () => setTheme(btn.dataset.themeChoice)));
 
   function updateCount(inputId, countId, max) {

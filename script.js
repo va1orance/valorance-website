@@ -2,6 +2,9 @@ const root = document.documentElement;
 const theme = document.querySelector('header button');
 function applyTheme(value) {
   root.dataset.theme = value;
+  document.querySelector('#learneth .try').href = 'learneth/demo/?theme='+value;
+  for (const source of document.querySelectorAll("source[data-dark]")) source.srcset = source.dataset[value];
+  for (const img of document.querySelectorAll("img[data-dark]")) img.src = img.dataset[value];
   theme.setAttribute('aria-label', value === 'dark' ? 'Use light theme' : 'Use dark theme');
   document.querySelector('meta[name=theme-color]').content = value === 'dark' ? '#101115' : '#ffffff';
 }

@@ -30,6 +30,10 @@
   </div>
 </header>
 <main id="main">
+<div class="writing-status">
+  <span id="page-thinking" class="page-thinking" aria-hidden="true"><span class="think-spin">✓</span> <span class="think-label">Interactive preview</span></span>
+  <button id="page-skip" class="quiet-control" type="button" hidden>Show all</button>
+</div>
 <section class="hero" data-stream-section="hero">
   <div class="hero-heading">
     <h1>Read. <span>Think.</span> Write it out.</h1>
@@ -39,7 +43,7 @@
       <a class="action-link" href="#setup">Explore plans ›</a>
     </div>
     <a class="study-shot" href="demo/" aria-label="Try the interactive physics lesson">
-      <img src="assets/session-2-light.png" data-light-src="assets/session-2-light.png" data-dark-src="assets/session-2.png" width="1800" height="1040" alt="A Learneth lesson about two cyclists moving in opposite directions">
+      <picture><source media="(max-width:620px)" width="780" height="1688" srcset="assets/practice-mobile-light.png" data-dark-src="assets/practice-mobile-dark.png" data-light-src="assets/practice-mobile-light.png"><img src="assets/practice-light.png" data-light-src="assets/practice-light.png" data-dark-src="assets/practice-dark.png" width="1800" height="1200" alt="Learneth’s guided physics exercise on velocity"></picture>
       <svg viewBox="0 0 150 128" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="7" d="M10 15Q26 102 139 90L101 67M139 90L110 117"/></svg>
     </a>
   </div>
@@ -113,7 +117,8 @@
     </div>
   </div>
 </section>
-<section id="textbook-preview" class="textbook-section" aria-labelledby="textbook-heading">
+<section id="textbook-preview" data-stream-section="textbook" class="textbook-section" aria-labelledby="textbook-heading">
+  <div class="section-think" aria-hidden="true"><span class="think-spin">✓</span><span class="section-think-text">Interactive textbook</span></div>
   <div class="tb-head-inner">
     <div class="section-head">
       <span class="eyebrow">INTERACTIVE TEXTBOOK CANVAS</span>
@@ -139,19 +144,19 @@
       <span class="number">01 / DIAGNOSE</span>
       <h3>Find your exact starting point</h3>
       <p>Start with a quick diagnostic or the fundamentals. The session plan adapts to what you already know.</p>
-      <figure class="approach-example"><img src="assets/session-1-light.png" data-dark-src="assets/session-1.png" data-light-src="assets/session-1-light.png" width="900" height="520" loading="lazy" decoding="async" alt="Scripted physics example: The session plan: three ideas, one starting point."><figcaption>Three ideas, one starting point.</figcaption></figure>
+      <figure class="approach-example"><picture><source media="(max-width:620px)" width="780" height="1688" srcset="assets/practice-mobile-light.png" data-dark-src="assets/practice-mobile-dark.png" data-light-src="assets/practice-mobile-light.png"><img src="assets/practice-light.png" data-dark-src="assets/practice-dark.png" data-light-src="assets/practice-light.png" width="900" height="600" loading="lazy" decoding="async" alt="Start with a question about velocity."></picture><figcaption>Start with a question about velocity.</figcaption></figure>
     </article>
     <article class="approach-card">
       <span class="number">02 / REASON</span>
       <h3>Work through one idea at a time</h3>
       <p>Read a focused excerpt, explain your thinking out loud, and get specific corrections on the step that slipped.</p>
-      <figure class="approach-example"><img src="assets/session-2-light.png" data-dark-src="assets/session-2.png" data-light-src="assets/session-2-light.png" width="900" height="520" loading="lazy" decoding="async" alt="Scripted physics example: A first attempt and the tutor’s correction."><figcaption>First attempt and tutor correction.</figcaption></figure>
+      <figure class="approach-example"><picture><source media="(max-width:620px)" width="780" height="1688" srcset="assets/hint-mobile-light.png" data-dark-src="assets/hint-mobile-dark.png" data-light-src="assets/hint-mobile-light.png"><img src="assets/hint-light.png" data-dark-src="assets/hint-dark.png" data-light-src="assets/hint-light.png" width="900" height="600" loading="lazy" decoding="async" alt="Ask for a hint while you work."></picture><figcaption>Ask for a hint while you work.</figcaption></figure>
     </article>
     <article class="approach-card">
       <span class="number">03 / RETAIN</span>
       <h3>Leave a readable history</h3>
       <p>Your original note stays untouched. The session copy keeps attempts and feedback together in plain Markdown.</p>
-      <figure class="approach-example"><img src="assets/session-3-light.png" data-dark-src="assets/session-3.png" data-light-src="assets/session-3-light.png" width="900" height="520" loading="lazy" decoding="async" alt="Scripted physics example: Understanding builds from one answer to the next."><figcaption>Understanding builds across turns.</figcaption></figure>
+      <figure class="approach-example"><picture><source media="(max-width:620px)" width="780" height="1688" srcset="assets/answer-mobile-light.png" data-dark-src="assets/answer-mobile-dark.png" data-light-src="assets/answer-mobile-light.png"><img src="assets/answer-light.png" data-dark-src="assets/answer-dark.png" data-light-src="assets/answer-light.png" width="900" height="600" loading="lazy" decoding="async" alt="Check your reasoning before moving on."></picture><figcaption>Check your reasoning before moving on.</figcaption></figure>
     </article>
   </div>
 </section>

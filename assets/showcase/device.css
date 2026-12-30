@@ -1,0 +1,54 @@
+/* Aperture of the 412 × 844 studio model, with a subpixel bleed. */
+body .handset,body .hero .hero-art .handset {
+  box-sizing:border-box;isolation:isolate;aspect-ratio:412/844;
+  height:auto;min-height:0;border:0;background:none;padding:0;overflow:visible;
+  border-radius:0;box-shadow:none;filter:drop-shadow(0 22px 18px #07122330)
+}
+body .handset:not(.hero-main,.hero-side){position:relative;width:min(100%,354px)}
+.handset::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:url(titanium.png) center/100% 100% no-repeat}
+.handset:is(.hardware-phone,.phone-shell)::before{display:none}
+body .handset>:is(.phone-bezel,.phone-inner,.hw-bezel,.display){
+  position:absolute;inset:1.55% 4.7%;width:auto;height:auto;min-height:0;
+  border:0;padding:0;overflow:hidden;border-radius:11.3% / 5.15%;box-shadow:none
+}
+body .handset :is(.phone-screen,.hw-screen){box-sizing:border-box;width:100%;height:100%;min-height:0;border-radius:0}
+body .handset :is(.phone-inner,.phone-screen){overflow:auto;scrollbar-width:none}
+.handset :is(.camera-dot,.phone-island){visibility:hidden}
+.handset .phone-bar{margin-top:23px}
+.handset .status-bar{padding-inline:7%}
+.handset .display{background:#f8f7f4;display:flex;align-items:flex-end}
+[data-theme=dark] .handset .display{background:#1b1c1e}
+.handset .display img{width:100%;height:auto;display:block}
+body .hw-phone#ib-phone{border:0;padding:0;background:none;box-shadow:none;overflow:hidden;border-radius:0;height:auto;aspect-ratio:1.8}
+#ib-phone .handset{width:100%;container-type:inline-size}
+#ib-phone .chart-card{top:4%;width:76%;border-radius:6cqw}
+#ib-phone .island-pill{top:4%}
+#ib-phone .lock-clock{top:13%;font-size:13cqw}
+#ib-phone .lock-date{top:21%;font-size:3cqw}
+#ib-phone .hw-status{display:flex;padding:2.8% 7%;font-size:3cqw;color:#19223c}
+body .handset>.phone-inner{padding:0 5% 7%}
+.handset .phone-island{display:none}
+.handset .phone-bar{margin-top:44px}
+.handset .phone-body{gap:20px;padding:24px 0}
+.handset .phone-inner::before{content:"09:41";position:absolute;top:1.6%;left:8%;font-size:11px}
+.handset .phone-inner::after{content:"5G  ·  88%";position:absolute;top:1.6%;right:8%;font-size:11px}
+.handset .phone-screen{display:flex;flex-direction:column;padding-bottom:24px}
+.handset .phone-screen>*{flex:none}
+.handset .v-apps{margin-top:auto;padding-top:14px}
+.handset .v-clock{font-size:56px}
+.handset .v-header{margin:14px 0 10px}
+.handset .v-week{margin-bottom:20px}
+.handset .v-grid{row-gap:18px}
+.handset .v-item,.handset .v-check,.handset .v-event{font-size:12px}
+.handset .v-item span,.handset .v-event span{font-size:11px}
+.handset .v-event{padding-block:14px}
+.handset .v-search{padding:12px 17px;border-radius:30px}
+@media(max-width:450px){
+  .handset .v-header,.handset .v-week{margin-block:4px}
+  .handset .v-grid{row-gap:8px}
+}
+@media(max-width:810px){
+  .hero .studio-stage{border-radius:48% 48% 32px 32px / 6% 6% 32px 32px}
+  body .hw-phone#ib-phone{aspect-ratio:1.6}
+  .hero-art .handset.hero-side{opacity:1}
+}

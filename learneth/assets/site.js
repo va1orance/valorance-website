@@ -7,6 +7,12 @@
     if (!VALID.has(theme)) theme = 'light';
     document.documentElement.setAttribute('data-theme', theme);
     buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.themeChoice === theme)));
+    document.querySelectorAll('a[href^="demo/"]').forEach(link => {
+      link.href = 'demo/?theme=' + theme + link.hash;
+    });
+    document.querySelectorAll('source[data-dark-src]').forEach(source => {
+      source.srcset = theme === 'light' ? source.dataset.lightSrc : source.dataset.darkSrc;
+    });
     document.querySelectorAll('img[data-dark-src][data-light-src]').forEach(img => {
       const target = theme === 'light' ? img.dataset.lightSrc : img.dataset.darkSrc;
       if (target && img.getAttribute('src') !== target) img.src = target;
@@ -18,7 +24,7 @@
     initial = urlTheme;
   } else {
     try {
-      const saved = localStorage.getItem('learneth-site-theme');
+      const saved = localStorage.getItem('learneth-site-theme') || localStorage.getItem('theme');
       if (saved && VALID.has(saved)) initial = saved;
     } catch {}
   }
@@ -719,7 +725,8 @@ if (form && answer && response && reset) {
       playScript({ forceAnimate: false, mode: 'example' });
     }
   });
-  window.addEventListener('learneth-preview-revealed', () => {
+  window.addEventListener('learneth-preview-revealed', event => {
+    if (event.detail?.immediate) return showAllImmediately();
     if (!hasAutoPlayed && !motion.matches) {
       playScript({ forceAnimate: false, mode: isFullscreenExample() ? 'example' : 'home' });
     }
@@ -750,7 +757,7 @@ if (form && answer && response && reset) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const DOTS = ['·', '··', '···'];
 
-  if (!thinkingEl || !sections.length || motion.matches) return;
+  if (!thinkingEl || !sections.length || motion.matches || location.search.includes('example=fullscreen')) return;
 
   const spinEl = thinkingEl.querySelector('.think-spin');
   const labelEl = thinkingEl.querySelector('.think-label');
@@ -761,7 +768,7 @@ if (form && answer && response && reset) {
   let previewSignaled = false;
 
   function signalPreviewRevealed(immediate) {
-    if (previewSignaled) return;
+    if (previewSignaled && !immediate) return;
     previewSignaled = true;
     window.dispatchEvent(new CustomEvent('learneth-preview-revealed', { detail: { immediate } }));
   }
@@ -846,7 +853,7 @@ if (form && answer && response && reset) {
     const lead = sec.querySelector('.hero-lead');
     const extras = [
       sec.querySelector('.hero-actions'),
-      sec.querySelector('.hero-trust'),
+      sec.querySelector('.study-shot'),
     ].filter(Boolean);
 
     extras.forEach(el => { el.classList.add('type-slot', 'type-wait'); });
@@ -875,7 +882,7 @@ if (form && answer && response && reset) {
     const h2 = sec.querySelector('h2');
     const introP = sec.querySelector('.section-intro > p, .section-head > p:last-child');
     const bodyBlocks = [...sec.children].filter(
-      el => !el.classList.contains('section-think') && !el.classList.contains('section-intro') && !el.classList.contains('section-head')
+      el => !el.classList.contains('tb-head-inner') && !el.classList.contains('section-think') && !el.classList.contains('section-intro') && !el.classList.contains('section-head')
     );
 
     bodyBlocks.forEach(el => el.classList.add('type-slot', 'type-wait'));
@@ -889,6 +896,9 @@ if (form && answer && response && reset) {
       introP.classList.remove('type-wait');
       await typeOutElement(introP, 5, 13);
     }
+    const copy = sec.querySelectorAll('.approach-card > :is(h3,p), .tier-top > :is(h3,.tier-desc), .tier-list li');
+    if (finishedAll) return;
+    copy.forEach(el => el.classList.add('type-slot', 'type-wait'));
     bodyBlocks.forEach((el, i) => {
       const tid = setTimeout(() => {
         el.classList.remove('type-wait');
@@ -898,6 +908,11 @@ if (form && answer && response && reset) {
       }, i * 140);
       activeTimers.push(() => clearTimeout(tid));
     });
+    for (const line of copy) {
+      if (finishedAll) break;
+      line.classList.remove('type-wait');
+      await typeOutElement(line, 6, 12);
+    }
   }
 
   function revealSection(sec, immediate) {
@@ -914,13 +929,14 @@ if (form && answer && response && reset) {
       if (bar) { bar.classList.remove('is-thinking'); bar.classList.add('is-done'); }
       if (barSpin) barSpin.textContent = '✓';
       if (barText && originalText) barText.textContent = originalText;
-      if (sec.id === 'preview') signalPreviewRevealed(true);
+      if (sec.id === 'preview' && !finishedAll) signalPreviewRevealed(true);
       if (pending.size === 0 && skipBtn) skipBtn.hidden = true;
       return;
     }
 
     if (sec.dataset.streamSection === 'hero') {
       typeHeroSection(sec).then(() => {
+        if (labelEl) labelEl.textContent = 'Interactive preview · scroll to explore';
         if (pending.size === 0 && skipBtn) skipBtn.hidden = true;
       });
       return;
@@ -976,6 +992,11 @@ if (form && answer && response && reset) {
     if (skipBtn) skipBtn.hidden = true;
   }
 
+  // Tab navigation must never land on an invisible control.
+  document.addEventListener('focusin', event => {
+    if (!finishedAll && event.target.closest('.stream-pending, .type-wait')) finishAll();
+  });
+
   if (skipBtn) skipBtn.addEventListener('click', finishAll);
   motion.addEventListener('change', () => { if (motion.matches) finishAll(); });
 
@@ -991,10 +1012,9 @@ if (form && answer && response && reset) {
     }, 80);
     const introTid = setTimeout(() => {
       clearInterval(introIv);
-      const elapsed = ((performance.now() - tStart) / 1000).toFixed(1);
       thinkingEl.classList.add('is-done');
       if (spinEl) spinEl.textContent = '✓';
-      if (labelEl) labelEl.textContent = `Thought for ${elapsed}s · typing live`;
+      if (labelEl) labelEl.textContent = 'Typing the page…';
       const hero = sections.find(s => s.dataset.streamSection === 'hero');
       if (hero) revealSection(hero, false);
     }, 450);

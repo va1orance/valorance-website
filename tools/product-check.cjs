@@ -1,5 +1,6 @@
 // Run with Playwright and the static site served on localhost. No remote inference.
 const assert = require('node:assert/strict');
+require('./preview-state.cjs').verify();
 const { chromium } = require('playwright');
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:8787/';
 const origin = new URL(base).origin;
@@ -24,10 +25,19 @@ const origin = new URL(base).origin;
     }
     await go('');
     assert.equal(await p.locator('#projects a').count(),6);
+    assert.equal(await p.locator('.story').count(),8);
+    for (const story of await p.locator('.story').all()){
+      const id=await story.getAttribute('id');
+      assert.equal(await story.locator('.launch').getAttribute('href'),id+'/');
+      assert.equal(await story.locator('.plate').getAttribute('href'),id+'/');
+      await story.locator('.plate img').evaluate(img=>{img.loading='eager';return img.decode()});
+    }
+    assert.match(await p.getAttribute('#learneth img','src'),/practice-dark.png/);
     await p.hover('.product.vista');
     assert.equal(await p.locator('#projects .raised').count(),1);
     await p.click('header button');
     assert.equal(await p.getAttribute('html','data-theme'),'light');
+    assert.match(await p.getAttribute('#learneth img','src'),/practice-light.png/);
     await go('vista/');
     await p.click('[data-view=resize]');
     await p.press('#handle-bottom','ArrowUp');
@@ -51,13 +61,21 @@ const origin = new URL(base).origin;
     assert.equal(await p.getAttribute('#ib-phone','data-view'),'expanded');
     await go('macrolift/');
     await p.click('.hero-controls button:first-child');
-    assert.match(await p.getAttribute('.hero-main','src'),/dining/);
+    assert.match(await p.getAttribute('.hero-main img','src'),/dining/);
     await p.click('#theme-toggle');
     await p.click('[data-slide="1"]');
     await go('learneth/');
+    assert.equal(await p.locator('[data-stream-section]').count(),5);
+    await p.waitForSelector('.hero .stream-caret',{state:'attached'});
+    await p.click('#page-skip');
+    assert.equal(await p.innerText('h1'),'Read. Think. Write it out.');
+    assert.equal(await p.locator('.stream-pending,.type-wait,.stream-caret').count(),0);
+    assert.equal(await p.isVisible('#skip-script'),false);
     await p.click('[data-theme-choice=dark]');
-    assert.match(await p.getAttribute('.study-shot img','src'),/session-2.png/);
-    await go('learneth/demo/');
+    assert.match(await p.getAttribute('.study-shot img','src'),/practice-dark.png/);
+    await p.emulateMedia({colorScheme:'light'});
+    await go('learneth/'+await p.getAttribute('.study-shot','href'));
+    assert.equal(await p.getAttribute('html','data-theme'),'dark');
     await p.click('#ride');
     await p.click('#hint');
     await p.fill('#estimate','9');
@@ -101,6 +119,11 @@ const origin = new URL(base).origin;
       for(const width of [320,390,768,1024,1440]){
         await p.setViewportSize({width,height:850});
         await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));
+        if(path==='' || path==='learneth/'){
+          const src=await p.locator(path ? '.study-shot img' : '#learneth img').evaluate(img=>img.currentSrc);
+          assert.equal(src.includes('-mobile-'),width<=620);
+          assert.equal(await p.locator('.stream-pending').count(),0);
+        }
         const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
         if(over>1) errors.push(path+' '+width+' overflow '+over);
       }

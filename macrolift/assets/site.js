@@ -4,7 +4,7 @@
   const themeRoot = document.documentElement;
   const themeKey = 'macrolift-website-theme';
   let savedTheme;
-  try { savedTheme = localStorage.getItem(themeKey); } catch (_) { /* Private/storage-restricted browsing. */ }
+  try { savedTheme = localStorage.getItem(themeKey) || localStorage.getItem('theme'); } catch (_) { /* Private/storage-restricted browsing. */ }
   function applyTheme(theme) {
     themeRoot.dataset.theme = theme;
     // Swap authentic captures in place: keep carousel nodes and geometry intact.
@@ -30,7 +30,7 @@
   });
   // Rotate the real screenshots through the existing three-screen composition.
   const hero = document.querySelector('.hero-art');
-  const heroScreens = [...hero.querySelectorAll('img')];
+  const heroScreens = [...hero.querySelectorAll('.handset')];
   const heroNames = ['Dining', 'Home', 'Workouts'];
   let heroIndex = 1;
   const heroControls = document.createElement('div');
@@ -45,7 +45,7 @@
     heroIndex = (index + heroScreens.length) % heroScreens.length;
     heroScreens.forEach((screen, i) => {
       const position = (i - heroIndex + 3) % 3;
-      screen.className = position === 0 ? 'hero-main' : `hero-side hero-${position === 1 ? 'right' : 'left'}`;
+      screen.className = "handset " + (position === 0 ? 'hero-main' : `hero-side hero-${position === 1 ? 'right' : 'left'}`);
     });
     [...heroControls.querySelectorAll('button')].forEach((button, i) => button.setAttribute('aria-pressed', String(i === heroIndex)));
     heroStatus.textContent = `${heroNames[heroIndex]} screenshot, ${heroIndex + 1} of 3`;
@@ -178,7 +178,7 @@
     });
     updates.forEach(([scene, progress]) => {
       // Scope the variable to moving images, not the entire inherited subtree.
-      scene.querySelectorAll('.hero-art img, .dining-art img, .training-art img, .portion-detail img').forEach(image => {
+      scene.querySelectorAll('.hero-art .handset, .dining-art img, .training-art img, .portion-detail img').forEach(image => {
         if (image.style.getPropertyValue('--scene') !== progress) image.style.setProperty('--scene', progress);
       });
     });
