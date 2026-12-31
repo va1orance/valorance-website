@@ -233,10 +233,19 @@ footer{display:flex;justify-content:space-between;width:86%;margin:50px auto}
 .visually-hidden{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .logo{gap:1px;font-size:32px;letter-spacing:-.075em;line-height:1}
 .logo svg{width:64px;height:auto}
-.exhibit{position:relative;isolation:isolate;background:linear-gradient(var(--paper),var(--floor));padding-top:min(18vw,29svh,295px);--glow:#9990ff;--light:#ffa882}
+.exhibit{position:relative;isolation:isolate;background:linear-gradient(var(--paper),color-mix(in srgb,var(--floor) 94%,#8495af) 35%,var(--floor));padding-top:min(18vw,29svh,295px);--glow:#9990ff;--light:#ffa882}
 .exhibit:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 47% 58% at 25% 77%,var(--light),transparent),radial-gradient(ellipse 45% 64% at 72% 73%,var(--glow),transparent),radial-gradient(ellipse 42% 44% at 44% 77%,#69dafe,transparent);opacity:.48}
-.signature{position:absolute;pointer-events:none;width:100%;inset:0;object-fit:fill;height:min(25vw,40svh,410px);mix-blend-mode:multiply;filter:invert(1);opacity:.86}
-[data-theme=dark] .signature{mix-blend-mode:screen;filter:none}
+.signature{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;mask-image:linear-gradient(transparent,#000 14%,#000 48%,transparent 92%)}
+.signature .well{flood-color:#6a7a99;flood-opacity:.08}
+.signature .shade{flood-color:#495677;flood-opacity:.38}
+.signature .shine{flood-color:white;flood-opacity:.88}
+[data-theme=dark] .signature .well{flood-color:black;flood-opacity:.24}
+[data-theme=dark] .signature .shade{flood-color:black;flood-opacity:.8}
+[data-theme=dark] .signature .shine{flood-color:#d5e0ff;flood-opacity:.18}
+.signature.drawing .trace{stroke-dasharray:1;animation:draw-val 1.65s cubic-bezier(.3,.05,.18,1) backwards}
+.signature.drawing .point{animation:stamp .36s .65s backwards}
+@keyframes draw-val{from{stroke-dashoffset:1}}
+@keyframes stamp{from{opacity:0}}
 .exhibit .showcase{margin:0 auto;height:clamp(250px,min(29vw,40svh),470px)}
 .opening [hidden]{display:none!important}
 .controls,.collections,.replay{display:flex;justify-content:center;align-items:center}
@@ -271,13 +280,11 @@ footer{display:flex;justify-content:space-between;width:86%;margin:50px auto}
 @media(max-width:820px){
   .logo{font-size:25px}.logo svg{width:49px}
   .exhibit{padding-top:21vw}
-  .signature{top:2vw}
   .exhibit .showcase{height:35vw;min-height:0}
 }
 @media(max-width:620px){
   .logo{font-size:20px}.logo svg{width:40px}
   .exhibit{padding-top:36vw}
-  .signature{width:123%;left:-11.5%;top:6vw;height:30.75vw}
   .exhibit .showcase{height:62vw}
   .controls{gap:8px;padding:15px 0 24px}
   .collections button{font-size:clamp(12px,3.5vw,15px);padding:9px 2.5vw}

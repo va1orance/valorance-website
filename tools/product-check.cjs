@@ -24,6 +24,10 @@ const origin = new URL(base).origin;
       console.log('Loaded',path||'home');
     }
     await go('');
+    await p.click('.replay');
+    await p.waitForFunction(()=>document.querySelector('.trace').getAnimations().some(a=>a.playState==='running'));
+    await p.locator('.trace').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
+    assert.equal(await p.locator('.trace').evaluate(el=>parseFloat(getComputedStyle(el).strokeDashoffset)),0);
     assert.equal(await p.locator('#projects a:visible').count(),6);
     assert.equal(await p.locator('.story').count(),8);
     for (const story of await p.locator('.story').all()){
@@ -148,6 +152,7 @@ const origin = new URL(base).origin;
     await p.emulateMedia({reducedMotion:'reduce'});
     for(const path of ['','vista/','valenora/','islandbridge/','macrolift/','learneth/','learneth/demo/','typetris/']){
       await go(path);
+      if(path==='')assert.equal(await p.locator('.signature.drawing').count(),0);
       for(const width of [320,390,768,1024,1440]){
         await p.setViewportSize({width,height:850});
         await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));

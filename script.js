@@ -137,15 +137,13 @@ const signature=opening.querySelector('.signature');
 const replay=controls.querySelector('.replay');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function drawSignature(){
-  if(!signature.hasAttribute('src'))signature.src='assets/val-intro.webm';
-  signature.currentTime=0;
-  signature.play().catch(()=>{signature.removeAttribute('src');signature.load()});
+  signature.classList.add('drawing');
+  for(const animation of signature.getAnimations({subtree:true})){
+    animation.currentTime=0;
+    animation.play();
+  }
 }
-if(signature.canPlayType('video/webm')){
-  replay.hidden=false;
-  replay.onclick=drawSignature;
-  if(!reduced.matches)drawSignature();
-  reduced.addEventListener('change',()=>{
-    if(reduced.matches){signature.pause();signature.removeAttribute('src');signature.load()}
-  });
-}
+replay.hidden=false;
+replay.onclick=drawSignature;
+if(!reduced.matches)signature.classList.add('drawing');
+reduced.addEventListener('change',()=>signature.classList.remove('drawing'));

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
     <meta name="description" content="Valorance's corner of the internet. Explore Vista, Valenora, IslandBridge, MacroLift, Learneth, Night, TypeRise, and Doro-Doro.">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#ffffff">
@@ -33,7 +33,35 @@
 <div class="opening">
 <h1 class="visually-hidden">Valorance — Apps, study tools and typing projects</h1>
 <div class="exhibit">
-  <video class="signature" aria-hidden="true" muted playsinline preload="none" poster="assets/val-still.png"></video>
+  <svg class="signature" aria-hidden="true" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <!-- Light comes from above the left edge. Cut both shadows to the strokes. -->
+      <filter id="engraving" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="13" result="soft"/>
+        <feOffset in="soft" dx="8" dy="25" result="down"/>
+        <feOffset in="soft" dx="-8" dy="-25" result="up"/>
+        <feComposite in="SourceAlpha" in2="down" operator="out" result="top"/>
+        <feComposite in="SourceAlpha" in2="up" operator="out" result="bottom"/>
+        <feComposite in="down" in2="SourceAlpha" operator="out" result="lip"/>
+        <feFlood class="well" result="base"/>
+        <feComposite in="base" in2="SourceAlpha" operator="in" result="bed"/>
+        <feFlood class="shade" result="ink"/>
+        <feComposite in="ink" in2="top" operator="in" result="shadow"/>
+        <feFlood class="shine" result="white"/>
+        <feComposite in="white" in2="bottom" operator="in" result="light"/>
+        <feComposite in="white" in2="lip" operator="in" result="rim"/>
+        <feMerge><feMergeNode in="rim"/><feMergeNode in="bed"/><feMergeNode in="shadow"/><feMergeNode in="light"/></feMerge>
+      </filter>
+      <pattern id="val-tile" patternUnits="userSpaceOnUse" width="276" height="142" patternTransform="rotate(-30)" viewBox="0 0 2300 1183">
+        <g filter="url(#engraving)">
+          <path class="trace" fill="none" stroke="black" stroke-width="81" stroke-linejoin="round" stroke-linecap="round" pathLength="1"
+                d="M-50 720L128 259H364L748 924 1132 257 1527 926M1530 256L1916 925H2174L2350 464"/>
+          <circle class="point" cx="1139" cy="693" r="42"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="1440" height="720" fill="url(#val-tile)"/>
+  </svg>
 <div class="showcase">
 <a class="product islandbridge" href="islandbridge/" aria-label="Explore IslandBridge"><img src="assets/showcase/islandbridge.webp" alt=""></a>
 <a class="product vista" href="vista/" aria-label="Explore Vista"><img src="assets/showcase/vista.webp" alt=""></a>
