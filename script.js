@@ -110,3 +110,42 @@ canvas.onkeydown=e=>{
   else return;
   e.preventDefault();
 };
+
+// Each collection reuses the same project links and real product images.
+const opening=document.querySelector('.opening');
+const controls=opening.querySelector('.controls');
+const choices=[...controls.querySelectorAll('[data-set]')];
+const groups={
+  all:['islandbridge','vista','learneth','macrolift','valenora'],
+  android:['islandbridge','vista','macrolift','valenora'],
+  study:['learneth','doro-doro'],
+  typing:['typetris','night']
+};
+function chooseCollection(set){
+  opening.dataset.set=set;
+  choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===set)));
+  for(const item of opening.querySelectorAll('.product,#projects a')){
+    const key=item.getAttribute('href').split('/')[0];
+    item.hidden=!groups[set].includes(key) && !(set==='all' && key==='typetris' && !item.matches('.product'));
+    item.classList.remove('raised');
+  }
+  shift(0,0);
+}
+choices.forEach(b=>b.onclick=()=>chooseCollection(b.dataset.set));
+controls.hidden=false;
+const signature=opening.querySelector('.signature');
+const replay=controls.querySelector('.replay');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function drawSignature(){
+  if(!signature.hasAttribute('src'))signature.src='assets/val-intro.webm';
+  signature.currentTime=0;
+  signature.play().catch(()=>{signature.removeAttribute('src');signature.load()});
+}
+if(signature.canPlayType('video/webm')){
+  replay.hidden=false;
+  replay.onclick=drawSignature;
+  if(!reduced.matches)drawSignature();
+  reduced.addEventListener('change',()=>{
+    if(reduced.matches){signature.pause();signature.removeAttribute('src');signature.load()}
+  });
+}

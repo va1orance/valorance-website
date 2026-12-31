@@ -24,7 +24,7 @@ const origin = new URL(base).origin;
       console.log('Loaded',path||'home');
     }
     await go('');
-    assert.equal(await p.locator('#projects a').count(),6);
+    assert.equal(await p.locator('#projects a:visible').count(),6);
     assert.equal(await p.locator('.story').count(),8);
     for (const story of await p.locator('.story').all()){
       const id=await story.getAttribute('id');
@@ -40,6 +40,15 @@ const origin = new URL(base).origin;
     assert.equal(await p.getAttribute('html','data-theme'),'light');
     assert.match(await p.getAttribute('#learneth img','src'),/practice-light.png/);
     await p.emulateMedia({reducedMotion:'reduce'});
+    for(const [key,expected] of Object.entries({android:4,study:2,typing:2,all:5})){
+      await p.click('button[data-set="'+key+'"]');
+      assert.equal(await p.locator('.product:visible').count(),expected);
+      assert.equal(await p.locator('#projects a:visible').count(),key==='all'?6:expected);
+      for(const item of await p.locator('.product:visible').all()){
+        const path=await item.getAttribute('href');
+        assert(await p.locator('#projects a[href="'+path+'"]').isVisible());
+      }
+    }
     for (const width of [390,1440]) {
       await p.setViewportSize({width,height:844});
       for (const chapter of await p.locator('.rail a').all()) {

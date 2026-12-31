@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
     <meta name="description" content="Valorance's corner of the internet. Explore Vista, Valenora, IslandBridge, MacroLift, Learneth, Night, TypeRise, and Doro-Doro.">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#ffffff">
@@ -27,24 +27,41 @@
       <path fill="none" stroke="currentColor" stroke-width="81" stroke-linecap="round" stroke-linejoin="round" d="M-41 693H236L620 1358 1004 691 1399 1360M1402 690L1788 1359H2087"/>
       <circle cx="1011" cy="1127" r="42"/>
     </g>
-  </svg></a>
+  </svg><span aria-hidden="true">orance</span></a>
 <nav><a href="night/">Night</a><a href="doro-doro/" aria-label="Doro Doro">ドロドロ</a><a href="https://www.youtube.com/@va1orance">YouTube ↗</a><button type="button" aria-label="Switch color theme">◐</button></nav></header>
 <main>
 <div class="opening">
-<div class="intro"><h1 aria-label="Hi, I’m Valorance.">Hi, I’m <span class="wordmark"><span class="initial">Val<svg viewBox="0 649 2046 752" aria-hidden="true"><use href="#valorance-mark"/></svg></span>orance.</span></h1>
-<p>I build Android apps, study tools, and games for fast fingers.</p></div>
+<h1 class="visually-hidden">Valorance — Apps, study tools and typing projects</h1>
+<div class="exhibit">
+  <video class="signature" aria-hidden="true" muted playsinline preload="none" poster="assets/val-still.png"></video>
 <div class="showcase">
 <a class="product islandbridge" href="islandbridge/" aria-label="Explore IslandBridge"><img src="assets/showcase/islandbridge.webp" alt=""></a>
 <a class="product vista" href="vista/" aria-label="Explore Vista"><img src="assets/showcase/vista.webp" alt=""></a>
 <a class="product learneth" href="learneth/" aria-label="Explore Learneth"><img src="learneth/assets/practice-light.png" data-light="learneth/assets/practice-light.png" data-dark="learneth/assets/practice-dark.png" alt=""></a>
 <a class="product macrolift" href="macrolift/" aria-label="Explore MacroLift"><img src="assets/showcase/macrolift.webp" data-light="assets/showcase/macrolift.webp" data-dark="assets/showcase/macrolift-dark.webp" alt=""></a>
 <a class="product valenora" href="valenora/" aria-label="Explore Valenora"><img src="assets/showcase/valenora.webp" alt=""></a>
-</div><nav id="projects" aria-label="Projects"><a href="vista/"><strong>Vista <span>↗</span></strong><small>Android launcher</small></a>
+<a class="product spread timer" href="doro-doro/" aria-label="Explore Doro Doro" hidden><img loading="lazy" src="assets/showcase/doro-doro.png" alt=""></a>
+<a class="product spread arena" href="typetris/" aria-label="Play TypeRise" hidden><img loading="lazy" src="assets/showcase/typetris.png" alt=""></a>
+<a class="product spread keys" href="night/" aria-label="Explore Night" hidden><img loading="lazy" src="assets/showcase/zen.webp" alt=""></a>
+</div>
+</div>
+<div class="controls" hidden>
+  <div role="group" aria-label="Choose a collection" class="collections">
+    <button type="button" data-set="all" aria-pressed="true">Overview</button>
+    <button type="button" data-set="android" aria-pressed="false">Android</button>
+    <button type="button" data-set="study" aria-pressed="false">Study</button>
+    <button type="button" data-set="typing" aria-pressed="false">Typing</button>
+  </div>
+  <button class="replay" aria-label="Replay VAL animation" title="Replay VAL animation" type="button" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+</div>
+<nav id="projects" aria-label="Projects"><a href="vista/"><strong>Vista <span>↗</span></strong><small>Android launcher</small></a>
 <a href="valenora/"><strong>Valenora <span>↗</span></strong><small>Phone assistant</small></a>
 <a href="islandbridge/"><strong>IslandBridge <span>↗</span></strong><small>Upload monitor</small></a>
 <a href="macrolift/"><strong>MacroLift <span>↗</span></strong><small>Meals & training</small></a>
 <a href="learneth/"><strong>Learneth <span>↗</span></strong><small>Active reading</small></a>
 <a href="typetris/"><strong>TypeRise <span>↗</span></strong><small>Typing arena</small></a>
+<a href="doro-doro/" hidden><strong>ドロドロ <span>↗</span></strong><small>Focus timer</small></a>
+<a href="night/" hidden><strong>Night <span>↗</span></strong><small>Keyboard layout</small></a>
 </nav>
 </div>
 <nav class="chapters" aria-label="Jump to a showcase">
