@@ -52,3 +52,7 @@ body .handset>.phone-inner{padding:0 5% 7%}
   body .hw-phone#ib-phone{aspect-ratio:1.6}
   .hero-art .handset.hero-side{opacity:1}
 }
+
+/* Use the bundled night wallpaper in both the demo and its captured preview. */
+[data-theme=dark] #ib-phone .hw-wall{background:url(../../islandbridge/silk.svg) center/cover}
+[data-theme=dark] #ib-phone :is(.hw-status,.lock-clock,.lock-date){color:white;text-shadow:0 1px 5px #100f33}

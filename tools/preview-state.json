@@ -1,6 +1,8 @@
 {
-  "assets/showcase/device.css": "437ec0cbdef66eb3ba63587af280abf12fb10f14674b3084f17fa22de2214254",
+  "assets/showcase/device.css": "7f8558878c6e854181650da24a3f69c9fb5ab40672bd4fa62ebd13606b5ef6e9",
+  "assets/showcase/doro-doro-dark.png": "80f466c3ed4514cb8549176fe3878b0639d8c4b054232dfca672f89ba4c80077",
   "assets/showcase/doro-doro.png": "31b0197e501d3448ff7d56549fb233743d613685f0a7b83227308d167691a864",
+  "assets/showcase/islandbridge-dark.webp": "04ab8285869c3fd04104bb51c2b572ae083cddc11c1f8ab958b485c2c502e356",
   "assets/showcase/islandbridge.webp": "82bc6e8a2435a3f4741c0333daa7527035766a9cfbb401b992ffe23483f1df66",
   "assets/showcase/macrolift-dark.webp": "e035d488ec914aed49527a18a7be853d85221f6e296e07bb771a059281c4ba74",
   "assets/showcase/macrolift.webp": "7f6d063e930276a66f25a58dfe8a918ec705f01d58e9a3f9e4704225615d2d2d",
@@ -158,7 +160,7 @@
   "night/statistics.html": "6efc74a3af4ea2ca77c3a946066f3a7d0e8eed7b953173adef24763affb3081f",
   "night/terminology.html": "767be327e8154d6f8099d461ae97b2a1289e2b3689b2ed34d147cfd2700d8759",
   "night/variations.html": "03f75c36c59b703367c98224a7223832481f9bb4f946437721c4e0ec147ab11b",
-  "tools/capture-showcase.cjs": "2cee37952cb593f60aec79267354a6475cc573b778e91bce798dd20db77691e8",
+  "tools/capture-showcase.cjs": "14b7ed0819769b1ac9c61f86947cff44a60243c2319c1f878ad9e99768d9b621",
   "tools/handset.cjs": "cb36c91425327956f0d154361494f2f630bcf9968709a6f85ea46333108a5372",
   "tools/zen.cjs": "372b0d252bb0db495031dfa81185e032508ce1d3d91c5e0589cb4cbb0f9d8485",
   "typetris/index.html": "b918056b346cde34e6c8b6ceff7cbce3e19f71e88ee1cbdf36b42876bdb61c87",

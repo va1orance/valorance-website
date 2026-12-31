@@ -242,10 +242,15 @@ footer{display:flex;justify-content:space-between;width:86%;margin:50px auto}
 [data-theme=dark] .signature .well{flood-color:black;flood-opacity:.24}
 [data-theme=dark] .signature .shade{flood-color:black;flood-opacity:.8}
 [data-theme=dark] .signature .shine{flood-color:#d5e0ff;flood-opacity:.18}
-.signature.drawing .trace{stroke-dasharray:1;animation:draw-val 1.65s cubic-bezier(.3,.05,.18,1) backwards}
-.signature.drawing .point{animation:stamp .36s .65s backwards}
-@keyframes draw-val{from{stroke-dashoffset:1}}
-@keyframes stamp{from{opacity:0}}
+/* Only the short traveling segments emit light. The grooves stay static. */
+.travel{stroke:#648eff}
+.travel .aura{stroke-width:14;opacity:.12}
+.travel .wake{stroke-width:7;opacity:.18}
+.travel .beam{stroke:#5ecaff;stroke-width:6;opacity:.63}
+.travel .core{stroke:#fff;stroke-width:4}
+[data-theme=dark] .travel{stroke:#54aaff}
+[data-theme=dark] .travel .beam{stroke:#80ebff}
+.replay[data-running] .play,.replay:not([data-running]) .pause{display:none}
 .exhibit .showcase{margin:0 auto;height:clamp(250px,min(29vw,40svh),470px)}
 .opening [hidden]{display:none!important}
 .controls,.collections,.replay{display:flex;justify-content:center;align-items:center}
@@ -301,4 +306,46 @@ footer{display:flex;justify-content:space-between;width:86%;margin:50px auto}
 @media(max-width:359px){.logo span{display:none}}
 @media(prefers-reduced-motion:no-preference){
   .opening[data-set] .product{transition:translate .5s,left .6s,top .6s,width .6s,rotate .6s;transition-timing-function:cubic-bezier(.2,.75,.2,1)}
+}
+
+/* Night palettes keep each project's own illustration and accent. */
+[data-theme=dark] #vista{
+  background:radial-gradient(ellipse at 78% 65%,#67392e,transparent 56%),#1b1420;
+  color:#fff3e6;--button:#ffb07d;--button-text:#32150b
+}
+[data-theme=dark] #vista em{color:#ffaf7f}
+[data-theme=dark] #vista .plate:before{
+  background:radial-gradient(circle at 29% 40%,#ffdbac 0 9%,transparent 9.2%),
+    linear-gradient(150deg,transparent 58%,#151322 58.1%),
+    linear-gradient(215deg,transparent 55%,#492d40 55.1%),
+    linear-gradient(#191c3b,#83455a 44%,#f28e58 64%);
+  box-shadow:inset 0 1px 0 #ffe2cc40
+}
+[data-theme=dark] #islandbridge{
+  background:radial-gradient(ellipse at 89% 100%,#493c89,transparent 55%),linear-gradient(145deg,#081323,#102754);
+  color:#e6f6ff;--button:#94e8ff;--button-text:#071934
+}
+[data-theme=dark] #islandbridge .flow{color:#8accff70}
+[data-theme=dark] #macrolift{
+  background:radial-gradient(ellipse at 25% 52%,#163f37,transparent 53%),#071613;
+  color:#ecfff4;--button:#76edba;--button-text:#03261d
+}
+[data-theme=dark] #macrolift em{color:#76edba}
+[data-theme=dark] .rings{filter:drop-shadow(0 0 22px #36cb9530)}
+[data-theme=dark] #learneth{
+  background:linear-gradient(#92abff13 1px,transparent 1px) 0 0/100% 40px,radial-gradient(ellipse at 75% 43%,#1d3056,transparent 50%),#101827;
+  color:#f1f6ff;--button:#a2bcff;--button-text:#08182d
+}
+[data-theme=dark] #learneth :is(em,.try){color:#a2bcff}
+[data-theme=dark] #learneth img{border-color:#314367}
+[data-theme=dark] #doro-doro{
+  background:linear-gradient(90deg,#7998ca17 1px,transparent 1px) 0 0/36px 36px,
+    linear-gradient(#7998ca17 1px,transparent 1px) 0 0/36px 36px,#101725;
+  color:#e0ebff;--button:#c2d7ff;--button-text:#152138
+}
+[data-theme=dark] #doro-doro .plate img{border-color:#485978}
+[data-theme=dark] #doro-doro em{color:#a7c9ff}
+[data-theme=dark] .story .plate img{filter:drop-shadow(4px 22px 18px #0004)}
+@media(min-width:821px){
+  #islandbridge .flow{mask-image:linear-gradient(90deg,transparent 21%,black 41%)}
 }

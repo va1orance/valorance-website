@@ -14,13 +14,16 @@ const dir = 'assets/showcase/';
       const p=await browser.newPage({viewport:{width:1440,height:960},deviceScaleFactor:scale,
         reducedMotion:'reduce',colorScheme:theme,bypassCSP:true});
       await p.route('**/*',r=>new URL(r.request().url()).origin===base.origin?r.continue():r.abort());
+      if(path==='doro-doro' && theme==='dark')await p.addInitScript(()=>localStorage.setItem('doro-theme','dark'));
+      if(path==='islandbridge' && theme==='dark')await p.addInitScript(()=>localStorage.setItem('islandbridge-theme','dark'));
       if(path==='vista')await p.clock.setFixedTime(new Date(2026,8,16,9,41));
       await p.goto(new URL(path+'/',base).href);
       await p.evaluate(()=>document.fonts.ready);
       console.log(path,theme);
       return p;
     }
-    if(!process.argv.includes('--phones')){
+    const darkOnly=process.argv.includes('--dark-previews');
+    if(!process.argv.includes('--phones') && !darkOnly){
       for(const mobile of [false,true])for(const theme of ['light','dark']){
         const p=await visit('learneth/demo',mobile?2:1.25,theme);
         if(mobile)await p.setViewportSize({width:390,height:844});
@@ -44,16 +47,25 @@ const dir = 'assets/showcase/';
         await p.close();
       }
     }
+    if(!process.argv.includes('--phones')){
+      const timer=await visit('doro-doro',1.25,'dark');
+      assert.equal(await timer.getAttribute('html','data-theme'),'dark');
+      await timer.waitForTimeout(1800);
+      await timer.screenshot({path:dir+'doro-doro-dark.png',animations:'disabled'});
+      await timer.close();
+    }
     if(process.argv.includes('--web'))return;
     const studio=await createStudio(browser);
-    await studio.render(dir+'titanium.png',null,0,0,4);
+    if(!darkOnly)await studio.render(dir+'titanium.png',null,0,0,4);
     for(const [app,selector,yaw,theme] of [
       ['vista','.phone-screen',-.49],
       ['valenora','.phone-inner',.32],
       ['islandbridge','.hw-screen',-.32],
+      ['islandbridge','.hw-screen',-.32,'dark'],
       ['macrolift','.hero-main .display',.49],
       ['macrolift','.hero-main .display',.49,'dark']
     ]){
+      if(darkOnly && !(app==='islandbridge' && theme==='dark'))continue;
       if(process.argv.includes('--island') && app!=='islandbridge')continue;
       const p=await visit(app,app==='islandbridge'?1.5:3,theme);
       // Isolate the display. The studio supplies the physical frame and lens.

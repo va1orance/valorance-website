@@ -134,16 +134,92 @@ function chooseCollection(set){
 choices.forEach(b=>b.onclick=()=>chooseCollection(b.dataset.set));
 controls.hidden=false;
 const signature=opening.querySelector('.signature');
-const replay=controls.querySelector('.replay');
+const lightButton=controls.querySelector('.replay');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-function drawSignature(){
-  signature.classList.add('drawing');
-  for(const animation of signature.getAnimations({subtree:true})){
-    animation.currentTime=0;
-    animation.play();
-  }
+
+// One connected stroke starts on the L and ends on the next tile’s A.
+// The pen lifts between those strokes, so no light crosses the open gap.
+function buildLightTrack(){
+  const tile=signature.querySelector('#val-tile');
+  const {width,height}=tile.viewBox.baseVal;
+  const pitch=tile.width.baseVal.value;
+  const row=tile.height.baseVal.value;
+  const points=[[1530,256],[1916,925],[2174,925],[width+128,259],
+    [width+364,259],[width+748,924],[width+1132,257],[width+1527,926]];
+  let length=0;
+  const track=points.map(([x,y],i)=>{
+    if(i)length+=Math.hypot(x-points[i-1][0],y-points[i-1][1])*pitch/width;
+    return {x:x*pitch/width,y:y*row/height,d:length};
+  });
+  return {track,length,pitch,row};
 }
-replay.hidden=false;
-replay.onclick=drawSignature;
-if(!reduced.matches)signature.classList.add('drawing');
-reduced.addEventListener('change',()=>signature.classList.remove('drawing'));
+const {track,length:strokeLength,pitch:tileWidth,row:tileHeight}=buildLightTrack();
+const segments=[...signature.querySelectorAll('.travel path')];
+const tails=[45,88,74,60,46,31,14];
+const longestTail=Math.max(...tails);
+function position(distance,x,y){
+  const i=track.findIndex(point=>point.d>=distance);
+  const a=track[Math.max(0,i-1)],b=track[i];
+  const t=i?(distance-a.d)/(b.d-a.d):0;
+  return [x+a.x+(b.x-a.x)*t,y+a.y+(b.y-a.y)*t];
+}
+function paintLight(time){
+  const paths=segments.map(()=>'');
+  // Work in the same rotated coordinates as the pattern. Offset adjacent
+  // rows to keep the pulses from forming a single sweeping stripe.
+  for(let row=0;row<10;row++){
+    const phase=time*.245+row*strokeLength*1.382;
+    const head=phase%strokeLength;
+    const start=Math.floor(phase/strokeLength)%3;
+    for(let tile=start-6;tile<5;tile+=3){
+      for(let prev=0;prev<=(head<longestTail?1:0);prev++){
+        const x=(tile-prev)*tileWidth,y=row*tileHeight;
+        const end=prev?strokeLength:head;
+        // Skip the pulses outside the rotated viewport.
+        const [u,v]=position(end,x,y);
+        const front=u.toFixed(2)+' '+v.toFixed(2);
+        const sx=.866*u+.5*v,sy=.866*v-.5*u;
+        if(sx < -100 || sx>1540 || sy < -100 || sy>820)continue;
+        for(let k=0;k<tails.length;k++){
+          const from=Math.max(0,head-tails[k]+prev*strokeLength);
+          if(from>=end)continue;
+          const [px,py]=position(from,x,y);
+          paths[k]+='M'+px.toFixed(2)+' '+py.toFixed(2);
+          for(const point of track){
+            if(point.d>from && point.d<end)paths[k]+='L'+(x+point.x).toFixed(2)+' '+(y+point.y).toFixed(2);
+          }
+          paths[k]+='L'+front;
+        }
+      }
+    }
+  }
+  segments.forEach((path,i)=>path.setAttribute('d',paths[i]));
+}
+let enabled=!reduced.matches,visible=true,frame=0,last=0,elapsed=0;
+function tick(now){
+  if(last)elapsed+=Math.min(64,now-last);
+  last=now;
+  paintLight(elapsed);
+  frame=requestAnimationFrame(tick);
+}
+function syncLight(){
+  cancelAnimationFrame(frame);
+  last=0;
+  lightButton.toggleAttribute('data-running',enabled);
+  lightButton.title=enabled?'Pause traveling light':'Play traveling light';
+  lightButton.setAttribute('aria-label',lightButton.title);
+  if(enabled && visible && !document.hidden)frame=requestAnimationFrame(tick);
+}
+lightButton.hidden=false;
+lightButton.onclick=()=>{enabled=!enabled;syncLight()};
+reduced.addEventListener('change',()=>{
+  enabled=!reduced.matches;
+  if(!enabled)segments.forEach(path=>path.removeAttribute('d'));
+  syncLight();
+});
+document.addEventListener('visibilitychange',syncLight);
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  syncLight();
+}).observe(signature);
+syncLight();

@@ -24,10 +24,18 @@ const origin = new URL(base).origin;
       console.log('Loaded',path||'home');
     }
     await go('');
+    const core=p.locator('.travel .core');
+    await p.waitForFunction(()=>document.querySelector('.travel .core').getAttribute('d'));
     await p.click('.replay');
-    await p.waitForFunction(()=>document.querySelector('.trace').getAnimations().some(a=>a.playState==='running'));
-    await p.locator('.trace').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
-    assert.equal(await p.locator('.trace').evaluate(el=>parseFloat(getComputedStyle(el).strokeDashoffset)),0);
+    const stopped=await core.getAttribute('d');
+    await p.waitForTimeout(150);
+    assert.equal(await core.getAttribute('d'),stopped);
+    assert(await core.evaluate(el=>el.getTotalLength()<600));
+    await p.click('.replay');
+    await p.waitForFunction(d=>document.querySelector('.travel .core').getAttribute('d')!==d,stopped);
+    for(const id of ['islandbridge','macrolift','learneth','doro-doro']){
+      assert.match(await p.getAttribute('#'+id+' img','src'),/-dark\./);
+    }
     assert.equal(await p.locator('#projects a:visible').count(),6);
     assert.equal(await p.locator('.story').count(),8);
     for (const story of await p.locator('.story').all()){
@@ -43,6 +51,7 @@ const origin = new URL(base).origin;
     await p.click('header button');
     assert.equal(await p.getAttribute('html','data-theme'),'light');
     assert.match(await p.getAttribute('#learneth img','src'),/practice-light.png/);
+    assert.equal(await p.locator('img[src*="-dark."]').count(),0);
     await p.emulateMedia({reducedMotion:'reduce'});
     for(const [key,expected] of Object.entries({android:4,study:2,typing:2,all:5})){
       await p.click('button[data-set="'+key+'"]');
@@ -152,7 +161,7 @@ const origin = new URL(base).origin;
     await p.emulateMedia({reducedMotion:'reduce'});
     for(const path of ['','vista/','valenora/','islandbridge/','macrolift/','learneth/','learneth/demo/','typetris/']){
       await go(path);
-      if(path==='')assert.equal(await p.locator('.signature.drawing').count(),0);
+      if(path==='')assert.equal(await core.getAttribute('d'),null);
       for(const width of [320,390,768,1024,1440]){
         await p.setViewportSize({width,height:850});
         await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve()))));

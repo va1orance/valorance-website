@@ -54,21 +54,25 @@
       </filter>
       <pattern id="val-tile" patternUnits="userSpaceOnUse" width="276" height="142" patternTransform="rotate(-30)" viewBox="0 0 2300 1183">
         <g filter="url(#engraving)">
-          <path class="trace" fill="none" stroke="black" stroke-width="81" stroke-linejoin="round" stroke-linecap="round" pathLength="1"
-                d="M-50 720L128 259H364L748 924 1132 257 1527 926M1530 256L1916 925H2174L2350 464"/>
+          <path class="trace" fill="none" stroke="black" stroke-width="81" stroke-linejoin="round" stroke-linecap="round"
+                d="M-50 722L128 259H364L748 924 1132 257 1527 926M1530 256L1916 925H2174L2350 460"/>
           <circle class="point" cx="1139" cy="693" r="42"/>
         </g>
       </pattern>
     </defs>
     <rect width="1440" height="720" fill="url(#val-tile)"/>
+    <g class="travel" transform="rotate(-30)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path class="aura"/><path class="wake"/><path class="wake"/><path class="wake"/>
+      <path class="beam"/><path class="beam"/><path class="core"/>
+    </g>
   </svg>
 <div class="showcase">
-<a class="product islandbridge" href="islandbridge/" aria-label="Explore IslandBridge"><img src="assets/showcase/islandbridge.webp" alt=""></a>
+<a class="product islandbridge" href="islandbridge/" aria-label="Explore IslandBridge"><img src="assets/showcase/islandbridge.webp" data-light="assets/showcase/islandbridge.webp" data-dark="assets/showcase/islandbridge-dark.webp" alt=""></a>
 <a class="product vista" href="vista/" aria-label="Explore Vista"><img src="assets/showcase/vista.webp" alt=""></a>
 <a class="product learneth" href="learneth/" aria-label="Explore Learneth"><img src="learneth/assets/practice-light.png" data-light="learneth/assets/practice-light.png" data-dark="learneth/assets/practice-dark.png" alt=""></a>
 <a class="product macrolift" href="macrolift/" aria-label="Explore MacroLift"><img src="assets/showcase/macrolift.webp" data-light="assets/showcase/macrolift.webp" data-dark="assets/showcase/macrolift-dark.webp" alt=""></a>
 <a class="product valenora" href="valenora/" aria-label="Explore Valenora"><img src="assets/showcase/valenora.webp" alt=""></a>
-<a class="product spread timer" href="doro-doro/" aria-label="Explore Doro Doro" hidden><img loading="lazy" src="assets/showcase/doro-doro.png" alt=""></a>
+<a class="product spread timer" href="doro-doro/" aria-label="Explore Doro Doro" hidden><img loading="lazy" src="assets/showcase/doro-doro.png" data-light="assets/showcase/doro-doro.png" data-dark="assets/showcase/doro-doro-dark.png" alt=""></a>
 <a class="product spread arena" href="typetris/" aria-label="Play TypeRise" hidden><img loading="lazy" src="assets/showcase/typetris.png" alt=""></a>
 <a class="product spread keys" href="night/" aria-label="Explore Night" hidden><img loading="lazy" src="assets/showcase/zen.webp" alt=""></a>
 </div>
@@ -80,7 +84,10 @@
     <button type="button" data-set="study" aria-pressed="false">Study</button>
     <button type="button" data-set="typing" aria-pressed="false">Typing</button>
   </div>
-  <button class="replay" aria-label="Replay VAL animation" title="Replay VAL animation" type="button" hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+  <button class="replay" aria-label="Play traveling light" type="button" hidden>
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+      <path class="play" d="M7 4L20 12 7 20Z"/><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+    </svg></button>
 </div>
 <nav id="projects" aria-label="Projects"><a href="vista/"><strong>Vista <span>↗</span></strong><small>Android launcher</small></a>
 <a href="valenora/"><strong>Valenora <span>↗</span></strong><small>Phone assistant</small></a>
@@ -133,7 +140,7 @@
       <a class="launch" href="islandbridge/">Switch views ↗</a>
     </div>
     <a class="plate" href="islandbridge/" aria-label="Open IslandBridge">
-      <svg class="flow" viewBox="0 0 1000 400" aria-hidden="true" fill="none" stroke="currentColor"><path id="signal" d="M-40 240 Q90 100 210 235 T460 230 T700 198 T1050 260"/><use href="#signal" y="7" transform="rotate(1 500 200)"/><use href="#signal" y="14" transform="rotate(2 500 200)"/><use href="#signal" y="21" transform="rotate(3 500 200)"/><use href="#signal" y="28" transform="rotate(4 500 200)"/><use href="#signal" y="35" transform="rotate(5 500 200)"/><use href="#signal" y="42" transform="rotate(6 500 200)"/><use href="#signal" y="49" transform="rotate(7 500 200)"/><use href="#signal" y="56" transform="rotate(8 500 200)"/><use href="#signal" y="63" transform="rotate(9 500 200)"/><use href="#signal" y="70" transform="rotate(10 500 200)"/><use href="#signal" y="77" transform="rotate(11 500 200)"/><use href="#signal" y="84" transform="rotate(12 500 200)"/><use href="#signal" y="91" transform="rotate(13 500 200)"/><use href="#signal" y="98" transform="rotate(14 500 200)"/></svg><img src="assets/showcase/islandbridge.webp" alt="Expanded IslandBridge upload graph on the lock screen" loading="lazy" width="1300" height="2340">
+      <svg class="flow" viewBox="0 0 1000 400" aria-hidden="true" fill="none" stroke="currentColor"><path id="signal" d="M-40 240 Q90 100 210 235 T460 230 T700 198 T1050 260"/><use href="#signal" y="7" transform="rotate(1 500 200)"/><use href="#signal" y="14" transform="rotate(2 500 200)"/><use href="#signal" y="21" transform="rotate(3 500 200)"/><use href="#signal" y="28" transform="rotate(4 500 200)"/><use href="#signal" y="35" transform="rotate(5 500 200)"/><use href="#signal" y="42" transform="rotate(6 500 200)"/><use href="#signal" y="49" transform="rotate(7 500 200)"/><use href="#signal" y="56" transform="rotate(8 500 200)"/><use href="#signal" y="63" transform="rotate(9 500 200)"/><use href="#signal" y="70" transform="rotate(10 500 200)"/><use href="#signal" y="77" transform="rotate(11 500 200)"/><use href="#signal" y="84" transform="rotate(12 500 200)"/><use href="#signal" y="91" transform="rotate(13 500 200)"/><use href="#signal" y="98" transform="rotate(14 500 200)"/></svg><img src="assets/showcase/islandbridge.webp" data-light="assets/showcase/islandbridge.webp" data-dark="assets/showcase/islandbridge-dark.webp" alt="Expanded IslandBridge upload graph on the lock screen" loading="lazy" width="1300" height="2340">
     </a>
   </div>
 </section>
@@ -199,7 +206,7 @@
       <a class="launch" href="doro-doro/">Start a timer ↗</a>
     </div>
     <a class="plate" href="doro-doro/" aria-label="Open ドロドロ">
-      <img src="assets/showcase/doro-doro.png" alt="Doro Doro focus timer, tower construction and piano roll" loading="lazy" width="1800" height="1200">
+      <img src="assets/showcase/doro-doro.png" data-light="assets/showcase/doro-doro.png" data-dark="assets/showcase/doro-doro-dark.png" alt="Doro Doro focus timer, tower construction and piano roll" loading="lazy" width="1800" height="1200">
     </a>
   </div>
 </section>
