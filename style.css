@@ -117,9 +117,9 @@ header{height:70px;width:92%}.logo svg{width:clamp(54px,16vw,76px)}header nav{ga
 #learneth em{color:#2357c7}
 #learneth .plate:after{content:"✦";position:absolute;top:-12%;right:-5%;font-size:clamp(64px,8vw,142px);line-height:1;color:#ffbe32}
 #learneth img{border:6px solid white}
-#typerise{background:radial-gradient(ellipse at 75% 65%,#753c83,#211844 57%,#110e24);color:#fff8d9;--button:#59ffe1;--button-text:#171124}
-#typerise .plate img{box-shadow:0 0 0 3px #aa92ff,0 18px 100px #da79ff46}
-#typerise .headline{font-style:italic;text-shadow:0 .055em #8b3e97}
+#keystack{background:radial-gradient(ellipse at 75% 65%,#753c83,#211844 57%,#110e24);color:#fff8d9;--button:#59ffe1;--button-text:#171124}
+#keystack .plate img{box-shadow:0 0 0 3px #aa92ff,0 18px 100px #da79ff46}
+#keystack .headline{font-style:italic;text-shadow:0 .055em #8b3e97}
 #night{color:white;background:black;--button:#ffdb07;--button-text:#16151a}
 #night .story-inner{grid-template-columns:60fr 40fr;gap:0}
 #doro-doro{background:linear-gradient(90deg,#819ccc21 1px,transparent 1px) 0 0/36px 36px,linear-gradient(#819ccc21 1px,transparent 1px) 0 0/36px 36px,#e4e9f7;color:#25324d;--button:#263753}

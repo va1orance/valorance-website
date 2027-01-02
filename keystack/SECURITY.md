@@ -6,7 +6,7 @@ Only the latest commit on the `main` branch is actively maintained.
 
 ## Security Model
 
-TypeRise is a static, client-side web application (`index.html`, `style.css`, `script.js`) with no backend server, user accounts, cookies, or `localStorage` persistence:
+Keystack is a static, client-side web application (`index.html`, `style.css`, `script.js`) with no backend server, user accounts, cookies, or `localStorage` persistence:
 
 - **Content Security Policy (CSP):** `index.html` enforces a strict `<meta http-equiv="Content-Security-Policy">` restricting scripts to `'self'`, styles to `'self'` and Google Fonts, fonts to `fonts.gstatic.com`, and blocking outbound `connect-src`, `base-uri`, and `form-action`.
 - **DOM-Safe Rendering:** `script.js` renders all words and typed characters using `textContent` and DOM element nodes (`replaceChildren` / `createElement` / `createTextNode`) with no `innerHTML` usage.
