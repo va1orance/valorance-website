@@ -30,7 +30,7 @@
   <priority>0.85</priority>
 </url>
 <url>
-  <loc>https://valorance.net/typetris/</loc>
+  <loc>https://valorance.net/typerise/</loc>
   <lastmod>2026-12-24T22:30:00+00:00</lastmod>
   <priority>0.80</priority>
 </url>
@@ -78,5 +78,15 @@
   <loc>https://valorance.net/night/credits</loc>
   <lastmod>2025-09-08T05:45:58+00:00</lastmod>
   <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://valorance.net/legal/privacy/</loc>
+  <lastmod>2027-01-01T00:00:00+00:00</lastmod>
+  <priority>0.50</priority>
+</url>
+<url>
+  <loc>https://valorance.net/legal/terms/</loc>
+  <lastmod>2027-01-01T00:00:00+00:00</lastmod>
+  <priority>0.50</priority>
 </url>
 </urlset>

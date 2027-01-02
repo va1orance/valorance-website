@@ -119,14 +119,14 @@ const groups={
   all:['islandbridge','vista','learneth','macrolift','valenora'],
   android:['islandbridge','vista','macrolift','valenora'],
   study:['learneth','doro-doro'],
-  typing:['typetris','night']
+  typing:['typerise','night']
 };
 function chooseCollection(set){
   opening.dataset.set=set;
   choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===set)));
   for(const item of opening.querySelectorAll('.product,#projects a')){
     const key=item.getAttribute('href').split('/')[0];
-    item.hidden=!groups[set].includes(key) && !(set==='all' && key==='typetris' && !item.matches('.product'));
+    item.hidden=!groups[set].includes(key) && !(set==='all' && key==='typerise' && !item.matches('.product'));
     item.classList.remove('raised');
   }
   shift(0,0);

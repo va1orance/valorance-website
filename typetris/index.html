@@ -1,65 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="no-referrer">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
-    <title>Typetris · TypeRise</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url=../typerise/">
+<link rel="canonical" href="https://valorance.net/typerise/">
+<title>Moved to TypeRise</title>
 </head>
 <body>
-    <canvas id="valley" aria-hidden="true"></canvas>
-    <header><a href="../">← Valorance</a><strong>Typetris</strong><span>Solo vs CPU</span></header>
-    <h1 id="main-title">Type<span>Rise</span></h1>
-    <p id="guide">Type each word and press <kbd>Space</kbd>. Send your combo with <kbd>Enter</kbd>.</p>
-    <div id="how-to-play">
-        <button id="how-to-play-toggle" type="button" aria-expanded="false" aria-controls="how-to-play-content">How to Play ▼</button>
-        <div id="how-to-play-content" class="hidden">
-            <ul>
-                <li>Start typing the highlighted word to begin. The clock and CPU start together.</li>
-                <li>Complete a word with Space to add one to your combo. Clear five words to finish a row.</li>
-                <li>Enter sends your combo. A typo also sends it and resets the current word.</li>
-                <li>Combos clear extra words on your board first, then send the rest to the CPU. The first board to exceed eight rows loses.</li>
-            </ul>
-        </div>
-    </div>
-    <div id="multiplayer-container">
-        <div id="player-game" class="game-instance">
-            <h2>You</h2>
-            <div id="danger-bar-container">
-                <div id="advantage-bar-fill"></div>
-                <div id="danger-bar-fill"></div>
-            </div>
-            <div id="combo-diff-indicator" class="hidden"></div>
-            <div id="player-caret" class="caret"></div>
-            <div id="player-word-grid" class="word-grid">
-                <!-- Player words will be generated here -->
-            </div>
-            <div id="player-status-bar" class="status-bar">
-                <span>WPM: <span id="player-wpm">0</span></span>
-                <span>Combo: <span id="player-combo">0</span></span>
-                <span>Rows: <span id="player-grid-height">4</span></span>
-            </div>
-            <input type="text" id="player-input" aria-label="Type the target word" placeholder="Start typing…" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false">
-            <button id="restart-btn" type="button" class="hidden">Retry</button>
-        </div>
-
-        <div id="opponent-game" class="game-instance">
-            <h2>CPU</h2>
-            <div id="opponent-caret" class="caret"></div>
-            <div id="opponent-word-grid" class="word-grid">
-                <!-- Opponent words will be generated here -->
-            </div>
-            <div id="opponent-status-bar" class="status-bar">
-                <span>WPM: <span id="opponent-wpm">0</span></span>
-                <span>Combo: <span id="opponent-combo">0</span></span>
-                <span>Rows: <span id="opponent-grid-height">4</span></span>
-            </div>
-        </div>
-    </div>
-
-    <script src="landscape.js" defer></script>
-    <script src="script.js" defer></script>
+<p>Moved to <a href="../typerise/">TypeRise</a>.</p>
 </body>
 </html>

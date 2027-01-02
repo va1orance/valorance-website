@@ -85,9 +85,9 @@
       tool: 'schedule_cron("30 7 * * 1-5", "commute_brief")'
     },
     termux: {
-      route: 'TERMUX CLI BRIDGE', cloud: true,
+      route: 'TERMUX LOCAL TOOLS', cloud: true,
       user: 'Run my repo tests in Termux and summarize failures',
-      meta: 'Subscription CLI Bridge · Keystore AES-256-GCM',
+      meta: 'Local Termux Shell · Keystore AES-256-GCM',
       reply: 'Bridged into Termux via authenticated CLI session: 42/43 tests passed; 1 timeout in sync_worker.py:118.',
       tool: 'termux_exec("pytest -q")'
     }

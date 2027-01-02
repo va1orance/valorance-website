@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+  <title>Privacy Policy — Valorance</title>
+  <meta name="description" content="Privacy Policy for Valorance apps (Vista, Valenora, IslandBridge, MacroLift, Learneth, Doro-Doro, TypeRise) and valorance.net.">
+  <link rel="icon" href="../../val_backgroundless.ico" type="image/x-icon">
+  <link rel="canonical" href="https://valorance.net/legal/privacy/">
+  <script src="../../theme-init.js"></script>
+  <link rel="stylesheet" href="../legal.css">
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="../../">← Valorance</a>
+      <nav aria-label="Legal navigation">
+        <a href="./" aria-current="page">Privacy Policy</a>
+        <a href="../terms/">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective Date: January 1, 2027 · Applies to valorance.net and Valorance software applications</p>
+
+    <div class="callout">
+      <strong>Plain-language summary:</strong> Valorance designs software to run locally on your device whenever possible. We do not sell personal data, do not embed third-party ad trackers or analytics SDKs on <code>valorance.net</code> or in our offline Android apps, and only transmit data when you explicitly configure a cloud endpoint or use an optional online feature.
+    </div>
+
+    <h2>1. Who We Are</h2>
+    <p>This Privacy Policy explains how Valorance ("we", "us", or "our") handles information across our website at <a href="https://valorance.net/">valorance.net</a> and our software applications, including <strong>Valorance Vista</strong>, <strong>Valenora</strong>, <strong>IslandBridge</strong>, <strong>MacroLift</strong>, <strong>Learneth</strong>, <strong>Doro-Doro</strong>, and <strong>TypeRise</strong>.</p>
+
+    <h2>2. Website (valorance.net)</h2>
+    <p><code>valorance.net</code> is hosted as a static site via GitHub Pages. We do not set tracking cookies, run third-party analytics scripts, or load advertising networks. Standard web server connection logs (such as IP address and user agent) are handled by GitHub Pages under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub's Privacy Statement</a>. Local theme preferences (dark/light mode) and app settings for static web apps are stored solely in your browser's local storage.</p>
+
+    <h2>3. Product-Specific Data Handling</h2>
+
+    <h3>Valorance Vista (Android Launcher)</h3>
+    <ul>
+      <li><strong>No internet permission:</strong> Valorance Vista does not request <code>android.permission.INTERNET</code>. No data leaves your device.</li>
+      <li><strong>Installed apps &amp; widgets:</strong> Vista queries launchable apps via Android's standard <code>LauncherApps</code> API and hosts widgets via Android's <code>AppWidgetHost</code> solely to display your home screen.</li>
+      <li><strong>Optional Notification Access (<code>NotificationListenerService</code>):</strong> Disabled by default. If you explicitly enable Notification Access in Android Settings, Vista reads active notification counts, optional user-selected notification previews, and active media session metadata strictly in memory on-device. Notification contents are never written to disk or transmitted.</li>
+      <li><strong>Direct-distribution edition only:</strong> The non-Play direct APK edition optionally includes edge-gesture Accessibility and Usage Stats features that operate strictly in memory on-device. These permissions are not included in the Google Play edition.</li>
+    </ul>
+
+    <h3>Valenora (Android AI Assistant)</h3>
+    <ul>
+      <li><strong>On-device inference:</strong> Local NPU/CPU models, wake-word detection, and text-to-speech run directly on your device without sending audio or prompts to Valorance.</li>
+      <li><strong>User-configured remote endpoints:</strong> If you choose to connect a self-hosted server (such as Open WebUI) or a third-party AI API key, your prompts and requests are sent directly from your device to the endpoint you configured, subject to that provider's privacy policy. API keys are stored locally using Android Keystore encryption.</li>
+    </ul>
+
+    <h3>IslandBridge (Android Backup Progress Utility)</h3>
+    <ul>
+      <li>IslandBridge monitors local backup notification/progress state on-device to render status indicators. It does not transmit your photos, files, or notification contents to Valorance.</li>
+    </ul>
+
+    <h3>MacroLift (Nutrition &amp; Workout Tracker)</h3>
+    <ul>
+      <li>Meal logs, custom foods, weight/water entries, and workout sessions are stored locally on your device.</li>
+      <li>If you use optional third-party food database lookups (such as Open Food Facts or USDA FoodData Central), search queries are sent directly to those services under their respective privacy policies.</li>
+    </ul>
+
+    <h3>Learneth (Web Demo &amp; Study Tools)</h3>
+    <ul>
+      <li><strong>Offline &amp; scripted mode:</strong> Runs entirely in your browser without sending study inputs to external servers.</li>
+      <li><strong>Bring-Your-Own-Key (BYO) mode:</strong> API keys entered in the web demo are kept in browser memory for the active session only and sent directly to the OpenAI-compatible endpoint you specify.</li>
+      <li><strong>Optional free public demo mode:</strong> Prompts submitted in free public demo mode are routed through a Cloudflare Worker proxy to free-tier third-party model providers and may be logged by upstream providers. Do not submit private, personal, or confidential information in free demo mode.</li>
+    </ul>
+
+    <h3>Doro-Doro &amp; TypeRise (Web Apps)</h3>
+    <ul>
+      <li>Both web applications run client-side in your browser with no user accounts or backend servers. Timer settings and tasks in Doro-Doro are stored locally in your browser.</li>
+    </ul>
+
+    <h2>4. Payments &amp; Store Purchases</h2>
+    <p>When paid versions, subscriptions, or digital licenses are offered, payment processing, billing, and tax collection are handled by third-party platforms (such as Google Play, Apple App Store, or our Merchant of Record). Valorance does not receive or store your full payment card numbers.</p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>Because our apps store data locally on your device or browser, you can delete your data at any time by clearing the app's storage, uninstalling the app, or clearing your browser's site data. For any data held by third-party providers you configured (such as an AI API or app store), please manage deletion directly with that provider.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>Our apps and websites are not directed to children under the age of 13 (or the applicable age of digital consent in your jurisdiction), and we do not knowingly collect personal information from children.</p>
+
+    <h2>7. California &amp; International Privacy Rights</h2>
+    <p>If you are a California resident (under the CCPA/CPRA or CalOPPA) or located in the EEA/UK, you have rights to know what personal information is collected, request deletion, and opt out of the sale or sharing of personal information. We do not sell or share personal information for cross-context behavioral advertising.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy as we add new products or cloud features. The "Effective Date" at the top of this page reflects the latest revision.</p>
+
+    <h2>9. Contact</h2>
+    <p>For privacy questions, data requests, or security disclosures, please contact us via <a href="https://github.com/va1orance/valorance-website/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a> or email <a href="mailto:legal@valorance.net">legal@valorance.net</a>.</p>
+  </main>
+  <footer>
+    <span>© 2027 Valorance</span>
+    <span><a href="../terms/">Terms of Service</a> · <a href="../../">valorance.net</a></span>
+  </footer>
+</body>
+</html>

@@ -12,7 +12,7 @@ Static portfolio and project showcase hosted on GitHub Pages at [valorance.net](
 | `/macrolift/` | **MacroLift** | Landing page and interactive screenshot showcase for the open-source campus dining, nutrition, and workout Android app (`macrolift/index.html`, `macrolift/styles.css`, `macrolift/assets/site.js`). Source: [va1orance/macrolift](https://github.com/va1orance/macrolift). |
 | `/learneth/` | **Learneth** | Open-source active learning workspace showcase and live interactive web demo (`learneth/index.html`, `learneth/demo/index.html`). Source: [va1orance/learneth-website](https://github.com/va1orance/learneth-website). |
 | `/night/` | **Night** | Ergonomic thumb-alpha keyboard layout documentation. Source: [luminespire/night-source](https://github.com/luminespire/night-source). |
-| `/typetris/` | **Typetris** | Keyboard-first typing arcade game inspired by Tetris (`typetris/index.html`, `typetris/script.js`, `typetris/style.css`). |
+| `/typerise/` | **TypeRise** | Keyboard-first competitive typing arena (`typerise/index.html`, `typerise/script.js`, `typerise/style.css`). |
 | `/doro-doro/` | **ドロドロ (Doro-Doro)** | Architectural Pomodoro timer with cutecore telemetry, live canvas visualizers, and generative Web Audio soundtrack (`doro-doro/index.html`, `doro-doro/assets/`). |
 
 ## Architecture & Conventions

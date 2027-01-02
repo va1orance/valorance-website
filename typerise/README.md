@@ -1,4 +1,4 @@
-# Typetris
+# TypeRise
 
 A browser-based competitive typing game where you race an AI opponent by building word combos and sending penalty words to cap out their board.
 
@@ -21,8 +21,8 @@ No build step or dependencies are required.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/va1orance/typetris.git
-   cd typetris
+   git clone https://github.com/va1orance/typerise.git
+   cd typerise
    ```
 2. Open `index.html` directly in a browser, or serve the directory with any static HTTP server:
    ```bash
@@ -43,8 +43,8 @@ See [SECURITY.md](SECURITY.md) for the security model and vulnerability reportin
 
 ## License
 
-Project-owned material is licensed under the custom [Typetris License](LICENSE),
-adapted from the Open WebUI License. Typetris branding must be retained except
+Project-owned material is licensed under the custom [TypeRise License](LICENSE),
+adapted from the Open WebUI License. TypeRise branding must be retained except
 under the exceptions in clause 4, including deployments or distributions with
 no more than 50 end users in a rolling 30-day period. See [LICENSE_HISTORY](LICENSE_HISTORY)
 for scope and provenance. Third-party material retains its original terms.
